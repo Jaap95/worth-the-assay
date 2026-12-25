@@ -1,0 +1,505 @@
+{
+  "files": [
+    {
+      "path": "COPYRIGHT.md",
+      "bytes": 2944
+    },
+    {
+      "path": "DECISIONS.md",
+      "bytes": 103521
+    },
+    {
+      "path": "DRAFT_report.md",
+      "bytes": 11450
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 11358
+    },
+    {
+      "path": "LICENSE-CC-BY-4.0.txt",
+      "bytes": 18657
+    },
+    {
+      "path": "METHODS.md",
+      "bytes": 21734
+    },
+    {
+      "path": "NOTICE",
+      "bytes": 865
+    },
+    {
+      "path": "PLAN.md",
+      "bytes": 10645
+    },
+    {
+      "path": "figures/fig_paper_main.png",
+      "bytes": 410149
+    },
+    {
+      "path": "figures/fig_step01_class_balance_per_assay.png",
+      "bytes": 214454
+    },
+    {
+      "path": "figures/fig_step02_split_distance.png",
+      "bytes": 239182
+    },
+    {
+      "path": "figures/fig_step03_accuracy_vs_distance.png",
+      "bytes": 400989
+    },
+    {
+      "path": "figures/fig_step03_accuracy_vs_distance_zscore.png",
+      "bytes": 383508
+    },
+    {
+      "path": "figures/fig_step03b_composition_and_baserate.png",
+      "bytes": 459493
+    },
+    {
+      "path": "figures/fig_step04_three_models.png",
+      "bytes": 630106
+    },
+    {
+      "path": "figures/fig_step04a_dose_validation.png",
+      "bytes": 337099
+    },
+    {
+      "path": "figures/fig_step04b_morphology_and_fusion.png",
+      "bytes": 639056
+    },
+    {
+      "path": "figures/fig_step04c_cytotoxicity_vs_distance.png",
+      "bytes": 496784
+    },
+    {
+      "path": "figures/fig_step04f_all88_sensitivity.png",
+      "bytes": 424881
+    },
+    {
+      "path": "logs/step00_fetch__step00_fetch.log",
+      "bytes": 3175
+    },
+    {
+      "path": "logs/step01_standardise_audit__step01_standardise_audit.log",
+      "bytes": 6980
+    },
+    {
+      "path": "logs/step02_splits__step02_splits.log",
+      "bytes": 2395
+    },
+    {
+      "path": "logs/step03_structure_model__run1_stdout_preserved.txt",
+      "bytes": 96354
+    },
+    {
+      "path": "logs/step03_structure_model__step03_structure_model.log",
+      "bytes": 6285
+    },
+    {
+      "path": "logs/step03b_composition_baserate__step03b_composition_baserate.log",
+      "bytes": 6869
+    },
+    {
+      "path": "logs/step04_cell_data__step04_build_cell_matrix.log",
+      "bytes": 3735
+    },
+    {
+      "path": "logs/step04_cell_data__step04_cell_data.log",
+      "bytes": 12364
+    },
+    {
+      "path": "logs/step04_cell_data__step04a_dose_validation.log",
+      "bytes": 8992
+    },
+    {
+      "path": "logs/step04b_morphology_fusion__step04b_morphology_fusion.log",
+      "bytes": 9337
+    },
+    {
+      "path": "logs/step04c_cytotoxicity__step04c_cytotoxicity.log",
+      "bytes": 6683
+    },
+    {
+      "path": "logs/step04d_paper_figure__step04d_paper_figure.log",
+      "bytes": 5347
+    },
+    {
+      "path": "logs/step04e_strict_pairing__step04e_strict_pairing.log",
+      "bytes": 9455
+    },
+    {
+      "path": "logs/step04f_all88_sensitivity__step04f_all88_sensitivity.log",
+      "bytes": 6813
+    },
+    {
+      "path": "logs/step04g_model_separability__step04g_model_separability.log",
+      "bytes": 5803
+    },
+    {
+      "path": "logs/verification__coverage_pass.log",
+      "bytes": 11949
+    },
+    {
+      "path": "logs/verification__verification.log",
+      "bytes": 9049
+    },
+    {
+      "path": "predictions/step01_standardise_audit__fingerprints_morgan_r2_1024.npz",
+      "bytes": 620270
+    },
+    {
+      "path": "predictions/step02_splits__splits.csv.gz",
+      "bytes": 1089600
+    },
+    {
+      "path": "predictions/step02_splits__test_distances.csv.gz",
+      "bytes": 2357703
+    },
+    {
+      "path": "predictions/step03_structure_model__predictions.csv.gz",
+      "bytes": 3318090
+    },
+    {
+      "path": "predictions/step04_cell_data__cell_count_proxy_9301.npz",
+      "bytes": 115742
+    },
+    {
+      "path": "predictions/step04_cell_data__predictions.csv.gz",
+      "bytes": 3547158
+    },
+    {
+      "path": "predictions/step04b_morphology_fusion__predictions_D.csv.gz",
+      "bytes": 925983
+    },
+    {
+      "path": "predictions/step04f_all88_sensitivity__predictions_heldback.csv.gz",
+      "bytes": 166667
+    },
+    {
+      "path": "requirements.txt",
+      "bytes": 172
+    },
+    {
+      "path": "scripts/audit_stereo_scaffold.py",
+      "bytes": 12859
+    },
+    {
+      "path": "scripts/coverage_pass.py",
+      "bytes": 24220
+    },
+    {
+      "path": "scripts/identify_cell_count_column.py",
+      "bytes": 5886
+    },
+    {
+      "path": "scripts/make_release.py",
+      "bytes": 26753
+    },
+    {
+      "path": "scripts/step00_fetch.py",
+      "bytes": 13390
+    },
+    {
+      "path": "scripts/step01_standardise_audit.py",
+      "bytes": 36930
+    },
+    {
+      "path": "scripts/step02_splits.py",
+      "bytes": 32836
+    },
+    {
+      "path": "scripts/step03_structure_model.py",
+      "bytes": 33735
+    },
+    {
+      "path": "scripts/step03b_composition_baserate.py",
+      "bytes": 25164
+    },
+    {
+      "path": "scripts/step04_build_cell_matrix.py",
+      "bytes": 12353
+    },
+    {
+      "path": "scripts/step04_cell_data.py",
+      "bytes": 51855
+    },
+    {
+      "path": "scripts/step04a_dose_validation.py",
+      "bytes": 26457
+    },
+    {
+      "path": "scripts/step04b_morphology_and_fusion.py",
+      "bytes": 34005
+    },
+    {
+      "path": "scripts/step04c_cytotoxicity_vs_distance.py",
+      "bytes": 27294
+    },
+    {
+      "path": "scripts/step04d_paper_figure.py",
+      "bytes": 18146
+    },
+    {
+      "path": "scripts/step04e_strict_pairing.py",
+      "bytes": 18928
+    },
+    {
+      "path": "scripts/step04f_all88_sensitivity.py",
+      "bytes": 25465
+    },
+    {
+      "path": "scripts/step04g_model_separability.py",
+      "bytes": 13680
+    },
+    {
+      "path": "scripts/verify_report.py",
+      "bytes": 52174
+    },
+    {
+      "path": "tables/step00_fetch__manifest.json",
+      "bytes": 3300
+    },
+    {
+      "path": "tables/step01_standardise_audit__LOCKED_assay_list.csv",
+      "bytes": 1756
+    },
+    {
+      "path": "tables/step01_standardise_audit__LOCKED_assay_list.json",
+      "bytes": 3713
+    },
+    {
+      "path": "tables/step01_standardise_audit__per_assay_class_balance.csv",
+      "bytes": 5345
+    },
+    {
+      "path": "tables/step01_standardise_audit__standardised_structures.csv",
+      "bytes": 821333
+    },
+    {
+      "path": "tables/step01_standardise_audit__step01_summary.json",
+      "bytes": 26464
+    },
+    {
+      "path": "tables/step02_splits__clusters.csv",
+      "bytes": 487119
+    },
+    {
+      "path": "tables/step02_splits__per_assay_split_summary.csv",
+      "bytes": 3743
+    },
+    {
+      "path": "tables/step02_splits__step02_summary.json",
+      "bytes": 3496
+    },
+    {
+      "path": "tables/step03_structure_model__agreement_overlapping_bands.csv",
+      "bytes": 1131
+    },
+    {
+      "path": "tables/step03_structure_model__audit_stereo_scaffold.txt",
+      "bytes": 3687
+    },
+    {
+      "path": "tables/step03_structure_model__per_assay_band_metrics.csv",
+      "bytes": 84069
+    },
+    {
+      "path": "tables/step03_structure_model__per_band_metrics.csv",
+      "bytes": 2262
+    },
+    {
+      "path": "tables/step03_structure_model__per_band_metrics_zscore.csv",
+      "bytes": 2131
+    },
+    {
+      "path": "tables/step03_structure_model__step03_summary.json",
+      "bytes": 5113
+    },
+    {
+      "path": "tables/step03b_composition_baserate__assay_by_band_counts.csv",
+      "bytes": 6705
+    },
+    {
+      "path": "tables/step03b_composition_baserate__band_composition.csv",
+      "bytes": 991
+    },
+    {
+      "path": "tables/step03b_composition_baserate__base_rate_per_band.csv",
+      "bytes": 1568
+    },
+    {
+      "path": "tables/step03b_composition_baserate__per_assay_sensitivity_specificity.csv",
+      "bytes": 4146
+    },
+    {
+      "path": "tables/step03b_composition_baserate__pooled_vs_within_assay_curve.csv",
+      "bytes": 582
+    },
+    {
+      "path": "tables/step03b_composition_baserate__step03b_summary.json",
+      "bytes": 3431
+    },
+    {
+      "path": "tables/step03b_composition_baserate__within_assay_near_vs_far_half.csv",
+      "bytes": 3883
+    },
+    {
+      "path": "tables/step04_cell_data__cell_count_column_evidence.txt",
+      "bytes": 5447
+    },
+    {
+      "path": "tables/step04_cell_data__dose_bin_medians.csv",
+      "bytes": 986
+    },
+    {
+      "path": "tables/step04_cell_data__dose_correlations.csv",
+      "bytes": 664
+    },
+    {
+      "path": "tables/step04_cell_data__dose_tail_tests.csv",
+      "bytes": 1000
+    },
+    {
+      "path": "tables/step04_cell_data__per_assay_band_metrics.csv",
+      "bytes": 27548
+    },
+    {
+      "path": "tables/step04_cell_data__per_band_counts.csv",
+      "bytes": 383
+    },
+    {
+      "path": "tables/step04_cell_data__pooled_band_metrics.csv",
+      "bytes": 1164
+    },
+    {
+      "path": "tables/step04_cell_data__step04_build_cell_matrix_summary.json",
+      "bytes": 1755
+    },
+    {
+      "path": "tables/step04_cell_data__step04_summary.json",
+      "bytes": 6637
+    },
+    {
+      "path": "tables/step04_cell_data__step04a_dose_validation_summary.json",
+      "bytes": 3936
+    },
+    {
+      "path": "tables/step04_cell_data__within_assay_band_curves.csv",
+      "bytes": 2638
+    },
+    {
+      "path": "tables/step04b_morphology_fusion__fusion_weight_sensitivity.csv",
+      "bytes": 1050
+    },
+    {
+      "path": "tables/step04b_morphology_fusion__per_assay_band_metrics.csv",
+      "bytes": 42525
+    },
+    {
+      "path": "tables/step04b_morphology_fusion__per_band_counts.csv",
+      "bytes": 272
+    },
+    {
+      "path": "tables/step04b_morphology_fusion__step04b_summary.json",
+      "bytes": 13155
+    },
+    {
+      "path": "tables/step04b_morphology_fusion__within_assay_band_curves.csv",
+      "bytes": 4891
+    },
+    {
+      "path": "tables/step04c_cytotoxicity__per_assay_band_proxy_auc.csv",
+      "bytes": 14798
+    },
+    {
+      "path": "tables/step04c_cytotoxicity__per_assay_distance_vs_proxy.csv",
+      "bytes": 2846
+    },
+    {
+      "path": "tables/step04c_cytotoxicity__proxy_and_cytotoxic_share_by_band.csv",
+      "bytes": 859
+    },
+    {
+      "path": "tables/step04c_cytotoxicity__proxy_auc_by_band.csv",
+      "bytes": 776
+    },
+    {
+      "path": "tables/step04c_cytotoxicity__step04c_summary.json",
+      "bytes": 3725
+    },
+    {
+      "path": "tables/step04d_paper_figure__fusion_weight_sweep.csv",
+      "bytes": 3896
+    },
+    {
+      "path": "tables/step04d_paper_figure__paper_figure_curves.csv",
+      "bytes": 1562
+    },
+    {
+      "path": "tables/step04d_paper_figure__per_band_counts.csv",
+      "bytes": 388
+    },
+    {
+      "path": "tables/step04d_paper_figure__step04d_summary.json",
+      "bytes": 12011
+    },
+    {
+      "path": "tables/step04e_strict_pairing__per_assay_extreme_bands.csv",
+      "bytes": 4929
+    },
+    {
+      "path": "tables/step04e_strict_pairing__per_assay_half_vs_half.csv",
+      "bytes": 11105
+    },
+    {
+      "path": "tables/step04e_strict_pairing__step04e_summary.json",
+      "bytes": 11539
+    },
+    {
+      "path": "tables/step04f_all88_sensitivity__curves_55_vs_88.csv",
+      "bytes": 3019
+    },
+    {
+      "path": "tables/step04f_all88_sensitivity__per_band_counts_55_vs_88.csv",
+      "bytes": 307
+    },
+    {
+      "path": "tables/step04f_all88_sensitivity__step04f_summary.json",
+      "bytes": 5803
+    },
+    {
+      "path": "tables/step04g_model_separability__per_assay_band_balanced_accuracy.csv",
+      "bytes": 14453
+    },
+    {
+      "path": "tables/step04g_model_separability__step04g_summary.json",
+      "bytes": 9041
+    },
+    {
+      "path": "tables/verification__claim_table.csv",
+      "bytes": 11057
+    },
+    {
+      "path": "tables/verification__coverage_summary.json",
+      "bytes": 9374
+    },
+    {
+      "path": "tables/verification__coverage_table.csv",
+      "bytes": 21965
+    },
+    {
+      "path": "tables/verification__verification_summary.json",
+      "bytes": 21451
+    }
+  ],
+  "n_files_copied": 123,
+  "total_bytes_copied": 19416898,
+  "verification": {
+    "n_claims": 75,
+    "n_match": 75
+  },
+  "excluded": [
+    "step04_cell_data/cell_features_9301.npz"
+  ]
+}

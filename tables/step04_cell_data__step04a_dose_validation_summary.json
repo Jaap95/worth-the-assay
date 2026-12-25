@@ -1,0 +1,95 @@
+{
+  "step": "step04a_dose_validation",
+  "generated_utc": "2026-12-16T15:20:51+00:00",
+  "proxy_column": "Cells_Number_Object_Number",
+  "dose_column": "Metadata_mmoles_per_liter",
+  "n_compounds_in_table": 30404,
+  "dose_quantiles_mmol_per_l": {
+    "0.0": 0.247728404600605,
+    "0.01": 3.3353016632222316,
+    "0.05": 4.919466623025394,
+    "0.25": 5.0,
+    "0.5": 5.0,
+    "0.75": 5.022674331856545,
+    "0.95": 5.1066969656090535,
+    "0.99": 5.440068656484766,
+    "1.0": 25.0
+  },
+  "fraction_within_2pct_of_nominal": 0.9052756216287331,
+  "n_below_4_mmol_per_l": 359,
+  "n_above_6_mmol_per_l": 260,
+  "spearman_signed_log_dose_vs_proxy": -0.058290745161090646,
+  "spearman_absolute_log_deviation_vs_proxy": -0.15190346200611976,
+  "absolute_beats_signed": true,
+  "absolute_minus_signed_ci95": [
+    0.08027000507954668,
+    0.10633568683797717
+  ],
+  "n_quantities_moving_same_way_in_both_tails": 4,
+  "n_quantities_tested": 5,
+  "high_tail_signature_coherent_of_4": 4,
+  "low_tail_signature_coherent_of_4": 3,
+  "tail_tests": {
+    "Cells_Number_Object_Number": {
+      "core_median": -0.2734375,
+      "low_tail_minus_core": -1.375,
+      "low_tail_cliffs_delta": -0.12972980501392758,
+      "low_tail_mannwhitney_p": 1.531082852303751e-05,
+      "high_tail_minus_core": -5.668269230769232,
+      "high_tail_cliffs_delta": -0.48597115384615386,
+      "high_tail_mannwhitney_p": 1.306832414073786e-42,
+      "both_tails_same_direction": true
+    },
+    "Cells_Neighbors_NumberOfNeighbors_5": {
+      "core_median": 0.015625,
+      "low_tail_minus_core": 0.0078125,
+      "low_tail_cliffs_delta": -0.02576183844011142,
+      "low_tail_mannwhitney_p": 0.1819545349268511,
+      "high_tail_minus_core": -0.0078125,
+      "high_tail_cliffs_delta": -0.2841125,
+      "high_tail_mannwhitney_p": 1.979389771785521e-15,
+      "both_tails_same_direction": false
+    },
+    "Cells_Neighbors_NumberOfNeighbors_Adjacent": {
+      "core_median": -0.0078125,
+      "low_tail_minus_core": -0.078125,
+      "low_tail_cliffs_delta": -0.07923607242339833,
+      "low_tail_mannwhitney_p": 0.0030379520297094367,
+      "high_tail_minus_core": -0.1937500000000001,
+      "high_tail_cliffs_delta": -0.30343557692307693,
+      "high_tail_mannwhitney_p": 6.628702499668248e-18,
+      "both_tails_same_direction": true
+    },
+    "Cells_Neighbors_PercentTouching_Adjacent": {
+      "core_median": 0.16995671380432142,
+      "low_tail_minus_core": -0.2733062694665094,
+      "low_tail_cliffs_delta": -0.014573816155988857,
+      "low_tail_mannwhitney_p": 0.5142695373307745,
+      "high_tail_minus_core": -0.8083715670145644,
+      "high_tail_cliffs_delta": -0.1451653846153846,
+      "high_tail_mannwhitney_p": 2.048293164644727e-05,
+      "both_tails_same_direction": true
+    },
+    "Cells_AreaShape_Area": {
+      "core_median": -1.259765625,
+      "low_tail_minus_core": 39.79822716346143,
+      "low_tail_cliffs_delta": 0.04804735376044568,
+      "low_tail_mannwhitney_p": 0.07818198694770566,
+      "high_tail_minus_core": 177.58802349064626,
+      "high_tail_cliffs_delta": 0.3052894230769231,
+      "high_tail_mannwhitney_p": 1.6875277874350462e-16,
+      "both_tails_same_direction": true
+    }
+  },
+  "verdict": "NOT_VALIDATED",
+  "verdict_meaning": "The dose column has no usable concentration range, so it cannot confirm or refute the cell-count reading of the proxy. The weak signed trend is beaten by absolute deviation from the nominal concentration, which is a well-quality signal, not a dose signal. The identification stands on the mechanism and the cross-sectional signature; it has no external confirmation and Step 05 must say so.",
+  "blocks_step04": false,
+  "kept_9301": {
+    "n": 9301,
+    "fraction_within_2pct_of_nominal": 0.955273626491775,
+    "n_below_4": 213,
+    "n_above_6": 138,
+    "spearman_signed_log_dose_vs_proxy": -0.03050814140000244,
+    "spearman_absolute_log_deviation_vs_proxy": -0.13155988037474925
+  }
+}

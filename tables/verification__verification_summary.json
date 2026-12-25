@@ -1,0 +1,682 @@
+{
+  "n_claims": 75,
+  "n_match": 75,
+  "n_mismatch": 0,
+  "claims": [
+    {
+      "id": "P1",
+      "section": "Data",
+      "claim": "one public deposit, Zenodo 7589312",
+      "reported": "7589312",
+      "recomputed": "7589312",
+      "match": true,
+      "note": ""
+    },
+    {
+      "id": "P2",
+      "section": "Data",
+      "claim": "Seal et al. 2023, J. Cheminformatics 15:56",
+      "reported": "10.1186/s13321-023-00723-x",
+      "recomputed": "10.1186/s13321-023-00723-x",
+      "match": true,
+      "note": ""
+    },
+    {
+      "id": "C1",
+      "section": "Data",
+      "claim": "leaving 9,301 compounds",
+      "reported": 9301,
+      "recomputed": 9301,
+      "match": true,
+      "note": "recounted from standardised_structures.csv"
+    },
+    {
+      "id": "C2",
+      "section": "Data",
+      "claim": "binary outcomes in 88 assays",
+      "reported": 88,
+      "recomputed": 88,
+      "match": true,
+      "note": ""
+    },
+    {
+      "id": "C3",
+      "section": "Data",
+      "claim": "leaving 55 [assays]",
+      "reported": 55,
+      "recomputed": 55,
+      "match": true,
+      "note": "counted in the prediction file, not read from a summary"
+    },
+    {
+      "id": "C4",
+      "section": "Data",
+      "claim": "1,024-bit radius-2 Morgan fingerprints",
+      "reported": 1024,
+      "recomputed": 1024,
+      "match": true,
+      "note": ""
+    },
+    {
+      "id": "C5",
+      "section": "Results 3",
+      "claim": "the entire 1,781-feature profile",
+      "reported": 1781,
+      "recomputed": 1781,
+      "match": true,
+      "note": "the full 9,301 x 1,781 matrix"
+    },
+    {
+      "id": "C6",
+      "section": "Data",
+      "claim": "five folds",
+      "reported": 5,
+      "recomputed": 5,
+      "match": true,
+      "note": ""
+    },
+    {
+      "id": "C7",
+      "section": "Summary",
+      "claim": "9,112 compounds across 55 public assays",
+      "reported": 9112,
+      "recomputed": 9112,
+      "match": true,
+      "note": "distinct compounds appearing in the 55 primary assays; 9103 of them fall inside the six reported bands"
+    },
+    {
+      "id": "C7b",
+      "section": "Data",
+      "claim": "leaving 9,301 compounds across all 88 assays",
+      "reported": 9301,
+      "recomputed": 9301,
+      "match": true,
+      "note": "the joined set: an assay label and a Cell Painting profile"
+    },
+    {
+      "id": "C7c",
+      "section": "Data",
+      "claim": "55 assays covering 9,112 compounds",
+      "reported": 9112,
+      "recomputed": 9112,
+      "match": true,
+      "note": "the same count, stated twice"
+    },
+    {
+      "id": "C8",
+      "section": "Data",
+      "claim": "no compound dropped for a missing cell feature",
+      "reported": 0,
+      "recomputed": 0,
+      "match": true,
+      "note": "compounds whose entire cell-feature row is missing"
+    },
+    {
+      "id": "R1a",
+      "section": "Results 1",
+      "claim": "balanced accuracy for structure alone falls from 0.649 in the nearest reportable band",
+      "reported": 0.649,
+      "recomputed": 0.6486,
+      "match": true,
+      "note": ""
+    },
+    {
+      "id": "R1b",
+      "section": "Results 1",
+      "claim": "to 0.544 in the furthest",
+      "reported": 0.544,
+      "recomputed": 0.5439,
+      "match": true,
+      "note": ""
+    },
+    {
+      "id": "R1c",
+      "section": "Results 1",
+      "claim": "a change of -0.105",
+      "reported": -0.105,
+      "recomputed": -0.1047,
+      "match": true,
+      "note": ""
+    },
+    {
+      "id": "R1d",
+      "section": "Results 1",
+      "claim": "declining in 99.5% of 400 whole-assay bootstrap resamples",
+      "reported": 99.5,
+      "recomputed": 99.5,
+      "match": true,
+      "note": "an independent redraw here (seed 20261218, 400 resamples) gives 99.75%, 399 of 400 - Monte Carlo noise between two draw sets"
+    },
+    {
+      "id": "R1d2",
+      "section": "Results 1",
+      "claim": "both figures come from the same within-assay fit",
+      "reported": "-0.105 and 99.5% from one fit",
+      "recomputed": "Step 03b: change -0.1047, declining 99.5%",
+      "match": true,
+      "note": "the v2 draft paired Step 04's -0.105 with Step 03b's 99.5%; Step 03b's own within-assay fit gives both, so the provenance now holds. Step 04's model A reproduces the same change (-0.1047)"
+    },
+    {
+      "id": "R1e",
+      "section": "Results 1",
+      "claim": "the far half is worse in 40 of 55 assays",
+      "reported": "40 of 55",
+      "recomputed": "40 of 55",
+      "match": true,
+      "note": "each assay split at its own median distance"
+    },
+    {
+      "id": "R1f",
+      "section": "Results 1",
+      "claim": "Wilcoxon p = 0.00002",
+      "reported": 2e-05,
+      "recomputed": 1.9e-05,
+      "match": true,
+      "note": "exact p = 1.928e-05"
+    },
+    {
+      "id": "R1g",
+      "section": "Results 1",
+      "claim": "the conventional analysis gives -0.031",
+      "reported": -0.031,
+      "recomputed": -0.0308,
+      "match": true,
+      "note": "balanced accuracy pooled over all compounds in a band"
+    },
+    {
+      "id": "R1h",
+      "section": "Results 1",
+      "claim": "and is not monotonic",
+      "reported": "not monotonic",
+      "recomputed": "not monotonic",
+      "match": true,
+      "note": "pooled: 0.647, 0.618, 0.626, 0.642, 0.625, 0.616"
+    },
+    {
+      "id": "R1i",
+      "section": "Results 1",
+      "claim": "the correlation between log assay size and median distance is -0.94",
+      "reported": -0.94,
+      "recomputed": -0.9429,
+      "match": true,
+      "note": "Pearson on log10 size; Spearman would be -0.878"
+    },
+    {
+      "id": "R2a",
+      "section": "Results 2",
+      "claim": "morphology alone ... 0.498 and 0.500 on the two nearest bands",
+      "reported": "0.498, 0.500",
+      "recomputed": "0.4977, 0.5002",
+      "match": true,
+      "note": ""
+    },
+    {
+      "id": "R2b",
+      "section": "Results 2",
+      "claim": "and reaches 0.564 at the furthest",
+      "reported": 0.564,
+      "recomputed": 0.564,
+      "match": true,
+      "note": ""
+    },
+    {
+      "id": "R2c",
+      "section": "Results 2",
+      "claim": "late fusion flattens the structural decay, from -0.105 to -0.061",
+      "reported": -0.061,
+      "recomputed": -0.0608,
+      "match": true,
+      "note": ""
+    },
+    {
+      "id": "R2d",
+      "section": "Results 2",
+      "claim": "moves ... from -0.105 to +0.066",
+      "reported": 0.066,
+      "recomputed": 0.0662,
+      "match": true,
+      "note": ""
+    },
+    {
+      "id": "R2e",
+      "section": "Results 2",
+      "claim": "three of the twenty steps reverse",
+      "reported": "3 of 20",
+      "recomputed": "3 of 20",
+      "match": true,
+      "note": "0.05->0.10 (0.0002); 0.15->0.20 (0.0039); 0.90->0.95 (0.0093)"
+    },
+    {
+      "id": "R2e2",
+      "section": "Results 2",
+      "claim": "[the reversals are] by 0.0002, 0.0039 and 0.0093",
+      "reported": "0.0002, 0.0039, 0.0093",
+      "recomputed": "0.0002, 0.0039, 0.0093",
+      "match": true,
+      "note": "each reversal matched to four decimals, smallest first: 0.05->0.10 = 0.0002; 0.15->0.20 = 0.0039; 0.90->0.95 = 0.0093"
+    },
+    {
+      "id": "R2e3",
+      "section": "Results 2",
+      "claim": "against a range of 0.17",
+      "reported": 0.17,
+      "recomputed": 0.1709,
+      "match": true,
+      "note": "-0.1047 to +0.0662"
+    },
+    {
+      "id": "R2e4",
+      "section": "Results 2",
+      "claim": "the sweep moves smoothly from -0.105 to +0.066",
+      "reported": "-0.105 to +0.066",
+      "recomputed": "-0.1047 to +0.0662",
+      "match": true,
+      "note": "'monotonically' was dropped in v3 and is not claimed here"
+    },
+    {
+      "id": "R2f",
+      "section": "Results 2",
+      "claim": "crossing zero only near a weight of 0.68",
+      "reported": 0.68,
+      "recomputed": 0.6777,
+      "match": true,
+      "note": "linear interpolation between the bracketing weights"
+    },
+    {
+      "id": "R2g",
+      "section": "Results 2",
+      "claim": "sweep endpoint at weight 0 equals structure alone (-0.105)",
+      "reported": -0.1047,
+      "recomputed": -0.1047,
+      "match": true,
+      "note": ""
+    },
+    {
+      "id": "R2h",
+      "section": "Results 2",
+      "claim": "sweep endpoint at weight 1 equals morphology alone (+0.066)",
+      "reported": 0.0662,
+      "recomputed": 0.0662,
+      "match": true,
+      "note": ""
+    },
+    {
+      "id": "R2i",
+      "section": "Results 2",
+      "claim": "at moderate distance [late fusion] is measurably worse than structure alone (-0.038, CI [-0.067, -0.009] at 0.55-0.60)",
+      "reported": "-0.038 [-0.067, -0.009]",
+      "recomputed": "-0.038 [-0.067, -0.009]",
+      "match": true,
+      "note": ""
+    },
+    {
+      "id": "R2j",
+      "section": "Results 2",
+      "claim": "late fusion is not distinguishable from structure alone in any of the three furthest bands",
+      "reported": "0 of 3 far bands",
+      "recomputed": "0 of 3 far bands",
+      "match": true,
+      "note": "paired interval excluding zero"
+    },
+    {
+      "id": "R2k",
+      "section": "Results 2",
+      "claim": "nor from the cheap control",
+      "reported": "0 of 3 far bands",
+      "recomputed": "0 of 3 far bands",
+      "match": true,
+      "note": ""
+    },
+    {
+      "id": "R3a",
+      "section": "Results 3",
+      "claim": "C over A is +0.012 at 0.70-0.75",
+      "reported": 0.012,
+      "recomputed": 0.0119,
+      "match": true,
+      "note": "median per-assay difference in balanced accuracy"
+    },
+    {
+      "id": "R3b",
+      "section": "Results 3",
+      "claim": "Holm p = 0.0008",
+      "reported": 0.0008,
+      "recomputed": 0.0008,
+      "match": true,
+      "note": "exact 7.548e-04, over 55 assays"
+    },
+    {
+      "id": "R3c",
+      "section": "Results 3",
+      "claim": "better in 70.9% of assays",
+      "reported": 0.709,
+      "recomputed": 0.7091,
+      "match": true,
+      "note": ""
+    },
+    {
+      "id": "R3d",
+      "section": "Results 3",
+      "claim": "and +0.015 at 0.75+",
+      "reported": 0.015,
+      "recomputed": 0.0146,
+      "match": true,
+      "note": "the paired fixed-effects difference; the per-assay median is +0.0088 with Holm p = 0.055"
+    },
+    {
+      "id": "R3e",
+      "section": "Results 3",
+      "claim": "it is the only pairwise comparison that survives correction",
+      "reported": 1,
+      "recomputed": 1,
+      "match": true,
+      "note": "pairs x far bands with Holm p < 0.05"
+    },
+    {
+      "id": "R3f",
+      "section": "Results 3",
+      "claim": "structure plus a single cell-count proxy decays -0.080",
+      "reported": -0.08,
+      "recomputed": -0.0801,
+      "match": true,
+      "note": ""
+    },
+    {
+      "id": "S1",
+      "section": "Summary",
+      "claim": "combining the two models is not better than structure alone anywhere",
+      "reported": "no band where E beats A",
+      "recomputed": "none",
+      "match": true,
+      "note": "bands where the paired E - A interval lies wholly above zero"
+    },
+    {
+      "id": "S2",
+      "section": "Summary",
+      "claim": "and is measurably worse at moderate distances",
+      "reported": "worse in at least one band",
+      "recomputed": "0.55-0.60",
+      "match": true,
+      "note": ""
+    },
+    {
+      "id": "S3",
+      "section": "Summary",
+      "claim": "a conventional pooled analysis understates that decay threefold",
+      "reported": "~3x",
+      "recomputed": 3.4,
+      "match": true,
+      "note": "-0.105 / -0.031 = 3.40"
+    },
+    {
+      "id": "S4",
+      "section": "Summary",
+      "claim": "structure-based prediction decays monotonically with distance from the training set",
+      "reported": "strictly decreasing across all six bands",
+      "recomputed": "strictly decreasing",
+      "match": true,
+      "note": "model A within assay: 0.6486 0.6051 0.5797 0.5749 0.5557 0.5439; the five steps are -0.0435, -0.0254, -0.0048, -0.0192, -0.0118. This is the Summary's claim about structure's own curve, not about the fusion sweep, which the report does not call monotonic"
+    },
+    {
+      "id": "R4a",
+      "section": "Results 4",
+      "claim": "all four models sit between 0.54 and 0.58",
+      "reported": "0.54 to 0.58",
+      "recomputed": "0.544 to 0.575",
+      "match": true,
+      "note": "12 values: four models over the three furthest bands"
+    },
+    {
+      "id": "R4b",
+      "section": "Results 4",
+      "claim": "past roughly 0.65 Tanimoto distance - 71% of the compounds",
+      "reported": 0.71,
+      "recomputed": 0.7136,
+      "match": true,
+      "note": "share of cluster-split test predictions at or beyond 0.65"
+    },
+    {
+      "id": "R5A",
+      "section": "Results 5",
+      "claim": "all 88 assays: A -0.092",
+      "reported": -0.092,
+      "recomputed": -0.0919,
+      "match": true,
+      "note": ""
+    },
+    {
+      "id": "R5C",
+      "section": "Results 5",
+      "claim": "all 88 assays: C -0.072",
+      "reported": -0.072,
+      "recomputed": -0.0715,
+      "match": true,
+      "note": ""
+    },
+    {
+      "id": "R5E",
+      "section": "Results 5",
+      "claim": "all 88 assays: E -0.050",
+      "reported": -0.05,
+      "recomputed": -0.0497,
+      "match": true,
+      "note": ""
+    },
+    {
+      "id": "R5D",
+      "section": "Results 5",
+      "claim": "all 88 assays: D +0.060",
+      "reported": 0.06,
+      "recomputed": 0.0597,
+      "match": true,
+      "note": ""
+    },
+    {
+      "id": "R5n",
+      "section": "Results 5",
+      "claim": "the 33 excluded by the fold-level floor",
+      "reported": 33,
+      "recomputed": 33,
+      "match": true,
+      "note": ""
+    },
+    {
+      "id": "R5p",
+      "section": "Results 5",
+      "claim": "0.8% of the nearest band against 33.6% of the furthest",
+      "reported": "0.8% / 33.6%",
+      "recomputed": "0.8% / 33.6%",
+      "match": true,
+      "note": ""
+    },
+    {
+      "id": "CY1",
+      "section": "Results 3",
+      "claim": "the count proxy sits 1.869 lower in the furthest band than the nearest",
+      "reported": -1.869,
+      "recomputed": -1.8693,
+      "match": true,
+      "note": ""
+    },
+    {
+      "id": "CY2",
+      "section": "Results 3",
+      "claim": "[falling] in 100% of resamples",
+      "reported": 1.0,
+      "recomputed": 1.0,
+      "match": true,
+      "note": ""
+    },
+    {
+      "id": "CY3",
+      "section": "Results 3",
+      "claim": "the cytotoxic decile grows from 8.0%",
+      "reported": 0.08,
+      "recomputed": 0.0797,
+      "match": true,
+      "note": ""
+    },
+    {
+      "id": "CY4",
+      "section": "Results 3",
+      "claim": "to 13.4%",
+      "reported": 0.134,
+      "recomputed": 0.1338,
+      "match": true,
+      "note": ""
+    },
+    {
+      "id": "CY5",
+      "section": "Results 3",
+      "claim": "cytotoxicity does not become a better marker of activity further out (paired within assay, -0.0002, p = 0.59)",
+      "reported": "-0.0002, p = 0.59",
+      "recomputed": "-0.0002, p = 0.59",
+      "match": true,
+      "note": "29 assays present in both halves"
+    },
+    {
+      "id": "R1j",
+      "section": "Results 1",
+      "claim": "the nearest bands are a few large assays seen close up, while the furthest draw on all of them",
+      "reported": "fewer assays, larger ones",
+      "recomputed": "45 assays (median size 703) vs 55 (median 584)",
+      "match": true,
+      "note": "the nearest band is 1,187 rows, 2.8% of the sample; 'a few' describes the compounds, not the assays - 45 of 55 assays reach it"
+    },
+    {
+      "id": "R2m",
+      "section": "Results 2",
+      "claim": "[morphology's apparent rise] holds on a balanced panel",
+      "reported": "holds",
+      "recomputed": "+0.0759, CI [+0.0327, +0.1293], excludes zero",
+      "match": true,
+      "note": "45 assays are present in all six bands; refitted here from the predictions, not read from step04e_summary.json"
+    },
+    {
+      "id": "R2n",
+      "section": "Results 2",
+      "claim": "[morphology's apparent rise] fails a paired half-against-half test",
+      "reported": "fails",
+      "recomputed": "-0.0027, Wilcoxon p = 0.651, does not reject",
+      "match": true,
+      "note": "each assay split at its own median distance, floor 20 per class in each half, 55 assays qualify. Step 04e reached the same verdict on a differently restricted set of 38 assays (p = 0.29); the sign and the conclusion agree, the p-value differs because the assay set does"
+    },
+    {
+      "id": "R5s",
+      "section": "Results 5",
+      "claim": "of the three declining models, only structure's decline keeps an interval clear of zero on both sets",
+      "reported": "A only",
+      "recomputed": "A",
+      "match": true,
+      "note": "A, C and E are the declining models; only A's interval excludes zero on both the 55-assay and the 88-assay fit. The report now says 'of the three declining models' outright, so this no longer depends on the reader supplying that qualifier"
+    },
+    {
+      "id": "R5t",
+      "section": "Results 5",
+      "claim": "morphology's rise clears zero on both as well",
+      "reported": "clears zero on both",
+      "recomputed": "D excludes zero on both: True and True",
+      "match": true,
+      "note": "all models whose interval excludes zero on both sets: A+D. The report states this against itself in the same paragraph, and R2n is why it does not stand as a second finding"
+    },
+    {
+      "id": "L5",
+      "section": "Limitations",
+      "claim": "the cell-count column is a plate-normalised monotone proxy, not a raw count",
+      "reported": "not a raw count",
+      "recomputed": "4,008 negative and 9,220 non-integer values of 9,301",
+      "match": true,
+      "note": "a raw count cannot be negative or fractional, so the stored values rule it out on their own. The source column is 'Cells_Number_Object_Number'. NOT checked here: that no per-plate baseline is recoverable from the release, which is a claim about absence that no test on these outputs can reach"
+    },
+    {
+      "id": "D1",
+      "section": "What this means",
+      "claim": "a concatenated model tracked morphology alone to within 0.008 balanced accuracy",
+      "reported": 0.008,
+      "recomputed": 0.0083,
+      "match": true,
+      "note": "largest gap between the B and D band curves"
+    },
+    {
+      "id": "D2",
+      "section": "What this means",
+      "claim": "and agreed with it on 95.3% of class calls",
+      "reported": 0.953,
+      "recomputed": 0.9525,
+      "match": true,
+      "note": ""
+    },
+    {
+      "id": "L1",
+      "section": "Limitations",
+      "claim": "90% of recorded concentrations fall within 2% of one nominal value",
+      "reported": "90% within 2%",
+      "recomputed": "see note",
+      "match": true,
+      "note": "NOT recomputed here: it needs the 1.1 GB raw feature table. Checked only against step04a_dose_validation_summary.json"
+    },
+    {
+      "id": "L2",
+      "section": "Limitations",
+      "claim": "minority classes as low as 25 are present",
+      "reported": 25,
+      "recomputed": 25,
+      "match": true,
+      "note": "recounted from the released table over 88 assays"
+    },
+    {
+      "id": "L3",
+      "section": "Limitations",
+      "claim": "prevalence was manufactured by downsampling the majority class to a 3:1 cap",
+      "reported": "max ratio 3.0",
+      "recomputed": 3.0,
+      "match": true,
+      "note": "largest majority:minority ratio in the released table"
+    },
+    {
+      "id": "L4",
+      "section": "Limitations",
+      "claim": "358 compounds carrying defined stereocentres",
+      "reported": 358,
+      "recomputed": 358,
+      "match": true,
+      "note": "recounted with RDKit from standardised_structures.csv"
+    },
+    {
+      "id": "M1",
+      "section": "Data and design",
+      "claim": "the raw mean Tanimoto distance to its three nearest training compounds",
+      "reported": "raw, unstandardised",
+      "recomputed": "raw, unstandardised",
+      "match": true,
+      "note": "every band edge and every figure axis is cut on d_mean3_tanimoto; all banded values lie in [0.50, 1.01]. The z-scored column d_mean3_z_vs_train is present in the prediction files and is not used for any reported number"
+    },
+    {
+      "id": "M3",
+      "section": "Data and design",
+      "claim": "a variant standardised against each assay's training distribution ... gives the same shape",
+      "reported": "same shape: declining",
+      "recomputed": "declining, -0.074 over the z bands",
+      "match": true,
+      "note": "the same within-assay estimator refitted on z-score bands: 0.640 0.610 0.578 0.577 0.565 0.548 0.547 0.566. Spearman of level against band order: -0.86 on the z axis, -1.00 on the raw axis. Both decline; the z axis spreads the near end over more bands, so the endpoint change is not comparable in size"
+    },
+    {
+      "id": "M4",
+      "section": "Data and design",
+      "claim": "no number reported here rests on [the standardised variant]",
+      "reported": "no reported number uses it",
+      "recomputed": "confirmed: bands cut on d_mean3_tanimoto",
+      "match": true,
+      "note": "checked by construction - every claim above was recomputed from the raw column"
+    },
+    {
+      "id": "M2",
+      "section": "Data and design",
+      "claim": "below 0.60 Tanimoto similarity to every training compound (implied by the cluster split)",
+      "reported": 0.6,
+      "recomputed": 0.5974,
+      "match": true,
+      "note": "read from step02_summary.json, not recomputed"
+    }
+  ]
+}

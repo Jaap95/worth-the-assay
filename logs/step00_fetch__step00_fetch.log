@@ -1,0 +1,35 @@
+[2026-12-15T10:04:06+00:00] ========================================================================
+[2026-12-15T10:04:06+00:00] Step 00 - Fetch | Zenodo record 7589312 (10.5281/zenodo.7589312)
+[2026-12-15T10:04:06+00:00] Data directory:   <project>/data/zenodo_7589312
+[2026-12-15T10:04:06+00:00] Output directory: <project>/step00_fetch
+[2026-12-15T10:04:18+00:00] Read record metadata from https://zenodo.org/api/records/7589312
+[2026-12-15T10:04:18+00:00] Record title:   Merging Bioactivity Predictions from Cell Morphology and Chemical Fingerprint Models Using Similarity to Training Data
+[2026-12-15T10:04:18+00:00] Record version: 2 | resolved DOI: 10.5281/zenodo.7589312
+[2026-12-15T10:04:18+00:00] Record lists 7 file(s); this step wants 2.
+[2026-12-15T10:04:18+00:00] ------------------------------------------------------------------------
+[2026-12-15T10:04:18+00:00] File: Public_assay_data_filtered_88_inchi.csv
+[2026-12-15T10:04:18+00:00]   Published md5 matches pinned value (a52895a6a8480d25343d7e7b6fdbcc24).
+[2026-12-15T10:04:18+00:00]   Downloading 2,757,482 bytes from https://zenodo.org/api/records/7589312/files/Public_assay_data_filtered_88_inchi.csv/content
+[2026-12-15T10:04:25+00:00]   size   : 2,757,482 bytes  (ok)
+[2026-12-15T10:04:25+00:00]   md5    : a52895a6a8480d25343d7e7b6fdbcc24  (ok)
+[2026-12-15T10:04:25+00:00]   sha256 : 664ba2cbbb24b58d27f07edc3d392deddacf4b7ebf3a99529b0353f2044df950
+[2026-12-15T10:04:25+00:00]   Verified. File set read-only (0444).
+[2026-12-15T10:04:25+00:00] ------------------------------------------------------------------------
+[2026-12-15T10:04:25+00:00] File: Cell_Painting_Median_Features_Median_doses.csv
+[2026-12-15T10:04:25+00:00]   Published md5 matches pinned value (635daafefd295b1a48aeb19fc7674d55).
+[2026-12-15T10:04:25+00:00]   Downloading 1,104,076,881 bytes from https://zenodo.org/api/records/7589312/files/Cell_Painting_Median_Features_Median_doses.csv/content
+[2026-12-15T10:04:36+00:00]   1,048,576 / 1,104,076,881 bytes (  0.1%) 0.1 MB/s
+[2026-12-15T10:04:46+00:00]   141,557,760 / 1,104,076,881 bytes ( 12.8%) 6.9 MB/s
+[2026-12-15T10:04:56+00:00]   305,135,616 / 1,104,076,881 bytes ( 27.6%) 10.0 MB/s
+[2026-12-15T10:05:06+00:00]   492,830,720 / 1,104,076,881 bytes ( 44.6%) 12.1 MB/s
+[2026-12-15T10:05:16+00:00]   664,797,184 / 1,104,076,881 bytes ( 60.2%) 13.1 MB/s
+[2026-12-15T10:05:26+00:00]   850,395,136 / 1,104,076,881 bytes ( 77.0%) 14.0 MB/s
+[2026-12-15T10:05:36+00:00]   1,031,798,784 / 1,104,076,881 bytes ( 93.5%) 14.6 MB/s
+[2026-12-15T10:05:40+00:00]   size   : 1,104,076,881 bytes  (ok)
+[2026-12-15T10:05:40+00:00]   md5    : 635daafefd295b1a48aeb19fc7674d55  (ok)
+[2026-12-15T10:05:40+00:00]   sha256 : 64c6a7a85d53c29c3d690d76bdb39fa2e4eda99cbe4c0fb6ea9a2b53c72d4471
+[2026-12-15T10:05:40+00:00]   Verified. File set read-only (0444).
+[2026-12-15T10:05:40+00:00] ========================================================================
+[2026-12-15T10:05:40+00:00] Manifest written: <project>/step00_fetch/manifest.json
+[2026-12-15T10:05:40+00:00] Table written:    <project>/step00_fetch/manifest.tsv
+[2026-12-15T10:05:40+00:00] STEP 00 OK - 2 file(s) fetched and verified.

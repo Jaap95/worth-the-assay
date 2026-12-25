@@ -1,0 +1,166 @@
+==============================================================================
+Sentence-by-sentence coverage of DRAFT_report.md
+==============================================================================
+  report          : final, 17 December 2026
+  units           : 88  (64 sentences, 24 structural)
+
+  checked       :  49   (19 of them carry an untested clause)
+  not-a-claim   :   1
+  unchecked     :  14
+
+  claim ids cited : 73 distinct
+
+------------------------------------------------------------------------------
+UNCHECKED - what no test here reaches
+------------------------------------------------------------------------------
+
+  [6] Models that predict compound bioactivity from chemical structure degrade as test compounds become structurally unlike the training set.
+      -> Background assertion about structure-based models in general. This work demonstrates it for its own 55 assays (S4, R1c); the general claim is not tested.
+
+  [7] Phenotypic profiling is widely proposed as the remedy, on the reasoning that cells respond to what a molecule does rather than to what it looks like.
+      -> Claim about the literature - 'widely proposed'. No survey or citation count was done.
+
+  [19] No assay was selected using any model outcome.
+      -> Procedural assurance. Evidenced by the locked assay list and the order of the commits, not by any test here.
+
+  [35] **Any applicability-domain analysis that pools across assays of differing size will understate the decay it is trying to measure.**
+      -> Universal generalisation to any applicability-domain analysis. Demonstrated here for 55 assays; asserted for all.
+
+  [42] Blending a level model into a declining one flattens the result whatever the level model knows.
+      -> A general statement about what blending does. The sweep (R2e4, R2f) demonstrates it for this pair of models; the 'whatever the level model knows' generalisation is not tested.
+
+  [43] **The crossover is a property of the blend, not evidence that morphology understands distant chemistry.**
+      -> Interpretive conclusion. It follows from the sweep but is not itself a measurable quantity.
+
+  [48] This argument generalises beyond this dataset.
+      -> Explicit generalisation beyond the dataset. Now worded as 'This argument generalises', which states it as reasoning rather than as a measured result - which is what it is. Still untested, and now honestly labelled as untestable.
+
+  [50] A structure-blind model has no reason to degrade along it, so any such model will appear to rescue performance at high distance whether or not it carries relevant information.
+      -> Theoretical argument about structure-blind models in general. This is the paper's central methodological point and it is reasoned, not measured.
+
+  [51] Published demonstrations of phenotypic profiling outperforming structure on "novel chemistry" (Camilleri et al. 2024) have this shape and would benefit from the same control.
+      -> Claim about other published work. It now names a specific instance (Camilleri et al. 2024) rather than gesturing at a literature, which makes it checkable in principle and still unchecked here: whether that paper has this shape was not tested, and no survey of the wider literature was done.
+
+  [56] Seal et al. (2026) report cell count matching full Cell Painting profiles on existing benchmarks, and attribute that to those benchmarks being biased toward viability-related endpoints.
+      -> A statement about another group's published finding and about their explanation for it. Nothing in this repository tests either half. It replaces an earlier, looser paraphrase that had said they 'report the same'.
+
+  [57] On a curated 24-assay protein-target benchmark of their own, the full profiles did beat a cell-count baseline; the panel used here is one of the existing kind, and Limitations scopes result 3 accordingly.
+      -> Three things, none of them tested here. That the full profiles beat a cell-count baseline on their 24-assay benchmark is their result, and it is the strongest published counter-evidence to this report's result 3, reported here for that reason. That this panel is one of the existing viability-biased kind is a classification nobody checked in this work: no assay of the 55 was examined for viability bias. The pointer to Limitations is a cross-reference, true by inspection.
+
+  [62] Out there the choice of model is close to immaterial and every model is weak.
+      -> Interpretive. Supported by R4a and R2j, not tested as stated.
+
+  [78] The panel used here is an existing benchmark of the kind Seal et al. (2026) identify as viability-biased, which is the most likely reason a cell count does so much of the work, so result 3 should not be read as a general claim about morphological profiling.
+      -> An interpretive scoping claim. It rests on classifying this panel as one of the viability-biased benchmarks Seal et al. 2026 identify, which is not tested here: no assay of the 55 was examined for viability bias in this work. It limits result 3 only, and results 1, 2 and 4 do not depend on it.
+
+  [82] Cells are U2OS only; profiles are medians across doses.
+      -> Source metadata about the cell line and the dose aggregation. Not verified against the deposit.
+
+------------------------------------------------------------------------------
+CHECKED BUT PARTIAL - a tested sentence with an untested clause
+------------------------------------------------------------------------------
+
+  [8] Testing this on 9,112 compounds across 55 public assays, with whole structural clusters held out...
+      tested   : C7 C3 M2 S1 R2j R2f
+      untested : 'the published signature of it working' characterises other papers' results; only this dataset's sweep was tested
+
+  [15] Compounds, morphological profiles and assay outcomes come from one public deposit (Seal et al. 2...
+      tested   : P1 P2 C2
+      untested : 'U2OS cells' and 'drawn from ChEMBL and PubChem' are source metadata, not verified against the deposit
+
+  [16] Structures were standardised to the parent fragment and 1,024-bit radius-2 Morgan fingerprints r...
+      tested   : C4
+      untested : 'standardised to the parent fragment' is a method statement, recorded in step01_summary.json but not re-derived here
+
+  [18] Assays were kept where every cross-validation test fold held at least 20 actives and 20 inactive...
+      tested   : C7c C3
+      untested : that every test fold held at least 20 of each class is the selection rule, read from step01_summary.json, not re-derived
+
+  [20] Within each assay, compounds were clustered by structure and whole clusters held out across five...
+      tested   : C6 M2
+      untested : M2 is read from step02_summary.json rather than recomputed from the fingerprints
+
+  [21] Each test compound carries a distance: the raw mean Tanimoto distance to its three nearest train...
+      tested   : M1
+      untested : the attribution to Hosni et al. 2026 for the continuous applicability-domain framing is bibliographic, and nothing here tests it
+
+  [23] Four models were trained on identical splits and scored on identical test compounds: structure a...
+      tested   : C8
+      untested : 'at a weight fixed in advance' is procedural
+
+  [33] Assay size and distance are nearly the same axis: the correlation between log assay size and med...
+      tested   : R1i
+      untested : 'because a larger assay packs its chemical space more densely' is a mechanism, not a measured quantity
+
+  [34] The nearest bands are therefore a few large assays seen close up, while the furthest draw on all...
+      tested   : R1j
+      untested : 'a few' describes the compounds, not the assays: 45 of 55 assays reach the nearest band, but they contribute only 2.8% of the rows
+
+  [55] The crudest thing a photograph of cells reports (roughly how many survived) does what the entire...
+      tested   : C5 R2j R2k R3e
+      untested : 'roughly how many survived' is an interpretation of the proxy that Step 04a could NOT validate against concentration; the report says so in its Limitations
+
+  [61] Past roughly 0.65 Tanimoto distance (71% of the compounds), all four models sit between 0.54 and...
+      tested   : R4a R4b R3e
+      untested : 'with heavily overlapping intervals' is qualitative and not tested; the intervals are in tables/step04d_paper_figure__paper_figure_curves.csv
+
+  [64] Refitting on all 88 assays, including the 33 excluded by the fold-level floor, leaves the primar...
+      tested   : R5n
+      untested : 'leaves the primary curves bit-identical' is Step 04f's own integrity check (0.000e+00 against step04d_summary.json); verify_report.py recomputes the 88-assay changes but not that bit- identity
+
+  [65] All four signs are kept, the ordering is unchanged, and every interval overlaps its 55-assay cou...
+      tested   : R5A R5C R5E R5D
+      untested : 'the ordering is unchanged' and 'every interval overlaps its 55-assay counterpart' are not separately tested; the intervals come from Step 04f and are not recomputed here
+
+  [66] Precision falls slightly: of the three declining models, only structure's decline keeps an inter...
+      tested   : R5s
+      untested : 'precision falls slightly' is not separately quantified
+
+  [68] The held-back assays land almost entirely at the far end (0.8% of the nearest band against 33.6%...
+      tested   : R5p
+      untested : 'the same size-distance coupling as in result 1, seen from the other side' is an interpretive link
+
+  [73] For method: an applicability-domain curve estimated by pooling across assays is biased toward un...
+      tested   : D1 D2 S3 R1g
+      untested : 'lets the continuous features crowd structure out' is a mechanism, and 'a structure-blind comparator will flatter itself' is a generalisation; neither is tested
+
+  [76] The cell-count column is a plate-normalised monotone proxy derived from the median object index,...
+      tested   : L5
+      untested : 'no per-plate baseline is recoverable from the release' is a claim about absence that no test on these outputs can reach
+
+  [77] Concentration could not validate it: the released profiles are medians across doses and 90% of r...
+      tested   : L1
+      untested : 'the released profiles are medians across doses' is source metadata
+
+  [79] Labels are binary hit calls of varying quality, and their prevalence was manufactured by downsam...
+      tested   : L3
+      untested : 'binary hit calls of varying quality' is qualitative; 'no prevalence-dependent metric is reported' is a statement about this report, true by inspection
+
+------------------------------------------------------------------------------
+NOT A CLAIM
+------------------------------------------------------------------------------
+  [44] Flattening is also not the same as helping.  -> Rhetorical bridge.
+
+==============================================================================
+HOW TO READ THIS
+==============================================================================
+  A verdict of 'unchecked' is not a verdict of 'wrong'. The ones
+  above are claims about the literature, generalisations beyond
+  this dataset, interpretations, a procedural assurance and source
+  metadata - the kind of sentence a numerical check cannot reach,
+  and which a reader should weigh as argument rather than as
+  measurement. None of them is a number.
+
+  The first pass was different. It found four sentences whose
+  numbers sat in the outputs but were never recomputed, and
+  closing those four took five claims: R1j, R2m, R2n, R5s and L5,
+  two of them for the one sentence that makes two separate claims.
+  All five are cited by checked sentences above.
+
+  This map is only as good as the reading behind it; a sentence
+  can be misclassified, and the mapping is hand-written.
+
+  Written:
+    <project>/verification/coverage_table.csv
+    <project>/verification/coverage_summary.json
+    <project>/verification/coverage_pass.log

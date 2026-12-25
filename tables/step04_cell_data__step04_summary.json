@@ -1,0 +1,215 @@
+{
+  "step": "step04_cell_data",
+  "generated_utc": "2026-12-16T17:23:03+00:00",
+  "models": {
+    "A": "structure only",
+    "B": "structure + full Cell Painting profile",
+    "C": "structure + cell count alone"
+  },
+  "cell_count_proxy": "Cells_Number_Object_Number",
+  "cell_count_proxy_dose_validation": "NOT_VALIDATED - see step04a_dose_validation_summary.json; the released file has no usable concentration range, so the proxy is supported by internal evidence only",
+  "forest": {
+    "n_estimators": 500,
+    "max_features": "sqrt",
+    "min_samples_leaf": 1,
+    "class_weight": "balanced",
+    "threshold": 0.5,
+    "seed": 20261215
+  },
+  "splits": [
+    "cluster",
+    "random"
+  ],
+  "primary_split": "cluster",
+  "n_assays": 55,
+  "n_forests": 1650,
+  "n_test_predictions": 85420,
+  "common_evaluation_set": {
+    "compounds_in_splits": 9112,
+    "no_cell_profile": 0,
+    "any_missing_cell_feature": 0,
+    "dropped_from_all_three": 0,
+    "dropped_per_assay": 0,
+    "dropped_per_band": 0,
+    "note": "nothing dropped; the three models run on identical test sets by construction"
+  },
+  "prepared_estimator_matches_step03b_estimator": true,
+  "model_A_reproduces_step03": {
+    "rows_compared": 85420,
+    "max_abs_probability_difference": 0.0,
+    "class_calls_differing": 0,
+    "labels_differing": 0,
+    "bit_for_bit": true
+  },
+  "fe_bands": [
+    "0.50-0.55",
+    "0.55-0.60",
+    "0.60-0.65",
+    "0.65-0.70",
+    "0.70-0.75",
+    "0.75+"
+  ],
+  "n_bootstrap_whole_assay": 400,
+  "within_assay_curves": {
+    "A": {
+      "0.50-0.55": 0.6485689121091396,
+      "0.55-0.60": 0.6050644614662868,
+      "0.60-0.65": 0.5797009332643279,
+      "0.65-0.70": 0.5749066314417522,
+      "0.70-0.75": 0.5557024737437115,
+      "0.75+": 0.5438583324877897
+    },
+    "B": {
+      "0.50-0.55": 0.5029852730807035,
+      "0.55-0.60": 0.5035615182731438,
+      "0.60-0.65": 0.5508259640671338,
+      "0.65-0.70": 0.5594481506976496,
+      "0.70-0.75": 0.5577662138406145,
+      "0.75+": 0.5625623077481944
+    },
+    "C": {
+      "0.50-0.55": 0.6384804097825709,
+      "0.55-0.60": 0.606389622219193,
+      "0.60-0.65": 0.586773842578619,
+      "0.65-0.70": 0.570263358330081,
+      "0.70-0.75": 0.5672934278995455,
+      "0.75+": 0.558414468657002
+    }
+  },
+  "within_assay_differences": {
+    "B-A": {
+      "0.50-0.55": -0.14558363902850047,
+      "0.55-0.60": -0.10150294319314601,
+      "0.60-0.65": -0.028874969197194796,
+      "0.65-0.70": -0.015458480744102686,
+      "0.70-0.75": 0.0020637400969035005,
+      "0.75+": 0.01870397526041096
+    },
+    "C-A": {
+      "0.50-0.55": -0.010088502326561315,
+      "0.55-0.60": 0.0013251607529059508,
+      "0.60-0.65": 0.007072909314291261,
+      "0.65-0.70": -0.004643273111671157,
+      "0.70-0.75": 0.011590954155833954,
+      "0.75+": 0.014556136169211673
+    },
+    "B-C": {
+      "0.50-0.55": -0.1354951367018058,
+      "0.55-0.60": -0.10282810394604656,
+      "0.60-0.65": -0.035947878511484344,
+      "0.65-0.70": -0.010815207632431309,
+      "0.70-0.75": -0.009527214058931435,
+      "0.75+": 0.00414783909118642
+    }
+  },
+  "decay_across_bands": {
+    "A": -0.10471057962134989,
+    "B": 0.05957703466749087,
+    "C": -0.08006594112556897
+  },
+  "rescue_far_minus_near": {
+    "B-A": {
+      "near_band": "0.50-0.55",
+      "far_band": "0.75+",
+      "near": -0.14558363902850047,
+      "far": 0.01870397526041096,
+      "far_minus_near": 0.16428761428891142,
+      "ci95": [
+        0.07395063226705643,
+        0.2621950090828807
+      ],
+      "frac_boot_above_zero": 1.0
+    },
+    "C-A": {
+      "near_band": "0.50-0.55",
+      "far_band": "0.75+",
+      "near": -0.010088502326561315,
+      "far": 0.014556136169211673,
+      "far_minus_near": 0.02464463849577299,
+      "ci95": [
+        0.00690207480794759,
+        0.045224846809043734
+      ],
+      "frac_boot_above_zero": 0.9975
+    },
+    "B-C": {
+      "near_band": "0.50-0.55",
+      "far_band": "0.75+",
+      "near": -0.1354951367018058,
+      "far": 0.00414783909118642,
+      "far_minus_near": 0.13964297579299223,
+      "ci95": [
+        0.052349818166427683,
+        0.23234873591850955
+      ],
+      "frac_boot_above_zero": 0.9975
+    }
+  },
+  "confound_in_B_vs_A": {
+    "issue": "max_features='sqrt' means model B draws fewer fingerprint bits per split than model A, so B is not A plus information with nothing else changed",
+    "model_A_features": 1024,
+    "model_A_drawn_per_split": 32.0,
+    "model_B_features": 2805,
+    "model_B_drawn_per_split": 52.96225070746144,
+    "model_B_expected_fingerprint_bits_per_split": 19.334525748463644,
+    "fingerprint_per_split_relative_to_A": 0.6042039296394889,
+    "affects_model_C": false,
+    "model_C_features": 1025,
+    "why_C_is_clean": "C adds a single column, so its per-split fingerprint draw is unchanged to the nearest bit",
+    "status": "reported, not fixed; fixing it changes the model specification PLAN.md fixes and is the author's decision"
+  },
+  "per_assay_band_wilcoxon": {
+    "B-A": {
+      "median_difference": -0.0017867352773013323,
+      "n_pairs": 193,
+      "fraction_first_better": 0.48186528497409326,
+      "wilcoxon_p": 0.3345541499225585
+    },
+    "C-A": {
+      "median_difference": 0.0029239766081871066,
+      "n_pairs": 193,
+      "fraction_first_better": 0.5284974093264249,
+      "wilcoxon_p": 0.013716825718603573
+    },
+    "B-C": {
+      "median_difference": -0.003225806451612856,
+      "n_pairs": 193,
+      "fraction_first_better": 0.47668393782383417,
+      "wilcoxon_p": 0.05980841303244969
+    }
+  },
+  "random_split_curves": {
+    "A": {
+      "0.50-0.55": 0.655910319076539,
+      "0.55-0.60": 0.6217196829679484,
+      "0.60-0.65": 0.5944284478905532,
+      "0.65-0.70": 0.5887233163891469,
+      "0.70-0.75": 0.5599198314228805,
+      "0.75+": 0.551902643662396
+    },
+    "B": {
+      "0.50-0.55": 0.5268386564021316,
+      "0.55-0.60": 0.5187263401773905,
+      "0.60-0.65": 0.528841379019477,
+      "0.65-0.70": 0.5620372210342341,
+      "0.70-0.75": 0.56683657055039,
+      "0.75+": 0.5571897057370698
+    },
+    "C": {
+      "0.50-0.55": 0.6563570212529147,
+      "0.55-0.60": 0.6194852828851498,
+      "0.60-0.65": 0.598324671657903,
+      "0.65-0.70": 0.588192636208505,
+      "0.70-0.75": 0.5687133209426258,
+      "0.75+": 0.5592720157527449
+    }
+  },
+  "outputs": {
+    "figure": "fig_step04_three_models.png",
+    "predictions": "predictions.csv.gz",
+    "within_assay_band_curves": "within_assay_band_curves.csv",
+    "per_assay_band_metrics": "per_assay_band_metrics.csv",
+    "per_band_counts": "per_band_counts.csv",
+    "pooled_band_metrics": "pooled_band_metrics.csv"
+  }
+}

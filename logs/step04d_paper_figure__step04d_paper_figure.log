@@ -1,0 +1,97 @@
+==============================================================================
+Step 04d - the paper figure, rebuilt with honest labels
+==============================================================================
+  started : 2026-12-17T11:58:51+00:00
+
+  Step 04's model B is dropped from the figure. Step 04b showed it tracks
+  morphology alone to within 0.008 balanced accuracy, agrees with it on
+  95.3% of class calls and correlates 0.971 with it, against 0.439 with
+  structure alone. A line labelled 'structure + cell profile' that is really
+  a morphology model cannot sit in the figure the paper rests on. It stays
+  in DECISIONS.md as the finding it is.
+
+  test predictions (cluster) : 42,710 over 55 assays
+
+------------------------------------------------------------------------------
+INTEGRITY  recomputed curves against step04b_summary.json
+------------------------------------------------------------------------------
+  model A  max |difference| = 0.000e+00
+  model C  max |difference| = 0.000e+00
+  model E  max |difference| = 0.000e+00
+  model D  max |difference| = 0.000e+00
+  agree: YES
+
+  Resampling whole assays, 400 times.
+    100/400
+    200/400
+    300/400
+    400/400
+
+------------------------------------------------------------------------------
+THE FIGURE'S NUMBERS  within-assay balanced accuracy
+------------------------------------------------------------------------------
+  band                             A                     C                     E                     D
+  0.50-0.55       0.649 [0.582,0.720]    0.638 [0.571,0.707]    0.620 [0.568,0.685]    0.498 [0.450,0.543]
+  0.55-0.60       0.605 [0.566,0.652]    0.606 [0.567,0.650]    0.567 [0.533,0.609]    0.500 [0.460,0.544]
+  0.60-0.65       0.580 [0.550,0.610]    0.587 [0.561,0.616]    0.569 [0.543,0.597]    0.550 [0.520,0.579]
+  0.65-0.70       0.575 [0.555,0.597]    0.570 [0.548,0.593]    0.573 [0.554,0.594]    0.551 [0.532,0.575]
+  0.70-0.75       0.556 [0.537,0.575]    0.567 [0.546,0.588]    0.558 [0.538,0.580]    0.556 [0.534,0.576]
+  0.75+           0.544 [0.522,0.565]    0.558 [0.537,0.578]    0.559 [0.537,0.578]    0.564 [0.546,0.583]
+  change                      -0.105                -0.080                -0.061                +0.066
+
+------------------------------------------------------------------------------
+THE FUSION-WEIGHT SWEEP  the crossover is a dial
+------------------------------------------------------------------------------
+  Every point is the same two forests. Only the weight on the morphology
+  forest changes, and it is changed by hand, not fitted. If morphology knew
+  something about distant chemistry that structure does not, the change
+  across bands would not be a smooth monotone function of how much of it you
+  stir in.
+
+  weight on D    change near to far                95% CI
+  0.00                       -0.105      [-0.187, -0.032]
+  0.05                       -0.103      [-0.182, -0.031]
+  0.10                       -0.103      [-0.185, -0.031]
+  0.15                       -0.100      [-0.175, -0.030]
+  0.20                       -0.104      [-0.178, -0.040]
+  0.25                       -0.099      [-0.163, -0.044]
+  0.30                       -0.093      [-0.154, -0.043]
+  0.35                       -0.092      [-0.154, -0.037]
+  0.40                       -0.088      [-0.150, -0.033]
+  0.45                       -0.067      [-0.133, -0.008]
+  0.50                       -0.061      [-0.123, -0.007]
+  0.55                       -0.043      [-0.104, +0.005]
+  0.60                       -0.016      [-0.072, +0.029]
+  0.65                       -0.009      [-0.063, +0.038]
+  0.70                       +0.007      [-0.042, +0.050]
+  0.75                       +0.014      [-0.038, +0.063]
+  0.80                       +0.033      [-0.008, +0.078]
+  0.85                       +0.049      [+0.006, +0.092]
+  0.90                       +0.063      [+0.022, +0.109]
+  0.95                       +0.054      [+0.011, +0.101]
+  1.00                       +0.066      [+0.022, +0.115]
+
+  The curve crosses zero at a morphology weight of about 0.68: below that the blend still decays with distance, above it the blend rises.
+
+------------------------------------------------------------------------------
+COMPOUNDS AND ASSAYS PER BAND
+------------------------------------------------------------------------------
+  band                n  actives  inactives  assays  reportable
+  0.40-0.45          19        8         11       6     too few
+  0.45-0.50         243       79        164      26         yes
+  0.50-0.55       1,187      394        793      45         yes
+  0.55-0.60       3,316    1,125      2,191      55         yes
+  0.60-0.65       7,468    2,515      4,953      55         yes
+  0.65-0.70      12,435    4,186      8,249      55         yes
+  0.70-0.75      12,357    4,149      8,208      55         yes
+  0.75+           5,685    1,892      3,793      55         yes
+
+  Written:
+    <project>/step04d_paper_figure/fig_paper_main.png
+    <project>/step04d_paper_figure/paper_figure_curves.csv
+    <project>/step04d_paper_figure/fusion_weight_sweep.csv
+    <project>/step04d_paper_figure/per_band_counts.csv
+    <project>/step04d_paper_figure/step04d_summary.json
+    <project>/step04d_paper_figure/step04d_paper_figure.log
+
+  finished : 2026-12-17T12:00:39+00:00

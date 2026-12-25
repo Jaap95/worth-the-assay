@@ -1,0 +1,100 @@
+==============================================================================
+Step 04g - are A, C and E distinguishable in the far bands?
+==============================================================================
+  started : 2026-12-17T10:36:00+00:00
+
+  Overlapping confidence bands are not a test. The three models are scored
+  on the SAME compounds in the same assays, so the paired difference is far
+  better determined than either curve on its own, and two heavily
+  overlapping curves can still differ reliably. The reverse also holds: they
+  can fail to differ. This settles it either way.
+
+  bands : ['0.65-0.70', '0.70-0.75', '0.75+']
+  pairs : A vs C, A vs E, C vs E
+
+------------------------------------------------------------------------------
+1  PAIRED DIFFERENCE, THE PAPER'S OWN ESTIMATOR
+------------------------------------------------------------------------------
+  Per-compound difference in correctness, within assay, 95% interval
+  from 400 resamples of whole assays.
+
+  band                               C - A                       E - A                       E - C
+  0.50-0.55         -0.010 [-0.027,+0.002]      -0.029 [-0.067,+0.011]      -0.019 [-0.057,+0.016]
+  0.55-0.60         +0.001 [-0.009,+0.013]      -0.038 [-0.067,-0.009]      -0.039 [-0.069,-0.010]
+  0.60-0.65         +0.007 [-0.001,+0.016]      -0.011 [-0.031,+0.007]      -0.018 [-0.037,-0.003]
+  0.65-0.70         -0.005 [-0.010,+0.002]      -0.002 [-0.015,+0.013]      +0.003 [-0.011,+0.018]
+  0.70-0.75         +0.012 [+0.006,+0.017]      +0.002 [-0.011,+0.015]      -0.009 [-0.020,+0.002]
+  0.75+             +0.015 [+0.005,+0.025]      +0.015 [-0.002,+0.035]      +0.000 [-0.016,+0.017]
+
+  Far bands only, each pair, does the interval exclude zero?
+    C - A   0.65-0.70: no    0.70-0.75: yes   0.75+: yes   
+    E - A   0.65-0.70: no    0.70-0.75: no    0.75+: no    
+    E - C   0.65-0.70: no    0.70-0.75: no    0.75+: no    
+
+------------------------------------------------------------------------------
+2  PER-ASSAY BALANCED ACCURACY, PAIRED WITHIN ASSAY
+------------------------------------------------------------------------------
+  One balanced accuracy per assay per band, floor 20 per class;
+  differences taken within assay, Wilcoxon signed-rank over assays,
+  Holm-corrected across the three pairs within each band.
+
+  0.65-0.70   assays: 50
+    pair        median diff   better      raw p     Holm p               verdict
+    C - A           -0.0070    36.0%     0.0196     0.0588   not distinguishable
+    E - A           -0.0042    42.0%      0.184      0.369   not distinguishable
+    E - C           -0.0052    46.0%      0.515      0.515   not distinguishable
+
+  0.70-0.75   assays: 55
+    pair        median diff   better      raw p     Holm p               verdict
+    C - A           +0.0119    70.9%   0.000252   0.000755       distinguishable
+    E - A           +0.0000    49.1%      0.826      0.826   not distinguishable
+    E - C           -0.0097    41.8%     0.0435     0.0869   not distinguishable
+
+  0.75+   assays: 43
+    pair        median diff   better      raw p     Holm p               verdict
+    C - A           +0.0088    53.5%     0.0184     0.0551   not distinguishable
+    E - A           +0.0048    62.8%      0.171      0.341   not distinguishable
+    E - C           -0.0044    37.2%      0.776      0.776   not distinguishable
+
+  far half, pooled bands   assays: 55
+    pair        median diff   better      raw p     Holm p               verdict
+    C - A           +0.0043    61.8%     0.0208     0.0623   not distinguishable
+    E - A           -0.0010    45.5%      0.907      0.907   not distinguishable
+    E - C           -0.0064    43.6%      0.307      0.613   not distinguishable
+
+==============================================================================
+FOR THE RECORD
+==============================================================================
+
+  C-A    DISTINGUISHABLE      paired interval excludes zero in 2/3 far bands (0.70-0.75, 0.75+);  Wilcoxon after Holm 1/4 (0.70-0.75)
+  E-A    NOT distinguishable  paired interval excludes zero in 0/3 far bands;  Wilcoxon after Holm 0/4
+  E-C    NOT distinguishable  paired interval excludes zero in 0/3 far bands;  Wilcoxon after Holm 0/4
+
+  FOR THE RECORD, PLAINLY. Late fusion (E) is NOT distinguishable from
+  structure alone (A) in any of the three furthest bands, by either test: 0
+  of 3 paired intervals exclude zero and 0 of 4 Wilcoxon tests survive Holm.
+  It is not distinguishable from the cell-count control (C) either. The one
+  pair that does separate is C against A: the single cell-count column beats
+  structure alone by +0.012 in 0.70-0.75 (Holm p = 0.0008) and the paired
+  interval also excludes zero at 0.75+ (+0.015), where Wilcoxon after Holm
+  is 0.055 and so falls just short.
+
+  So the report must not claim that late fusion helps in unfamiliar
+  chemistry. The only separation the far bands support is the cheap one-
+  column control over structure alone, and it is worth about a hundredth of
+  balanced accuracy. The 1,781-feature fusion is indistinguishable from
+  both.
+
+  HOW THIS SHOULD BE WRITTEN. The curves' own confidence bands overlap
+  heavily at the far end and nothing should be claimed from that overlap in
+  either direction, because the three models share their test compounds and
+  the paired difference is the quantity with the evidence in it. Where the
+  paired test is silent, the report should say the models are not
+  distinguishable there rather than that they are equal.
+
+  Written:
+    <project>/step04g_model_separability/per_assay_band_balanced_accuracy.csv
+    <project>/step04g_model_separability/step04g_summary.json
+    <project>/step04g_model_separability/step04g_model_separability.log
+
+  finished : 2026-12-17T10:36:28+00:00

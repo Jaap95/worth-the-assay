@@ -1,0 +1,72 @@
+==============================================================================
+Read-only audit: fingerprint stereochemistry, the dropped 400, scaffolds
+==============================================================================
+Nothing in this script writes to the modelling set. Numbers only.
+
+------------------------------------------------------------------------------
+Q1  WERE THE FINGERPRINTS COMPUTED WITH STEREOCHEMISTRY?
+------------------------------------------------------------------------------
+  Step 01 call: GetMorganGenerator(radius=2, fpSize=1024)  -- includeChirality not passed
+  RDKit default for includeChirality                  : False
+  L- vs D-alanine identical under Step 01's generator : True
+  L- vs D-alanine identical with includeChirality=True: False
+
+  ANSWER: WITHOUT stereochemistry. The fingerprints are flat; two
+  enantiomers are bit-for-bit identical in the stored matrix.
+
+  Retained modelling set, n = 9,301 compounds:
+    no chiral centre at all                 : 7,211
+    at least one DEFINED chiral centre      : 358
+    chiral centres, all undefined           : 1,732
+  So 358 compounds carry stereochemistry that the fingerprint discards.
+  Stored matrix: 9,301 x 1,024, mean bits set 43.9
+
+------------------------------------------------------------------------------
+Q2  THE 400 DROPPED GROUPS UNDER A FULL-STRUCTURE JOIN
+------------------------------------------------------------------------------
+  Rebuilding Step 01's standardisation over both tables ...
+    ... 5,000 / 30,404
+    ... 10,000 / 30,404
+    ... 15,000 / 30,404
+    ... 20,000 / 30,404
+    ... 25,000 / 30,404
+    ... 30,000 / 30,404
+  blocks joined on the 14-char skeleton      : 9,701
+  of those, >1 distinct parent structure     : 400   <- the dropped 400
+
+  Strict key = full parent InChIKey (stereo included), structure must
+  carry BOTH an assay label and a Cell Painting profile.
+    groups with >=1 strictly-matched structure : 400 of 400  (100.0%)
+    groups with none                           : 0
+    compounds recovered (distinct full keys)   : 575
+    of those, >1 CP profile row (needs median) : 0
+    modelling set 9,301 would become           : 9,876  (+6.2%)
+    recovered keys on >1 assay row             : 0
+    of those, contradicting labels             : 0
+
+------------------------------------------------------------------------------
+Q3  IS THE SCAFFOLD CONCERN COVERED BY THE CLUSTER SPLIT?
+------------------------------------------------------------------------------
+  clusters.csv: 9,301 compounds, 6,353 clusters
+
+  (a) EXACT Murcko scaffold
+      compounds with a ring scaffold        : 9,265
+      compounds with none (acyclic)         : 36
+      distinct scaffolds                    : 7,079
+      scaffolds spanning >1 cluster         : 0   <- 0 means fully covered
+
+  (b) GENERIC framework (atom types and bond orders erased)
+      distinct generic frameworks           : 4,220
+      frameworks spanning >1 cluster        : 815   <- NOT grouped by design
+      compounds in such frameworks          : 5,525
+        worst: 45 clusters share framework C1CCC(CCC2CCCC2)CC1 (73 compounds)
+        worst: 44 clusters share framework C1CCC(C2CCCC2)CC1 (106 compounds)
+        worst: 44 clusters share framework C1CCC(CCCCC2CCCCC2)CC1 (103 compounds)
+
+  (c) ACYCLIC compounds, deliberately not grouped
+      count                                 : 36
+      clusters they fall into               : 19
+
+==============================================================================
+Report written: <project>/step03_structure_model/audit_stereo_scaffold.txt
+==============================================================================

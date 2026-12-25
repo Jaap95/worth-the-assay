@@ -1,0 +1,96 @@
+{
+  "step": "step02_splits",
+  "generated_utc": "2026-12-15T14:34:30+00:00",
+  "status": "COMPLETE",
+  "inputs": {
+    "fingerprints": "step01_standardise_audit/fingerprints_morgan_r2_1024.npz",
+    "locked_assay_list": "step01_standardise_audit/LOCKED_assay_list.json",
+    "assay_table": "Public_assay_data_filtered_88_inchi.csv"
+  },
+  "design": {
+    "folds": 5,
+    "split_unit": "connected component of the similarity-and-scaffold graph",
+    "similarity_cutoff": 0.6,
+    "guarantee": "every test compound is below 0.60 Tanimoto similarity to every training compound of its own assay, i.e. at least 0.40 distance, by construction",
+    "scaffold_rule": "compounds sharing a Bemis-Murcko scaffold are forced into one cluster; acyclic compounds are not grouped together",
+    "per_assay": "split within each assay, not once globally",
+    "random_seed": 20261215,
+    "random_split_use": "comparison for the figure only; not used for modelling"
+  },
+  "labels": {
+    "rebuilt_from": "Public_assay_data_filtered_88_inchi.csv",
+    "rule": "one row per connectivity block, first non-null call per assay",
+    "verified_against": "step01_standardise_audit/per_assay_class_balance.csv",
+    "assays_checked": 88,
+    "mismatches": 0
+  },
+  "scaffolds": {
+    "compounds_without_ring_system": 36,
+    "distinct_scaffolds": 7079
+  },
+  "clustering": {
+    "clusters": 6353,
+    "largest_cluster": 295,
+    "largest_cluster_pct_of_set": 3.17,
+    "singletons": 5146,
+    "cutoff_sensitivity": {
+      "0.50": {
+        "n_clusters": 4605,
+        "largest_cluster": 1678,
+        "largest_cluster_pct_of_set": 18.04,
+        "singletons": 3522
+      },
+      "0.55": {
+        "n_clusters": 5755,
+        "largest_cluster": 502,
+        "largest_cluster_pct_of_set": 5.4,
+        "singletons": 4526
+      },
+      "0.60": {
+        "n_clusters": 6353,
+        "largest_cluster": 295,
+        "largest_cluster_pct_of_set": 3.17,
+        "singletons": 5146
+      }
+    }
+  },
+  "checks": {
+    "compound_in_one_fold_only": true,
+    "cluster_not_split_across_folds": true,
+    "scaffold_not_split_across_folds": true,
+    "worst_train_to_test_similarity": 0.5974,
+    "guarantee_holds": true,
+    "locked_assays_meeting_per_fold_floor": "55 of 55"
+  },
+  "distance": {
+    "definition": "Tanimoto distance to the nearest training compound, and mean distance to the 3 nearest, as PLAN.md Step 03 defines it (unstandardised here)",
+    "locked_assays_only": true,
+    "random_d_nearest_median": 0.6484,
+    "random_d_mean3_median": 0.681,
+    "random_d_mean3_p05": 0.5208,
+    "cluster_d_nearest_median": 0.6579,
+    "cluster_d_mean3_median": 0.688,
+    "cluster_d_mean3_p05": 0.5657,
+    "median_shift_random_to_cluster": 0.007,
+    "near_tail_pct_of_test_compounds": {
+      "random": {
+        "pct_within_0.30": 2.35,
+        "pct_within_0.40": 5.85,
+        "pct_within_0.50": 13.44
+      },
+      "cluster": {
+        "pct_within_0.30": 0.0,
+        "pct_within_0.40": 0.0,
+        "pct_within_0.50": 6.67
+      }
+    },
+    "note": "The medians barely differ because the compound set is diverse: under either split most test compounds are already far from training. The cluster split acts on the near tail, which it removes entirely down to the guaranteed floor."
+  },
+  "outputs": {
+    "splits": "splits.csv.gz",
+    "test_distances": "test_distances.csv.gz",
+    "per_assay": "per_assay_split_summary.csv",
+    "clusters": "clusters.csv",
+    "figure": "fig_step02_split_distance.png"
+  }
+}

@@ -1,0 +1,60 @@
+Step 02 - splits        started 2026-12-15T14:34:04+00:00
+  cutoff 0.60   folds 5   seed 20261215
+
+Inputs from Step 01
+  compounds                           : 9,301
+  locked primary assays               : 55
+
+Labels
+  assay table rows                    : 9,876
+  assay columns                       : 88
+  blocks carried forward from Step 01 : 9,301
+  label rebuild matches Step 01 on all 88 assays : OK
+  assays with usable labels           : 88
+
+Scaffolds
+  compounds with no ring system (no scaffold) : 36
+  distinct scaffolds                          : 7,079
+  scaffolds shared by >1 compound             : 977  covering 3,163 compounds
+  largest scaffold group                      : 252 compounds
+
+Clustering
+  Tanimoto similarity matrix : 9,301 x 9,301 float32 (330 MB)
+  cutoff                              : 0.60
+  clusters                            : 6,353
+  largest cluster                     : 295 compounds (3.2% of the set)
+  singletons                          : 5,146
+  cutoff sensitivity (clusters / largest cluster as % of set):
+    0.50   4,605   18.0%
+    0.55   5,755    5.4%
+    0.60   6,353    3.2%
+
+Splits
+  assays split                        : 88
+  split assignments written           : 97,494 rows
+
+Checks
+  a compound never appears in two folds of one split : OK
+  a cluster never straddles two folds                : OK
+  a scaffold never straddles two folds               : OK
+  worst train-to-test similarity, cluster split      : 0.5974  (< 0.60: OK)
+  locked assays meeting the per-fold floor           : 55 of 55
+
+Distance to the training set, locked assays only
+  random   n= 42,710  nearest: median 0.648 5th 0.381   mean-of-3: median 0.681 5th 0.521
+  cluster  n= 42,710  nearest: median 0.658 5th 0.488   mean-of-3: median 0.688 5th 0.566
+  median shift, random -> cluster     : +0.007 Tanimoto distance
+
+Near tail, locked assays only (cumulative % of test compounds)
+  random   within 0.30:  2.35%   within 0.40:  5.85%   within 0.50: 13.44%
+  cluster  within 0.30:  0.00%   within 0.40:  0.00%   within 0.50:  6.67%
+
+Outputs
+  <project>/step02_splits/splits.csv.gz
+  <project>/step02_splits/test_distances.csv.gz
+  <project>/step02_splits/per_assay_split_summary.csv
+  <project>/step02_splits/clusters.csv
+  <project>/step02_splits/fig_step02_split_distance.png
+  <project>/step02_splits/step02_summary.json
+
+Step 02 complete 2026-12-15T14:34:30+00:00

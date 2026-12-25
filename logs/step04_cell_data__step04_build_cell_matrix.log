@@ -1,0 +1,81 @@
+==============================================================================
+Step 04 stage 1 - Cell Painting matrix for the 9,301 kept compounds
+==============================================================================
+  started : 2026-12-16T15:15:00+00:00
+  compounds carried forward by Step 01 : 9,301
+  columns in the Cell Painting table   : 1,786
+  morphology feature columns           : 1,783
+  non-feature columns                  : ['InChICode_standardised', 'index', 'Metadata_mmoles_per_liter']
+
+  Re-checking the alias columns before dropping them:
+    Cytoplasm_Number_Object_Number identical to Cells_Number_Object_Number: True
+    Nuclei_Number_Object_Number identical to Cells_Number_Object_Number: True
+  feature columns after de-duplication : 1,781 (dropped 2 exact duplicates)
+
+------------------------------------------------------------------------------
+PASS 1  standardise the Cell Painting identifiers
+------------------------------------------------------------------------------
+  rows                : 30,404
+  unique raw InChI    : 30,404
+    standardised 5,000/30,404
+    standardised 10,000/30,404
+    standardised 15,000/30,404
+    standardised 20,000/30,404
+    standardised 25,000/30,404
+    standardised 30,000/30,404
+  standardised ok     : 30,404
+  failed              : 0
+  unique blocks       : 15,409
+
+  Agreement with Step 01 (step01_summary.json):
+    unique_inchi_seen      rebuilt   30,404   Step 01   30,404   OK
+    standardised_ok        rebuilt   30,404   Step 01   30,404   OK
+    cp_unique_blocks       rebuilt   15,409   Step 01   15,409   OK
+
+  CP rows whose block is a kept compound : 9,301
+  distinct kept blocks covered           : 9,301
+    joined_blocks          rebuilt    9,301   Step 01    9,301   OK
+  kept blocks with more than one CP row  : 0  (Step 01 found 0 genuine replicates among the kept set)
+  kept compounds with NO CP row          : 0
+
+  Join reproduced exactly. One CP row per kept compound.
+
+------------------------------------------------------------------------------
+PASS 2  read the morphology features for those rows
+------------------------------------------------------------------------------
+    read 5,000/30,404 rows, kept 3,335
+    read 10,000/30,404 rows, kept 6,201
+    read 15,000/30,404 rows, kept 7,639
+    read 20,000/30,404 rows, kept 8,522
+    read 25,000/30,404 rows, kept 8,893
+    read 30,000/30,404 rows, kept 9,023
+  matrix : 9,301 compounds x 1,781 features (66 MB float32)
+
+------------------------------------------------------------------------------
+MISSINGNESS AND DEGENERACY  (dataset-wide; the in-fold filter is fitted on training rows only)
+------------------------------------------------------------------------------
+  NaN cells in the matrix              : 0 of 16,565,081 (0.0000%)
+  compounds with at least one NaN      : 0
+  compounds entirely NaN               : 0
+  features with at least one NaN       : 0
+  features entirely NaN                : 0
+  features constant over all 9,301     : 13
+    Cells_AreaShape_EulerNumber
+    Cells_Children_Cytoplasm_Count
+    Nuclei_Children_Cells_Count
+    Nuclei_Children_Cytoplasm_Count
+    Nuclei_Correlation_Manders_AGP_Mito
+    Nuclei_Correlation_Manders_AGP_RNA
+    Nuclei_Correlation_Manders_DNA_RNA
+    Nuclei_Correlation_Manders_ER_AGP
+    Nuclei_Correlation_Manders_ER_Mito
+    Nuclei_Correlation_Manders_ER_RNA
+  infinite cells                       : 0
+
+  cell-count proxy column index        : 324 (Cells_Number_Object_Number)
+  its NaN count across the 9,301       : 0
+
+  written : <project>/step04_cell_data/cell_features_9301.npz  (58 MB)
+  written : <project>/step04_cell_data/step04_build_cell_matrix_summary.json
+
+  finished : 2026-12-16T15:16:11+00:00

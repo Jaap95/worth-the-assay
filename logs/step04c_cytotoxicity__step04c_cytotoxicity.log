@@ -1,0 +1,124 @@
+==============================================================================
+Step 04c - does cytotoxicity rise with structural distance?
+==============================================================================
+  started : 2026-12-17T09:27:51+00:00
+  proxy   : Cells_Number_Object_Number
+
+  A note on 'plate baseline'. The released table is already plate-normalised
+  - values are centred near zero and run negative - and it carries no plate
+  identifier, so a per-plate baseline cannot be recomputed. The stored value
+  IS the deviation from the plate's typical cell. More negative means fewer
+  cells.
+
+  compounds modelled        : 9,301
+  test rows (cluster)     : 42,710 over 55 assays
+  proxy over all compounds  : median 0.734, mean -0.665, sd 6.846
+  'flagrantly cytotoxic'    : proxy <= -7.883, the bottom 10% of the 9,301 modelled compounds (threshold fixed in advance, not chosen on any outcome)
+
+------------------------------------------------------------------------------
+1  THE CELL-COUNT PROXY BY BAND, WITHIN ASSAY
+------------------------------------------------------------------------------
+  Assay fixed effects absorbed, each assay weighted equally and its actives
+  and inactives weighted equally inside it - the same estimator every curve
+  in Steps 03b, 04 and 04b uses, with the proxy in place of correctness as
+  the response.
+
+  band           proxy level                  95% CI
+  0.50-0.55           +0.306        [-0.281, +1.057]
+  0.55-0.60           -0.727        [-1.263, -0.240]
+  0.60-0.65           -0.600        [-1.000, -0.212]
+  0.65-0.70           -0.733        [-1.060, -0.452]
+  0.70-0.75           -0.920        [-1.160, -0.662]
+  0.75+               -1.563        [-1.954, -1.164]
+  change              -1.869        [-2.746, -1.180]   falling in 100.0% of resamples
+
+------------------------------------------------------------------------------
+2  SHARE IN THE CYTOTOXIC TAIL (proxy <= -7.883) BY BAND
+------------------------------------------------------------------------------
+
+  band               share                  95% CI   raw share
+  0.50-0.55          8.0%          [0.053, 0.106]        6.4%
+  0.55-0.60         10.6%          [0.082, 0.133]        8.0%
+  0.60-0.65         10.1%          [0.084, 0.119]        8.5%
+  0.65-0.70         10.1%          [0.089, 0.114]        9.2%
+  0.70-0.75         11.1%          [0.101, 0.121]       10.3%
+  0.75+             13.4%          [0.121, 0.147]       13.0%
+  change            +5.4%        [+0.026, +0.084]   rising in 100.0% of resamples
+
+------------------------------------------------------------------------------
+3  MODEL-FREE: PER-ASSAY SPEARMAN(distance, proxy)
+------------------------------------------------------------------------------
+  One correlation per assay, computed inside that assay alone, then
+  aggregated across assays. No regression, no fixed effects.
+
+  assays tested               : 55
+  median Spearman             : -0.036
+  mean Spearman               : -0.031
+  negative (fewer cells far)  : 39 of 55 (70.9%)
+  Wilcoxon signed-rank p      : 0.00022
+
+------------------------------------------------------------------------------
+4  DOES THE PROXY SEPARATE ACTIVES FROM INACTIVES BETTER FAR AWAY?
+------------------------------------------------------------------------------
+  AUC inside each (assay, band) cell that clears the floor, then averaged
+  over assays. The score is MINUS the proxy, so that fewer cells counts as a
+  vote for 'active' - the direction the cytotoxicity hypothesis predicts,
+  fixed before looking. Above 0.5 means cytotoxicity marks activity; 0.5 is
+  no separation. This is the bridge to morphology's rise with distance: if
+  cytotoxicity carries more of the label at the far end, a cell count must
+  help more there.
+
+  (assay, band) cells clearing the 20/20 floor : 193 over 55 assays
+
+  band          assays   mean AUC                95% CI  cyto share A  cyto share I
+  0.50-0.55          4      0.505        [0.470, 0.553]         6.5%          4.7%
+  0.55-0.60         11      0.524        [0.462, 0.583]        10.9%          6.7%
+  0.60-0.65         29      0.514        [0.480, 0.545]        10.2%          9.8%
+  0.65-0.70         50      0.503        [0.483, 0.521]         9.6%          9.5%
+  0.70-0.75         55      0.531        [0.512, 0.553]        13.3%          9.3%
+  0.75+             43      0.527        [0.499, 0.561]        16.0%         12.3%
+
+  Paired within assay, far half minus near half, 29 assays present in both:
+    median change in AUC : -0.0002
+    higher far           : 48.3%
+    Wilcoxon p           : 0.594
+
+==============================================================================
+VERDICT
+==============================================================================
+  YES on the question asked. The cell-count proxy sits 1.869 lower at 0.75+
+  than at 0.50-0.55, 95% CI [-2.746, -1.180] over whole-assay resamples,
+  holding assay constant. Structurally unusual compounds do have fewer cells
+  in the well.
+
+  The cytotoxic tail grows with distance: 8.0% of compounds in 0.50-0.55
+  against 13.4% in 0.75+, change +5.4%, 95% CI [+0.026, +0.084].
+
+  Model-free, 39 of 55 assays show the proxy falling with distance inside
+  the assay (median Spearman -0.036, Wilcoxon p 0.00022).
+
+  As a discriminator of activity the proxy goes from AUC 0.505 in 0.50-0.55
+  to 0.527 in 0.75+. But those band means are over DIFFERENT sets of assays
+  - 4 clear the floor in the nearest band against 43 in the furthest - which
+  is exactly the confound Step 03b found. Paired within assay, over the 29
+  assays present in both halves, the change is -0.0002 with Wilcoxon p =
+  0.594. There is no change. Cytotoxicity becoming more informative about
+  activity is NOT the explanation for morphology's rise with distance, and
+  that rise stays unexplained.
+
+  LIMITATION, stated plainly. The release carries no plate identifier, so
+  none of this separates a compound killing cells from a plate or batch that
+  behaved differently. If distant compounds came disproportionately from
+  particular plates, these tests would look the same. That cannot be checked
+  in this file.
+
+  Written:
+    <project>/step04c_cytotoxicity/fig_step04c_cytotoxicity_vs_distance.png
+    <project>/step04c_cytotoxicity/proxy_and_cytotoxic_share_by_band.csv
+    <project>/step04c_cytotoxicity/per_assay_distance_vs_proxy.csv
+    <project>/step04c_cytotoxicity/per_assay_band_proxy_auc.csv
+    <project>/step04c_cytotoxicity/proxy_auc_by_band.csv
+    <project>/step04c_cytotoxicity/step04c_summary.json
+    <project>/step04c_cytotoxicity/step04c_cytotoxicity.log
+
+  finished : 2026-12-17T09:28:46+00:00

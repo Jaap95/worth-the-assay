@@ -1,0 +1,97 @@
+==============================================================================
+Identifying the cell-count column for the Step 04 control
+==============================================================================
+
+Columns in Cell_Painting_Median_Features_Median_doses.csv: 1,786
+Non-feature columns (3): ['InChICode_standardised', 'index', 'Metadata_mmoles_per_liter']
+
+------------------------------------------------------------------------------
+STEP 1  There is NO column literally counting cells
+------------------------------------------------------------------------------
+  CellProfiler's usual per-image count names (Count_Cells / Image_Count_Cells / ...) present: NONE
+  This file holds per-object features aggregated by median. It carries
+  no image-level object count, so the count must be derived.
+
+  Columns whose name mentions count/number/object (18):
+    Cells_AreaShape_EulerNumber
+    Cells_Children_Cytoplasm_Count
+    Cells_Neighbors_FirstClosestObjectNumber_5
+    Cells_Neighbors_FirstClosestObjectNumber_Adjacent
+    Cells_Neighbors_NumberOfNeighbors_5
+    Cells_Neighbors_NumberOfNeighbors_Adjacent
+    Cells_Neighbors_SecondClosestObjectNumber_5
+    Cells_Neighbors_SecondClosestObjectNumber_Adjacent
+    Cells_Number_Object_Number
+    Cytoplasm_AreaShape_EulerNumber
+    Cytoplasm_Number_Object_Number
+    Nuclei_AreaShape_EulerNumber
+    Nuclei_Children_Cells_Count
+    Nuclei_Children_Cytoplasm_Count
+    Nuclei_Neighbors_FirstClosestObjectNumber_1
+    Nuclei_Neighbors_NumberOfNeighbors_1
+    Nuclei_Neighbors_SecondClosestObjectNumber_1
+    Nuclei_Number_Object_Number
+
+------------------------------------------------------------------------------
+STEP 2  Read the candidates
+------------------------------------------------------------------------------
+  rows: 30,404
+
+  column                                            median       min       max   unique
+  Cells_Number_Object_Number                        -0.393    -50.59     44.79    6,241
+  Cytoplasm_Number_Object_Number                    -0.393    -50.59     44.79    6,241
+  Nuclei_Number_Object_Number                       -0.393    -50.59     44.79    6,241
+  Cells_Neighbors_NumberOfNeighbors_5                0.016     -4.95      1.00      966
+  Cells_Neighbors_NumberOfNeighbors_Adjacent        -0.008     -4.53      1.18    1,045
+  Cells_Neighbors_PercentTouching_Adjacent           0.224    -77.03     30.42   30,353
+  Cells_AreaShape_Area                               4.176  -3423.14   8522.10   28,533
+  Nuclei_AreaShape_Area                             -6.740   -635.72   1026.05   15,427
+  Cells_Children_Cytoplasm_Count                     0.000      0.00      0.00        1
+
+  REJECTED Cells_Children_Cytoplasm_Count: constant at 0 across all 30,404 rows (1 unique value). It carries no information.
+
+  NOTE: values are negative and centred near zero, so the table is
+  already normalised. No raw cell count is recoverable from it; the
+  best available quantity is a normalised MONOTONE PROXY for count.
+
+------------------------------------------------------------------------------
+STEP 3  The three Number_Object_Number columns are one quantity
+------------------------------------------------------------------------------
+  Cells_Number_Object_Number identical to Cytoplasm_Number_Object_Number: True
+  Cells_Number_Object_Number identical to Nuclei_Number_Object_Number: True
+  Expected: segmentation is 1:1, each cell having one nucleus and one
+  cytoplasm, so the three compartments share an object numbering.
+
+------------------------------------------------------------------------------
+STEP 4  Why this column tracks the number of cells
+------------------------------------------------------------------------------
+  CellProfiler numbers the objects in an image 1..N. This table stores
+  the MEDIAN over objects, and the median of 1..N is (N+1)/2 - a
+  strictly increasing function of N. Per-plate normalisation is affine,
+  so the stored value stays monotone in the number of cells.
+
+  That prediction implies a specific correlation signature: more cells
+  means more crowding and less room per cell. Observed:
+
+  column                                          Pearson r vs the count proxy
+  Cells_Neighbors_NumberOfNeighbors_5                                   +0.526
+  Cells_Neighbors_NumberOfNeighbors_Adjacent                            +0.430
+  Cells_Neighbors_PercentTouching_Adjacent                              +0.287
+  Cells_AreaShape_Area                                                  -0.579
+  Nuclei_AreaShape_Area                                                 -0.175
+
+  Crowding measures rise with it and cell area falls with it, which is
+  the signature of a confluence/count measure and of nothing else here.
+
+==============================================================================
+CONCLUSION: use  Cells_Number_Object_Number
+==============================================================================
+  It is the plate-normalised median per-object index, a monotone proxy
+  for the number of segmented cells. Cytoplasm_Number_Object_Number and
+  Nuclei_Number_Object_Number are the SAME numbers and must not be
+  added alongside it.
+
+  State plainly in the write-up: this is a normalised proxy, not a raw
+  cell count. An absolute count is not recoverable from this file. If
+  the control is to be a true count, it has to come from another
+  source, and Step 04 should not claim otherwise.

@@ -1,0 +1,68 @@
+{
+  "step": "step00_fetch",
+  "script": "scripts/step00_fetch.py",
+  "generated_utc": "2026-12-15T10:05:40+00:00",
+  "source": {
+    "repository": "Zenodo",
+    "record_id": "7589312",
+    "concept_doi": "10.5281/zenodo.7589312",
+    "resolved_doi": "10.5281/zenodo.7589312",
+    "record_version": "2",
+    "record_title": "Merging Bioactivity Predictions from Cell Morphology and Chemical Fingerprint Models Using Similarity to Training Data",
+    "api_url": "https://zenodo.org/api/records/7589312",
+    "paper_doi": "10.1186/s13321-023-00723-x"
+  },
+  "checksum_policy": "Zenodo publishes md5 only. Expected md5 and size are pinned in the script from the record as read 2026-12-15, re-read from the API at run time, and both must agree with the downloaded bytes. sha256 is computed locally so later steps can pin something stronger.",
+  "excluded_by_plan": [
+    "Public_CP_filtered_9876.csv",
+    "Public_Mfp_filtered_9876.csv"
+  ],
+  "excluded_reason": "PLAN.md section 3: both were feature-selected across the whole dataset before release, which would leak test-set information into the morphology arm.",
+  "data_directory": "data/zenodo_7589312",
+  "files": [
+    {
+      "file": "Public_assay_data_filtered_88_inchi.csv",
+      "path": "data/zenodo_7589312/Public_assay_data_filtered_88_inchi.csv",
+      "contents": "Hit calls, 88 assays, 9,876 compounds",
+      "size_bytes": 2757482,
+      "size_mb": 2.76,
+      "expected_size_bytes": 2757482,
+      "size_matches": true,
+      "checksum_md5": "a52895a6a8480d25343d7e7b6fdbcc24",
+      "published_checksum_md5": "a52895a6a8480d25343d7e7b6fdbcc24",
+      "md5_matches_published": true,
+      "checksum_sha256": "664ba2cbbb24b58d27f07edc3d392deddacf4b7ebf3a99529b0353f2044df950",
+      "sha256_source": "computed locally; Zenodo publishes md5 only",
+      "source_url": "https://zenodo.org/api/records/7589312/files/Public_assay_data_filtered_88_inchi.csv/content",
+      "verified": true,
+      "mode_after_fetch": "0444 (read-only)",
+      "fetch_started_utc": "2026-12-15T10:04:18+00:00",
+      "fetch_finished_utc": "2026-12-15T10:04:25+00:00",
+      "fetch_duration_seconds": 7.3,
+      "mean_rate_mb_per_s": 0.38
+    },
+    {
+      "file": "Cell_Painting_Median_Features_Median_doses.csv",
+      "path": "data/zenodo_7589312/Cell_Painting_Median_Features_Median_doses.csv",
+      "contents": "Full Cell Painting features, median over median doses",
+      "size_bytes": 1104076881,
+      "size_mb": 1104.08,
+      "expected_size_bytes": 1104076881,
+      "size_matches": true,
+      "checksum_md5": "635daafefd295b1a48aeb19fc7674d55",
+      "published_checksum_md5": "635daafefd295b1a48aeb19fc7674d55",
+      "md5_matches_published": true,
+      "checksum_sha256": "64c6a7a85d53c29c3d690d76bdb39fa2e4eda99cbe4c0fb6ea9a2b53c72d4471",
+      "sha256_source": "computed locally; Zenodo publishes md5 only",
+      "source_url": "https://zenodo.org/api/records/7589312/files/Cell_Painting_Median_Features_Median_doses.csv/content",
+      "verified": true,
+      "mode_after_fetch": "0444 (read-only)",
+      "fetch_started_utc": "2026-12-15T10:04:25+00:00",
+      "fetch_finished_utc": "2026-12-15T10:05:40+00:00",
+      "fetch_duration_seconds": 75.1,
+      "mean_rate_mb_per_s": 14.71
+    }
+  ],
+  "all_verified": true,
+  "failures": []
+}

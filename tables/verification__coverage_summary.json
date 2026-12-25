@@ -1,0 +1,181 @@
+{
+  "draft_version": "final, 17 December 2026",
+  "n_units": 88,
+  "n_sentences": 64,
+  "counts": {
+    "checked": 49,
+    "unchecked": 14,
+    "not-a-claim": 1
+  },
+  "n_checked_but_partial": 19,
+  "unmapped": [],
+  "unchecked": [
+    {
+      "n": 6,
+      "sentence": "Models that predict compound bioactivity from chemical structure degrade as test compounds become structurally unlike the training set.",
+      "why": "Background assertion about structure-based models in general. This work demonstrates it for its own 55 assays (S4, R1c); the general claim is not tested."
+    },
+    {
+      "n": 7,
+      "sentence": "Phenotypic profiling is widely proposed as the remedy, on the reasoning that cells respond to what a molecule does rather than to what it looks like.",
+      "why": "Claim about the literature - 'widely proposed'. No survey or citation count was done."
+    },
+    {
+      "n": 19,
+      "sentence": "No assay was selected using any model outcome.",
+      "why": "Procedural assurance. Evidenced by the locked assay list and the order of the commits, not by any test here."
+    },
+    {
+      "n": 35,
+      "sentence": "**Any applicability-domain analysis that pools across assays of differing size will understate the decay it is trying to measure.**",
+      "why": "Universal generalisation to any applicability-domain analysis. Demonstrated here for 55 assays; asserted for all."
+    },
+    {
+      "n": 42,
+      "sentence": "Blending a level model into a declining one flattens the result whatever the level model knows.",
+      "why": "A general statement about what blending does. The sweep (R2e4, R2f) demonstrates it for this pair of models; the 'whatever the level model knows' generalisation is not tested."
+    },
+    {
+      "n": 43,
+      "sentence": "**The crossover is a property of the blend, not evidence that morphology understands distant chemistry.**",
+      "why": "Interpretive conclusion. It follows from the sweep but is not itself a measurable quantity."
+    },
+    {
+      "n": 48,
+      "sentence": "This argument generalises beyond this dataset.",
+      "why": "Explicit generalisation beyond the dataset. Now worded as 'This argument generalises', which states it as reasoning rather than as a measured result - which is what it is. Still untested, and now honestly labelled as untestable."
+    },
+    {
+      "n": 50,
+      "sentence": "A structure-blind model has no reason to degrade along it, so any such model will appear to rescue performance at high distance whether or not it carries relevant information.",
+      "why": "Theoretical argument about structure-blind models in general. This is the paper's central methodological point and it is reasoned, not measured."
+    },
+    {
+      "n": 51,
+      "sentence": "Published demonstrations of phenotypic profiling outperforming structure on \"novel chemistry\" (Camilleri et al. 2024) have this shape and would benefit from the same control.",
+      "why": "Claim about other published work. It now names a specific instance (Camilleri et al. 2024) rather than gesturing at a literature, which makes it checkable in principle and still unchecked here: whether that paper has this shape was not tested, and no survey of the wider literature was done."
+    },
+    {
+      "n": 56,
+      "sentence": "Seal et al. (2026) report cell count matching full Cell Painting profiles on existing benchmarks, and attribute that to those benchmarks being biased toward viability-related endpoints.",
+      "why": "A statement about another group's published finding and about their explanation for it. Nothing in this repository tests either half. It replaces an earlier, looser paraphrase that had said they 'report the same'."
+    },
+    {
+      "n": 57,
+      "sentence": "On a curated 24-assay protein-target benchmark of their own, the full profiles did beat a cell-count baseline; the panel used here is one of the existing kind, and Limitations scopes result 3 accordingly.",
+      "why": "Three things, none of them tested here. That the full profiles beat a cell-count baseline on their 24-assay benchmark is their result, and it is the strongest published counter-evidence to this report's result 3, reported here for that reason. That this panel is one of the existing viability-biased kind is a classification nobody checked in this work: no assay of the 55 was examined for viability bias. The pointer to Limitations is a cross-reference, true by inspection."
+    },
+    {
+      "n": 62,
+      "sentence": "Out there the choice of model is close to immaterial and every model is weak.",
+      "why": "Interpretive. Supported by R4a and R2j, not tested as stated."
+    },
+    {
+      "n": 78,
+      "sentence": "The panel used here is an existing benchmark of the kind Seal et al. (2026) identify as viability-biased, which is the most likely reason a cell count does so much of the work, so result 3 should not be read as a general claim about morphological profiling.",
+      "why": "An interpretive scoping claim. It rests on classifying this panel as one of the viability-biased benchmarks Seal et al. 2026 identify, which is not tested here: no assay of the 55 was examined for viability bias in this work. It limits result 3 only, and results 1, 2 and 4 do not depend on it."
+    },
+    {
+      "n": 82,
+      "sentence": "Cells are U2OS only; profiles are medians across doses.",
+      "why": "Source metadata about the cell line and the dose aggregation. Not verified against the deposit."
+    }
+  ],
+  "checked_but_partial": [
+    {
+      "n": 8,
+      "claim_ids": "C7 C3 M2 S1 R2j R2f",
+      "untested_part": "'the published signature of it working' characterises other papers' results; only this dataset's sweep was tested"
+    },
+    {
+      "n": 15,
+      "claim_ids": "P1 P2 C2",
+      "untested_part": "'U2OS cells' and 'drawn from ChEMBL and PubChem' are source metadata, not verified against the deposit"
+    },
+    {
+      "n": 16,
+      "claim_ids": "C4",
+      "untested_part": "'standardised to the parent fragment' is a method statement, recorded in step01_summary.json but not re-derived here"
+    },
+    {
+      "n": 18,
+      "claim_ids": "C7c C3",
+      "untested_part": "that every test fold held at least 20 of each class is the selection rule, read from step01_summary.json, not re-derived"
+    },
+    {
+      "n": 20,
+      "claim_ids": "C6 M2",
+      "untested_part": "M2 is read from step02_summary.json rather than recomputed from the fingerprints"
+    },
+    {
+      "n": 21,
+      "claim_ids": "M1",
+      "untested_part": "the attribution to Hosni et al. 2026 for the continuous applicability-domain framing is bibliographic, and nothing here tests it"
+    },
+    {
+      "n": 23,
+      "claim_ids": "C8",
+      "untested_part": "'at a weight fixed in advance' is procedural"
+    },
+    {
+      "n": 33,
+      "claim_ids": "R1i",
+      "untested_part": "'because a larger assay packs its chemical space more densely' is a mechanism, not a measured quantity"
+    },
+    {
+      "n": 34,
+      "claim_ids": "R1j",
+      "untested_part": "'a few' describes the compounds, not the assays: 45 of 55 assays reach the nearest band, but they contribute only 2.8% of the rows"
+    },
+    {
+      "n": 55,
+      "claim_ids": "C5 R2j R2k R3e",
+      "untested_part": "'roughly how many survived' is an interpretation of the proxy that Step 04a could NOT validate against concentration; the report says so in its Limitations"
+    },
+    {
+      "n": 61,
+      "claim_ids": "R4a R4b R3e",
+      "untested_part": "'with heavily overlapping intervals' is qualitative and not tested; the intervals are in tables/step04d_paper_figure__paper_figure_curves.csv"
+    },
+    {
+      "n": 64,
+      "claim_ids": "R5n",
+      "untested_part": "'leaves the primary curves bit-identical' is Step 04f's own integrity check (0.000e+00 against step04d_summary.json); verify_report.py recomputes the 88-assay changes but not that bit- identity"
+    },
+    {
+      "n": 65,
+      "claim_ids": "R5A R5C R5E R5D",
+      "untested_part": "'the ordering is unchanged' and 'every interval overlaps its 55-assay counterpart' are not separately tested; the intervals come from Step 04f and are not recomputed here"
+    },
+    {
+      "n": 66,
+      "claim_ids": "R5s",
+      "untested_part": "'precision falls slightly' is not separately quantified"
+    },
+    {
+      "n": 68,
+      "claim_ids": "R5p",
+      "untested_part": "'the same size-distance coupling as in result 1, seen from the other side' is an interpretive link"
+    },
+    {
+      "n": 73,
+      "claim_ids": "D1 D2 S3 R1g",
+      "untested_part": "'lets the continuous features crowd structure out' is a mechanism, and 'a structure-blind comparator will flatter itself' is a generalisation; neither is tested"
+    },
+    {
+      "n": 76,
+      "claim_ids": "L5",
+      "untested_part": "'no per-plate baseline is recoverable from the release' is a claim about absence that no test on these outputs can reach"
+    },
+    {
+      "n": 77,
+      "claim_ids": "L1",
+      "untested_part": "'the released profiles are medians across doses' is source metadata"
+    },
+    {
+      "n": 79,
+      "claim_ids": "L3",
+      "untested_part": "'binary hit calls of varying quality' is qualitative; 'no prevalence-dependent metric is reported' is a statement about this report, true by inspection"
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+==============================================================================
+Step 03b - Assay composition and base rate   (2026-12-16T13:38:32+00:00)
+==============================================================================
+Source   : <project>/step03_structure_model/predictions.csv.gz
+  rows 85,420  |  cluster split 42,710  |  55 assays
+
+------------------------------------------------------------------------------
+CHECK 1a  ASSAY COMPOSITION BY BAND (cluster split)
+------------------------------------------------------------------------------
+    band               n  assays  effective   top-1  3 biggest
+    0.40-0.45         19       6        2.0   68.4%      73.7%
+    0.45-0.50        243      26        3.6   50.2%      67.5%
+    0.50-0.55      1,187      45        5.0   40.4%      64.0%
+    0.55-0.60      3,316      55        8.9   24.9%      52.9%
+    0.60-0.65      7,468      55       18.4   12.4%      33.2%
+    0.65-0.70     12,435      55       34.9    6.6%      18.2%
+    0.70-0.75     12,357      55       50.0    3.2%       8.7%
+    0.75+          5,685      55       52.9    2.7%       4.2%
+
+  'effective' is 1/Herfindahl: the number of equally-sized assays that
+  would give the same concentration. The three largest assays are 20.5%
+  of all test predictions overall, but 67% of the 0.45-0.50 band and only 4% of 0.75+.
+
+  WHY: assay size drives distance. Across the 55 assays,
+    Spearman(assay size, median distance)      : -0.880
+    Pearson(log10 assay size, median distance) : -0.943
+    median distance ranges 0.614 to 0.738 by assay
+  A bigger assay packs its chemical space more densely, so its test
+  compounds sit nearer their training set. The distance axis is
+  therefore partly an assay-size axis, and the near bands are a few
+  large assays seen close up.
+
+------------------------------------------------------------------------------
+CHECK 1b  THE CURVE WITH ASSAY HELD CONSTANT
+------------------------------------------------------------------------------
+    band           pooled  within-assay    95% CI (assay bootstrap)
+    0.50-0.55       0.647         0.649              [0.573, 0.712]
+    0.55-0.60       0.618         0.605              [0.563, 0.648]
+    0.60-0.65       0.626         0.580              [0.549, 0.607]
+    0.65-0.70       0.642         0.575              [0.554, 0.598]
+    0.70-0.75       0.625         0.556              [0.535, 0.580]
+    0.75+           0.616         0.544              [0.523, 0.565]
+
+  change 0.50-0.55 -> 0.75+
+    pooled       : -0.031   (and not monotonic)
+    within-assay : -0.105   95% CI [-0.177, -0.025]
+    bootstrap reps showing a within-assay decline: 99.5%
+
+  LEVELS: the two curves sit apart because they average differently.
+                           macro (per assay)      pooled
+    sensitivity                        0.385       0.447
+    specificity                        0.749       0.812
+    balanced accuracy                  0.567       0.630
+    Spearman(n actives,   sensitivity) = +0.276
+    Spearman(n inactives, specificity) = +0.401
+    Pooled sensitivity weights each assay by its ACTIVE count and
+    pooled specificity by its INACTIVE count - two different
+    weightings - and each correlates positively with its own count.
+    So the pooled figure is not a weighted average of per-assay
+    balanced accuracy under ANY single weighting. The level gap is
+    micro- versus macro-averaging, not an error; the SHAPE is what
+    this check is about.
+
+  CROSS-CHECK, no model: split each assay at ITS OWN median distance.
+    assays usable                    : 55 of 55
+    mean balanced accuracy, near half: 0.584
+    mean balanced accuracy, far  half: 0.542
+    mean within-assay change         : -0.042
+    assays where the far half is worse: 40 of 55 (73%)
+    Wilcoxon signed-rank p           : 1.93e-05
+
+  READING: the pooled curve UNDERSTATES the decay. Holding assay
+  constant the decline is monotonic and about three times larger.
+  Step 03's flat region from 0.55 outward is an artefact of mix:
+  far bands draw on many assays, near bands on a few large ones.
+
+------------------------------------------------------------------------------
+CHECK 2  BASE RATE PER BAND (actives as a fraction)
+------------------------------------------------------------------------------
+
+  CLUSTER  (overall active fraction 0.336)
+    band               n  actives  active frac  bal.acc  raw acc     gap
+    0.40-0.45         19        8        0.421      -      0.895     -  
+    0.45-0.50        243       79        0.325    0.702    0.749  +0.046
+    0.50-0.55      1,187      394        0.332    0.647    0.705  +0.058
+    0.55-0.60      3,316    1,125        0.339    0.618    0.679  +0.062
+    0.60-0.65      7,468    2,515        0.337    0.626    0.687  +0.061
+    0.65-0.70     12,435    4,186        0.337    0.642    0.698  +0.057
+    0.70-0.75     12,357    4,149        0.336    0.625    0.685  +0.060
+    0.75+          5,685    1,892        0.333    0.616    0.682  +0.066
+
+  RANDOM  (overall active fraction 0.336)
+    band               n  actives  active frac  bal.acc  raw acc     gap
+    0.00-0.40        239       90        0.377    0.764    0.782  +0.019
+    0.40-0.45        397      153        0.385    0.715    0.730  +0.016
+    0.45-0.50        852      312        0.366    0.714    0.736  +0.022
+    0.50-0.55      1,772      641        0.362    0.663    0.703  +0.039
+    0.55-0.60      3,889    1,306        0.336    0.637    0.689  +0.053
+    0.60-0.65      7,252    2,480        0.342    0.637    0.692  +0.055
+    0.65-0.70     11,703    3,845        0.329    0.642    0.703  +0.061
+    0.70-0.75     11,458    3,814        0.333    0.633    0.694  +0.061
+    0.75+          5,148    1,707        0.332    0.629    0.693  +0.064
+
+  Cluster split, reportable bands: active fraction spans 0.325 to 0.339 (overall 0.336).
+  Flat. The distance curve is NOT a prevalence artefact.
+  Raw accuracy sits 0.059
+  above balanced accuracy throughout, tracking the 2:1 class ratio
+  rather than any skill. PLAN.md's refusal to use it is vindicated.
+
+------------------------------------------------------------------------------
+Outputs
+  <project>/step03b_composition_baserate/assay_by_band_counts.csv
+  <project>/step03b_composition_baserate/band_composition.csv
+  <project>/step03b_composition_baserate/base_rate_per_band.csv
+  <project>/step03b_composition_baserate/fig_step03b_composition_and_baserate.png
+  <project>/step03b_composition_baserate/per_assay_sensitivity_specificity.csv
+  <project>/step03b_composition_baserate/pooled_vs_within_assay_curve.csv
+  <project>/step03b_composition_baserate/step03b_composition_baserate.log
+  <project>/step03b_composition_baserate/step03b_summary.json
+  <project>/step03b_composition_baserate/within_assay_near_vs_far_half.csv
+
+Step 03b complete 2026-12-16T13:39:39+00:00

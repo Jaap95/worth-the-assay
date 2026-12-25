@@ -1,0 +1,351 @@
+{
+  "step": "step04e_strict_pairing",
+  "generated_utc": "2026-12-17T10:10:03+00:00",
+  "premise_correction": {
+    "step04c_4_assays_was": "assays clearing the 20-per-class floor per (assay, band) cell, for the AUC calculation",
+    "fe_curve_nearest_band_assays": 45,
+    "fe_curve_nearest_band_compounds": 1187,
+    "other_bands_assays": 55
+  },
+  "near_bands": [
+    "0.50-0.55",
+    "0.55-0.60",
+    "0.60-0.65"
+  ],
+  "far_bands": [
+    "0.65-0.70",
+    "0.70-0.75",
+    "0.75+"
+  ],
+  "floors_tested": [
+    1,
+    5,
+    10,
+    20
+  ],
+  "primary_floor": 20,
+  "half_vs_half": {
+    "1": {
+      "A": {
+        "n_assays": 55,
+        "mean_near": 0.592481408684651,
+        "mean_far": 0.5554392514630544,
+        "median_change": -0.03410941729907235,
+        "mean_change": -0.03704215722159656,
+        "fraction_rising": 0.32727272727272727,
+        "wilcoxon_p": 0.0037438154131534443
+      },
+      "C": {
+        "n_assays": 55,
+        "mean_near": 0.5983569871878535,
+        "mean_far": 0.5616381084770282,
+        "median_change": -0.029947963114900222,
+        "mean_change": -0.03671887871082516,
+        "fraction_rising": 0.2909090909090909,
+        "wilcoxon_p": 0.001934795894248923
+      },
+      "E": {
+        "n_assays": 55,
+        "mean_near": 0.5877402247495975,
+        "mean_far": 0.556772258504866,
+        "median_change": -0.022035063019576362,
+        "mean_change": -0.03096796624473156,
+        "fraction_rising": 0.2727272727272727,
+        "wilcoxon_p": 0.001184867136083119
+      },
+      "D": {
+        "n_assays": 55,
+        "mean_near": 0.5627194499990312,
+        "mean_far": 0.5482537424758994,
+        "median_change": -0.006562687897825048,
+        "mean_change": -0.014465707523131904,
+        "fraction_rising": 0.43636363636363634,
+        "wilcoxon_p": 0.1132971589539937
+      }
+    },
+    "5": {
+      "A": {
+        "n_assays": 53,
+        "mean_near": 0.594433127141988,
+        "mean_far": 0.5550393163019548,
+        "median_change": -0.03410941729907235,
+        "mean_change": -0.03939381084003323,
+        "fraction_rising": 0.32075471698113206,
+        "wilcoxon_p": 0.0025010108071267276
+      },
+      "C": {
+        "n_assays": 53,
+        "mean_near": 0.6013165891107203,
+        "mean_far": 0.5604965929747765,
+        "median_change": -0.03144456758109748,
+        "mean_change": -0.04081999613594364,
+        "fraction_rising": 0.2641509433962264,
+        "wilcoxon_p": 0.0005462155559887413
+      },
+      "E": {
+        "n_assays": 53,
+        "mean_near": 0.58988902185527,
+        "mean_far": 0.5565465444992176,
+        "median_change": -0.02230179028133006,
+        "mean_change": -0.03334247735605232,
+        "fraction_rising": 0.2641509433962264,
+        "wilcoxon_p": 0.000643130894003775
+      },
+      "D": {
+        "n_assays": 53,
+        "mean_near": 0.562351739881412,
+        "mean_far": 0.5484569637649322,
+        "median_change": -0.006208203524833533,
+        "mean_change": -0.013894776116479761,
+        "fraction_rising": 0.4528301886792453,
+        "wilcoxon_p": 0.16863443554439606
+      }
+    },
+    "10": {
+      "A": {
+        "n_assays": 49,
+        "mean_near": 0.5991962268869512,
+        "mean_far": 0.5561286495670786,
+        "median_change": -0.0341615882790679,
+        "mean_change": -0.04306757731987261,
+        "fraction_rising": 0.2857142857142857,
+        "wilcoxon_p": 0.0007784693199610615
+      },
+      "C": {
+        "n_assays": 49,
+        "mean_near": 0.6019429297769054,
+        "mean_far": 0.5624922247908504,
+        "median_change": -0.03144456758109748,
+        "mean_change": -0.039450704986055116,
+        "fraction_rising": 0.2857142857142857,
+        "wilcoxon_p": 0.001292570680803351
+      },
+      "E": {
+        "n_assays": 49,
+        "mean_near": 0.5933764208005048,
+        "mean_far": 0.5592114898062346,
+        "median_change": -0.02230179028133006,
+        "mean_change": -0.034164930994270294,
+        "fraction_rising": 0.2653061224489796,
+        "wilcoxon_p": 0.00040300370426393783
+      },
+      "D": {
+        "n_assays": 49,
+        "mean_near": 0.5623205127343804,
+        "mean_far": 0.5494872791820554,
+        "median_change": -0.0036737297186714146,
+        "mean_change": -0.012833233552325036,
+        "fraction_rising": 0.46938775510204084,
+        "wilcoxon_p": 0.2509955956196812
+      }
+    },
+    "20": {
+      "A": {
+        "n_assays": 38,
+        "mean_near": 0.6135908809734181,
+        "mean_far": 0.5591781546858678,
+        "median_change": -0.03413550278907013,
+        "mean_change": -0.05441272628754982,
+        "fraction_rising": 0.3157894736842105,
+        "wilcoxon_p": 0.0011663480909192003
+      },
+      "C": {
+        "n_assays": 38,
+        "mean_near": 0.6174571926931636,
+        "mean_far": 0.5630876955876677,
+        "median_change": -0.034994588181308794,
+        "mean_change": -0.05436949710549585,
+        "fraction_rising": 0.2894736842105263,
+        "wilcoxon_p": 0.0005335691821528599
+      },
+      "E": {
+        "n_assays": 38,
+        "mean_near": 0.6048317324706808,
+        "mean_far": 0.5610173914188239,
+        "median_change": -0.0229800675655083,
+        "mean_change": -0.04381434105185662,
+        "fraction_rising": 0.23684210526315788,
+        "wilcoxon_p": 0.00011373990128049627
+      },
+      "D": {
+        "n_assays": 38,
+        "mean_near": 0.5659035639674322,
+        "mean_far": 0.553232482578621,
+        "median_change": -0.002943313193125352,
+        "mean_change": -0.012671081388811279,
+        "fraction_rising": 0.47368421052631576,
+        "wilcoxon_p": 0.2933771514290129
+      }
+    }
+  },
+  "extreme_bands": {
+    "1": {
+      "A": {
+        "n_assays": 37,
+        "mean_near": 0.6241802778480438,
+        "mean_far": 0.5394147430324127,
+        "median_change": -0.08420926899187764,
+        "mean_change": -0.0847655348156311,
+        "fraction_rising": 0.32432432432432434,
+        "wilcoxon_p": 0.03489584955968894
+      },
+      "C": {
+        "n_assays": 37,
+        "mean_near": 0.599957447281491,
+        "mean_far": 0.5499416382786981,
+        "median_change": -0.06798853320592457,
+        "mean_change": -0.05001580900279296,
+        "fraction_rising": 0.35135135135135137,
+        "wilcoxon_p": 0.17178021630388685
+      },
+      "E": {
+        "n_assays": 37,
+        "mean_near": 0.6187014843963649,
+        "mean_far": 0.5431728567051582,
+        "median_change": -0.054545454545454564,
+        "mean_change": -0.07552862769120659,
+        "fraction_rising": 0.35135135135135137,
+        "wilcoxon_p": 0.03627679440251086
+      },
+      "D": {
+        "n_assays": 37,
+        "mean_near": 0.5348584987679468,
+        "mean_far": 0.5530854383411429,
+        "median_change": 0.006486486486486531,
+        "mean_change": 0.018226939573196144,
+        "fraction_rising": 0.5675675675675675,
+        "wilcoxon_p": 0.3616679860278964
+      }
+    },
+    "5": {
+      "A": {
+        "n_assays": 10,
+        "mean_near": 0.6049648635355969,
+        "mean_far": 0.5400512415896558,
+        "median_change": -0.09314292132267471,
+        "mean_change": -0.06491362194594097,
+        "fraction_rising": 0.2,
+        "wilcoxon_p": 0.083984375
+      },
+      "C": {
+        "n_assays": 10,
+        "mean_near": 0.5931181682171299,
+        "mean_far": 0.5480861187310945,
+        "median_change": -0.06959570784464747,
+        "mean_change": -0.045032049486035425,
+        "fraction_rising": 0.2,
+        "wilcoxon_p": 0.10546875
+      },
+      "E": {
+        "n_assays": 10,
+        "mean_near": 0.5955050160760739,
+        "mean_far": 0.5160992998484264,
+        "median_change": -0.08295180561091198,
+        "mean_change": -0.07940571622764744,
+        "fraction_rising": 0.2,
+        "wilcoxon_p": 0.01953125
+      },
+      "D": {
+        "n_assays": 10,
+        "mean_near": 0.5473729100878678,
+        "mean_far": 0.5324903758027336,
+        "median_change": -0.025851349754858588,
+        "mean_change": -0.014882534285134419,
+        "fraction_rising": 0.5,
+        "wilcoxon_p": 0.845703125
+      }
+    },
+    "10": {},
+    "20": {}
+  },
+  "balanced_panel": {
+    "A": {
+      "full_panel_change": -0.10471057962134989,
+      "balanced_panel_change": -0.09293788632964284,
+      "balanced_ci95": [
+        -0.17969952030382422,
+        -0.014664008112170812
+      ],
+      "frac_boot_rising": 0.0075,
+      "balanced_curve": {
+        "0.50-0.55": 0.646504366483938,
+        "0.55-0.60": 0.5986558778929648,
+        "0.60-0.65": 0.5767830265211304,
+        "0.65-0.70": 0.5778713757569879,
+        "0.70-0.75": 0.5446452411515645,
+        "0.75+": 0.5535664801542952
+      }
+    },
+    "C": {
+      "full_panel_change": -0.08006594112556897,
+      "balanced_panel_change": -0.06939891826758693,
+      "balanced_ci95": [
+        -0.15630141573364137,
+        0.0009374088157351453
+      ],
+      "frac_boot_rising": 0.03,
+      "balanced_curve": {
+        "0.50-0.55": 0.6349047815137578,
+        "0.55-0.60": 0.600411157996797,
+        "0.60-0.65": 0.5815253226735715,
+        "0.65-0.70": 0.5723189818205124,
+        "0.70-0.75": 0.5544114301738368,
+        "0.75+": 0.5655058632461709
+      }
+    },
+    "E": {
+      "full_panel_change": -0.060811278510617295,
+      "balanced_panel_change": -0.04905634864580466,
+      "balanced_ci95": [
+        -0.11068897859079958,
+        0.0011701079863975317
+      ],
+      "frac_boot_rising": 0.03,
+      "balanced_curve": {
+        "0.50-0.55": 0.6160933021333657,
+        "0.55-0.60": 0.5575342463475814,
+        "0.60-0.65": 0.5636233252139542,
+        "0.65-0.70": 0.5716373322289482,
+        "0.70-0.75": 0.5503881419287139,
+        "0.75+": 0.567036953487561
+      }
+    },
+    "D": {
+      "full_panel_change": 0.06623450255150187,
+      "balanced_panel_change": 0.07591191411661313,
+      "balanced_ci95": [
+        0.03272505870411942,
+        0.12926692314855961
+      ],
+      "frac_boot_rising": 1.0,
+      "balanced_curve": {
+        "0.50-0.55": 0.49594676386822656,
+        "0.55-0.60": 0.49766922653100487,
+        "0.60-0.65": 0.5398986634705258,
+        "0.65-0.70": 0.5562393902097477,
+        "0.70-0.75": 0.5480646770292457,
+        "0.75+": 0.5718586779848397
+      }
+    }
+  },
+  "n_assays_spanning_all_bands": 45,
+  "verdict_D": {
+    "half_vs_half_rises": false,
+    "half_vs_half_detail": {
+      "n_assays": 38,
+      "mean_near": 0.5659035639674322,
+      "mean_far": 0.553232482578621,
+      "median_change": -0.002943313193125352,
+      "mean_change": -0.012671081388811279,
+      "fraction_rising": 0.47368421052631576,
+      "wilcoxon_p": 0.2933771514290129
+    },
+    "extreme_bands_testable": false,
+    "extreme_bands_rises": false,
+    "balanced_panel_rises": true,
+    "conclusion": "NOT ROBUST. The rise holds on the balanced-panel fixed effects, the test that measures the same contrast the figure reports, and fails on the paired half-against-half test, where D is flat with a negative median at every floor. The two measure different contrasts and disagree. What survives everywhere is that D does not DECLINE while A, C and E do: flat, not rising.",
+    "paper_conclusion_affected": false,
+    "why_not": "the paper rests on structure's decay, which survives every test, and on the fusion-weight sweep, which is arithmetic on the two forests; a flat morphology curve flattens a decaying one exactly as a rising one would"
+  },
+  "caveat": "restricting to assays present in both halves is itself a selection, and qualification correlates with distance (Step 03b); these are robustness checks, not replacements"
+}

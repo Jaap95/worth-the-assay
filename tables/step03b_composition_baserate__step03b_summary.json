@@ -1,0 +1,119 @@
+{
+  "step": "03b_composition_baserate",
+  "utc": "2026-12-16T13:39:39+00:00",
+  "source": "<project>/step03_structure_model/predictions.csv.gz",
+  "composition": [
+    {
+      "band": "0.40-0.45",
+      "n": 19,
+      "n_assays": 6,
+      "top1_share": 0.6842105263157895,
+      "top5_share": 0.9473684210526314,
+      "hhi": 0.49030470914127416,
+      "effective_assays": 2.0395480225988702,
+      "share_of_3_largest_assays": 0.7368421052631579
+    },
+    {
+      "band": "0.45-0.50",
+      "n": 243,
+      "n_assays": 26,
+      "top1_share": 0.5020576131687243,
+      "top5_share": 0.7736625514403292,
+      "hhi": 0.2756862944334367,
+      "effective_assays": 3.627311259905399,
+      "share_of_3_largest_assays": 0.6748971193415638
+    },
+    {
+      "band": "0.50-0.55",
+      "n": 1187,
+      "n_assays": 45,
+      "top1_share": 0.4035383319292334,
+      "top5_share": 0.7295703454085932,
+      "hhi": 0.19861969993662035,
+      "effective_assays": 5.034747310156548,
+      "share_of_3_largest_assays": 0.6402695871946082
+    },
+    {
+      "band": "0.55-0.60",
+      "n": 3316,
+      "n_assays": 55,
+      "top1_share": 0.24879372738238842,
+      "top5_share": 0.6296743063932448,
+      "hhi": 0.112171348915446,
+      "effective_assays": 8.914932464205215,
+      "share_of_3_largest_assays": 0.528950542822678
+    },
+    {
+      "band": "0.60-0.65",
+      "n": 7468,
+      "n_assays": 55,
+      "top1_share": 0.12386181039100161,
+      "top5_share": 0.4548741296197107,
+      "hhi": 0.05449062581314625,
+      "effective_assays": 18.351780422362904,
+      "share_of_3_largest_assays": 0.33154793786823783
+    },
+    {
+      "band": "0.65-0.70",
+      "n": 12435,
+      "n_assays": 55,
+      "top1_share": 0.06602332127060716,
+      "top5_share": 0.27092882991556094,
+      "hhi": 0.028622409508939854,
+      "effective_assays": 34.93765958759211,
+      "share_of_3_largest_assays": 0.1819059107358263
+    },
+    {
+      "band": "0.70-0.75",
+      "n": 12357,
+      "n_assays": 55,
+      "top1_share": 0.03156105850934693,
+      "top5_share": 0.14234846645625962,
+      "hhi": 0.02001689650881474,
+      "effective_assays": 49.957794384341,
+      "share_of_3_largest_assays": 0.08667152221412965
+    },
+    {
+      "band": "0.75+",
+      "n": 5685,
+      "n_assays": 55,
+      "top1_share": 0.02673702726473175,
+      "top5_share": 0.12981530343007916,
+      "hhi": 0.01891001408604322,
+      "effective_assays": 52.88203358547802,
+      "share_of_3_largest_assays": 0.04239226033421284
+    }
+  ],
+  "assay_size_vs_distance": {
+    "spearman": -0.8795050332214244,
+    "pearson_log10_size": -0.9434207634290845
+  },
+  "pooled_change": -0.030777110358308324,
+  "within_assay_change": -0.104710579621354,
+  "within_assay_ci": [
+    -0.17731044067908128,
+    -0.02530320652263452
+  ],
+  "bootstrap_pct_declining": 99.5,
+  "near_vs_far_half": {
+    "n_assays": 55,
+    "mean_change": -0.04180791671853809,
+    "pct_far_worse": 72.72727272727273,
+    "wilcoxon_p": 1.928089022060021e-05
+  },
+  "base_rate_cluster_range": [
+    0.32510288065843623,
+    0.33926417370325695
+  ],
+  "outputs": [
+    "assay_by_band_counts.csv",
+    "band_composition.csv",
+    "base_rate_per_band.csv",
+    "fig_step03b_composition_and_baserate.png",
+    "per_assay_sensitivity_specificity.csv",
+    "pooled_vs_within_assay_curve.csv",
+    "step03b_composition_baserate.log",
+    "step03b_summary.json",
+    "within_assay_near_vs_far_half.csv"
+  ]
+}

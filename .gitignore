@@ -1,0 +1,19 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+
+# Refetched raw data: 1.1 GB, see DATA.md. Never commit it.
+data/
+
+# Rebuilt derived matrix: 56 MB, see DATA.md.
+step04_cell_data/cell_features_9301.npz
+
+# Written when you run scripts/verify_report.py in place. The
+# committed copy of its output is in tables/ and logs/.
+verification/
+
+# OS and transfer cruft
+.DS_Store
+Thumbs.db
+*:Zone.Identifier

@@ -1,0 +1,125 @@
+==============================================================================
+Step 04f - pre-specified sensitivity analysis, all 88 assays
+==============================================================================
+  started : 2026-12-17T11:07:33+00:00
+
+  Step 01 locked 55 assays as primary and recorded all 88 as a pre-specified
+  sensitivity analysis before any model was fitted. Splits exist for all 88;
+  every model so far used in_primary only. The primary curves are not
+  touched here.
+
+  primary assays   : 55
+  held-back assays : 33
+  held-back rows   : 12,074 over both splits
+  held-back compounds missing a fingerprint : 0
+  held-back compounds missing cell features : 0
+
+  REUSING <project>/step04f_all88_sensitivity/predictions_heldback.csv.gz - no refitting
+  held-back test predictions : 12,074
+  rows with no Step 02 distance : 0
+
+  primary-split rows, 55 assays : 42,710
+  primary-split rows, 88 assays : 48,747
+
+  Resampling whole assays, 400 times, in each panel.
+
+  INTEGRITY  55-assay curves vs step04d_summary.json : max |difference| 0.000e+00  OK - the primary curves are unchanged
+
+------------------------------------------------------------------------------
+THE FOUR CURVES, 55 PRIMARY ASSAYS AND ALL 88
+------------------------------------------------------------------------------
+
+  model A  structure alone
+    band                     55 assays                all 88    shift
+    0.50-0.55      0.649 [0.582,0.720]   0.626 [0.556,0.697]   -0.023
+    0.55-0.60      0.605 [0.566,0.652]   0.591 [0.552,0.630]   -0.014
+    0.60-0.65      0.580 [0.550,0.610]   0.556 [0.526,0.584]   -0.024
+    0.65-0.70      0.575 [0.555,0.597]   0.550 [0.529,0.568]   -0.025
+    0.70-0.75      0.556 [0.537,0.575]   0.537 [0.519,0.554]   -0.019
+    0.75+          0.544 [0.522,0.565]   0.534 [0.517,0.549]   -0.010
+    change      -0.105 [-0.187,-0.032]-0.092 [-0.173,-0.023]   +0.013
+
+  model C  structure + cell count alone
+    band                     55 assays                all 88    shift
+    0.50-0.55      0.638 [0.571,0.707]   0.617 [0.547,0.694]   -0.021
+    0.55-0.60      0.606 [0.567,0.650]   0.594 [0.553,0.636]   -0.013
+    0.60-0.65      0.587 [0.561,0.616]   0.566 [0.539,0.593]   -0.021
+    0.65-0.70      0.570 [0.548,0.593]   0.551 [0.531,0.570]   -0.019
+    0.70-0.75      0.567 [0.546,0.588]   0.546 [0.529,0.565]   -0.021
+    0.75+          0.558 [0.537,0.578]   0.546 [0.528,0.563]   -0.013
+    change      -0.080 [-0.155,-0.010]-0.072 [-0.144,+0.001]   +0.009
+
+  model E  late fusion of the two forests
+    band                     55 assays                all 88    shift
+    0.50-0.55      0.620 [0.568,0.685]   0.597 [0.539,0.658]   -0.023
+    0.55-0.60      0.567 [0.533,0.609]   0.557 [0.524,0.592]   -0.010
+    0.60-0.65      0.569 [0.543,0.597]   0.556 [0.532,0.580]   -0.013
+    0.65-0.70      0.573 [0.554,0.594]   0.555 [0.537,0.574]   -0.018
+    0.70-0.75      0.558 [0.538,0.580]   0.540 [0.524,0.555]   -0.018
+    0.75+          0.559 [0.537,0.578]   0.547 [0.532,0.564]   -0.012
+    change      -0.061 [-0.123,-0.007]-0.050 [-0.107,+0.006]   +0.011
+
+  model D  morphology alone, no structure
+    band                     55 assays                all 88    shift
+    0.50-0.55      0.498 [0.450,0.543]   0.493 [0.442,0.548]   -0.004
+    0.55-0.60      0.500 [0.460,0.544]   0.502 [0.470,0.542]   +0.002
+    0.60-0.65      0.550 [0.520,0.579]   0.541 [0.517,0.570]   -0.008
+    0.65-0.70      0.551 [0.532,0.575]   0.538 [0.519,0.559]   -0.013
+    0.70-0.75      0.556 [0.534,0.576]   0.542 [0.526,0.560]   -0.014
+    0.75+          0.564 [0.546,0.583]   0.553 [0.532,0.572]   -0.011
+    change      +0.066 [+0.022,+0.115]+0.060 [+0.006,+0.115]   -0.007
+
+------------------------------------------------------------------------------
+CHANGE ACROSS THE BANDS, SIDE BY SIDE
+------------------------------------------------------------------------------
+  model    55 assays                95% CI      all 88                95% CI  same sign
+  A           -0.105      [-0.187, -0.032]      -0.092      [-0.173, -0.023]        yes
+  C           -0.080      [-0.155, -0.010]      -0.072      [-0.144, +0.001]        yes
+  E           -0.061      [-0.123, -0.007]      -0.050      [-0.107, +0.006]        yes
+  D           +0.066      [+0.022, +0.115]      +0.060      [+0.006, +0.115]        yes
+
+------------------------------------------------------------------------------
+WHAT THE 33 HELD-BACK ASSAYS ADD
+------------------------------------------------------------------------------
+  band             55: n  assays     88: n  assays   added n  added %
+  0.50-0.55        1,187      45     1,197      50        10     0.8%
+  0.55-0.60        3,316      55     3,367      69        51     1.5%
+  0.60-0.65        7,468      55     7,683      79       215     2.8%
+  0.65-0.70       12,435      55    13,240      87       805     6.1%
+  0.70-0.75       12,357      55    14,440      88     2,083    14.4%
+  0.75+            5,685      55     8,556      88     2,871    33.6%
+
+==============================================================================
+DO THE CONCLUSIONS HOLD?
+==============================================================================
+
+  1  Structure alone still decays on all 88: -0.092, 95% CI [-0.173, -0.023]  YES
+  2  All four changes keep their sign: YES
+  3  The ordering of the four models by change is unchanged: YES
+       55 assays : A < C < E < D
+       all 88    : A < C < E < D
+  4  Every 88-assay interval overlaps its 55-assay interval: YES
+
+  THE CONCLUSIONS HOLD. Adding the 33 assays Step 01 held back moves every
+  curve a little and changes nothing that the report rests on: structure
+  alone still decays with distance, the four changes keep their signs and
+  their ordering, and every interval overlaps its primary counterpart. The
+  sensitivity analysis Step 01 pre-specified is passed.
+
+  Read with care. The 33 held-back assays are exactly those that failed Step
+  01's floor of 20 actives and 20 inactives per test fold, so they are small
+  and their labels are thinner. The fixed-effects estimator needs no floor
+  and weights every assay equally, which means these 33 now carry the same
+  weight as the largest primary assay. That is the right thing for a
+  sensitivity analysis and the wrong thing for a headline, which is why the
+  55 stay primary.
+
+  Written:
+    <project>/step04f_all88_sensitivity/fig_step04f_all88_sensitivity.png
+    <project>/step04f_all88_sensitivity/predictions_heldback.csv.gz
+    <project>/step04f_all88_sensitivity/curves_55_vs_88.csv
+    <project>/step04f_all88_sensitivity/per_band_counts_55_vs_88.csv
+    <project>/step04f_all88_sensitivity/step04f_summary.json
+    <project>/step04f_all88_sensitivity/step04f_all88_sensitivity.log
+
+  finished : 2026-12-17T11:08:03+00:00

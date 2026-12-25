@@ -1,0 +1,154 @@
+==============================================================================
+Step 04b - morphology alone, and late fusion
+==============================================================================
+  started : 2026-12-17T08:54:35+00:00
+  model A : structure only   (from Step 04)
+  model B : structure + cell profile, one forest (Step 04)   (from Step 04)
+  model C : structure + cell count alone   (from Step 04)
+  model D : morphology only, no fingerprint   (new here)
+  model E : late fusion: structure forest + morphology forest   (new here)
+  forest  : 500 trees, max_features=sqrt, min_samples_leaf=1, class_weight=balanced, seed 20261215
+
+  Step 04 predictions loaded : 85,420
+  assays                     : 55
+  morphology features        : 1,781
+
+  REUSING <project>/step04b_morphology_fusion/predictions_D.csv.gz - no refitting
+
+------------------------------------------------------------------------------
+MODEL E  late fusion
+------------------------------------------------------------------------------
+  The two forests never share a split, so neither can crowd the other out of
+  one. Their probabilities are averaged with a weight fixed in advance and
+  never chosen on test data.
+
+  prob_E = 0.50 * prob_A + 0.50 * prob_D,  class call at prob_E >= 0.5
+
+  A note on Seal 2023. That paper merges the two models USING SIMILARITY TO
+  TRAINING DATA - it picks or weights by how far a compound sits from the
+  training set. That weighting cannot be used here. Distance to the training
+  set is this project's x axis, so a rule that reads the distance and then
+  changes the prediction would write the answer into the method. An equal,
+  distance-blind average is the conservative choice: it is the late fusion
+  of Seal's design with the part that would beg the question removed.
+
+  class calls where E agrees with A : 87.1%
+  class calls where E agrees with D : 88.3%
+
+  estimator check against Step 03b's pandas version, worst of 5 models : 1.499e-14
+
+------------------------------------------------------------------------------
+WITHIN-ASSAY BALANCED ACCURACY BY BAND  (cluster split, 55 assays)
+------------------------------------------------------------------------------
+  band                   A           B           C           D           E
+                 structure      concat       count  morph only      fusion
+  0.50-0.55          0.649       0.503       0.638       0.498       0.620
+  0.55-0.60          0.605       0.504       0.606       0.500       0.567
+  0.60-0.65          0.580       0.551       0.587       0.550       0.569
+  0.65-0.70          0.575       0.559       0.570       0.551       0.573
+  0.70-0.75          0.556       0.558       0.567       0.556       0.558
+  0.75+              0.544       0.563       0.558       0.564       0.559
+  change            -0.105      +0.060      -0.080      +0.066      -0.061
+
+------------------------------------------------------------------------------
+THE DIAGNOSTIC  how much fingerprint survived inside Step 04's model B
+------------------------------------------------------------------------------
+  Model B was given the fingerprint and the cell features in one forest.
+  Model D was given the cell features alone. If B's curve is model D's
+  curve, then the fingerprint was crowded out of B almost entirely, and B's
+  apparent crossover was never morphology rescuing structure - it was
+  structure being drowned.
+
+                                          B vs D      B vs A
+  largest band-curve gap                   0.008       0.146
+  class calls agreeing                    95.3%       76.2%
+  correlation of probabilities             0.971       0.439
+
+  B is closer to morphology alone than to structure alone on every one of
+  these three measures. Its band curve never gets further than 0.008
+  balanced accuracy from model D's, against 0.146 from model A's. Step 04's
+  model B was effectively a morphology model wearing a fingerprint.
+
+------------------------------------------------------------------------------
+PAIRED DIFFERENCES BY BAND  (identical compounds, within assay)
+------------------------------------------------------------------------------
+  band                D-A        E-A        C-A        B-A        E-C        E-B        D-C
+  0.50-0.55        -0.151     -0.029     -0.010     -0.146     -0.019     +0.117     -0.141
+  0.55-0.60        -0.105     -0.038     +0.001     -0.102     -0.039     +0.063     -0.106
+  0.60-0.65        -0.030     -0.011     +0.007     -0.029     -0.018     +0.018     -0.037
+  0.65-0.70        -0.024     -0.002     -0.005     -0.015     +0.003     +0.013     -0.019
+  0.70-0.75        -0.000     +0.002     +0.012     +0.002     -0.009     +0.000     -0.012
+  0.75+            +0.020     +0.015     +0.015     +0.019     +0.000     -0.004     +0.006
+
+  Resampling whole assays, 400 times.
+    100/400
+    200/400
+    300/400
+    400/400
+
+------------------------------------------------------------------------------
+DOES IT RESCUE THE FAR END?  far band minus near band
+------------------------------------------------------------------------------
+  quantity                               near      far   far-near                95% CI      >0
+  D-A  morphology only, no             -0.151   +0.020     +0.171      [+0.071, +0.271]  100.0%
+  E-A  late fusion: structu            -0.029   +0.015     +0.044      [-0.003, +0.091]   96.8%
+  C-A  structure + cell cou            -0.010   +0.015     +0.025      [+0.007, +0.045]   99.8%
+  B-A  structure + cell pro            -0.146   +0.019     +0.164      [+0.074, +0.262]  100.0%
+  E-C  late fusion: structu            -0.019   +0.000     +0.019      [-0.020, +0.058]   83.0%
+  E-B  late fusion: structu            +0.117   -0.004     -0.120      [-0.192, -0.057]    0.0%
+  D-C  morphology only, no             -0.141   +0.006     +0.146      [+0.051, +0.241]   99.8%
+
+  model A (structure only                        ) decay  -0.105  95% CI [-0.187, -0.032]  falling in 99.8%
+  model B (structure + cell profile, one forest () decay  +0.060  95% CI [+0.017, +0.104]  falling in 0.5%
+  model C (structure + cell count alone          ) decay  -0.080  95% CI [-0.155, -0.010]  falling in 99.0%
+  model D (morphology only, no fingerprint       ) decay  +0.066  95% CI [+0.022, +0.115]  falling in 0.0%
+  model E (late fusion: structure forest + morpho) decay  -0.061  95% CI [-0.123, -0.007]  falling in 98.8%
+
+------------------------------------------------------------------------------
+CROSS-CHECK  paired on (assay, band), no model, no regression
+------------------------------------------------------------------------------
+  (assay, band) cells clearing the 20/20 floor : 193  over 55 assays
+
+  pair       median diff   pairs  first better   Wilcoxon p
+  D-A            -0.0067     193         46.6%        0.164
+  E-A            +0.0016     193         50.8%        0.894
+  C-A            +0.0029     193         52.8%       0.0137
+  B-A            -0.0018     193         48.2%        0.335
+  E-C            -0.0056     193         44.6%        0.081
+  E-B            +0.0016     193         51.8%       0.0603
+  D-C            -0.0087     193         44.0%       0.0163
+
+  Far half only (bands 0.65 and beyond):
+  pair       median diff   pairs  first better   Wilcoxon p
+  D-A            -0.0047     148         47.3%        0.407
+  E-A            +0.0010     148         50.7%        0.945
+  C-A            +0.0033     148         54.1%       0.0275
+  B-A            -0.0018     148         48.6%        0.706
+  E-C            -0.0074     148         41.9%       0.0998
+  E-B            +0.0006     148         50.0%        0.411
+  D-C            -0.0091     148         43.9%       0.0837
+
+------------------------------------------------------------------------------
+SENSITIVITY  the fusion weight was fixed at 0.5 in advance; this is
+what other fixed weights would have given, for honesty, not choice
+------------------------------------------------------------------------------
+  weight on D    0.50-0.55  0.55-0.60  0.60-0.65  0.65-0.70  0.70-0.75      0.75+    change
+  0.00               0.649      0.605      0.580      0.575      0.556      0.544    -0.105
+  0.25               0.652      0.597      0.579      0.576      0.563      0.553    -0.099
+  0.40               0.648      0.574      0.571      0.577      0.557      0.559    -0.088
+  0.50               0.620      0.567      0.569      0.573      0.558      0.559    -0.061
+  0.60               0.576      0.551      0.564      0.568      0.560      0.560    -0.016
+  0.75               0.548      0.533      0.559      0.563      0.557      0.562    +0.014
+  1.00               0.498      0.500      0.550      0.551      0.556      0.564    +0.066
+
+  Written:
+    <project>/step04b_morphology_fusion/fig_step04b_morphology_and_fusion.png
+    <project>/step04b_morphology_fusion/predictions_D.csv.gz
+    <project>/step04b_morphology_fusion/within_assay_band_curves.csv
+    <project>/step04b_morphology_fusion/per_assay_band_metrics.csv
+    <project>/step04b_morphology_fusion/per_band_counts.csv
+    <project>/step04b_morphology_fusion/fusion_weight_sensitivity.csv
+    <project>/step04b_morphology_fusion/step04b_summary.json
+    <project>/step04b_morphology_fusion/step04b_morphology_fusion.log
+
+  finished : 2026-12-17T08:55:49+00:00

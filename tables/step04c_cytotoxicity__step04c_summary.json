@@ -1,0 +1,112 @@
+{
+  "step": "step04c_cytotoxicity_vs_distance",
+  "generated_utc": "2026-12-17T09:28:45+00:00",
+  "proxy": "Cells_Number_Object_Number",
+  "plate_baseline_note": "the released table is already plate-normalised and carries no plate identifier; the stored value is the deviation from the plate's typical cell and no per-plate baseline is recoverable",
+  "cytotoxic_threshold_percentile": 10.0,
+  "cytotoxic_threshold_value": -7.8828125,
+  "n_test_rows": 42710,
+  "n_assays": 55,
+  "proxy_by_band": {
+    "0.50-0.55": 0.3062622171572028,
+    "0.55-0.60": -0.7266667075412775,
+    "0.60-0.65": -0.6001665778074423,
+    "0.65-0.70": -0.7325469703863529,
+    "0.70-0.75": -0.919873682645049,
+    "0.75+": -1.5630551858536808
+  },
+  "proxy_change": -1.8693174030108834,
+  "proxy_change_ci95": [
+    -2.745874619114323,
+    -1.1801833097745864
+  ],
+  "proxy_change_frac_boot_declining": 1.0,
+  "cytotoxic_share_by_band": {
+    "0.50-0.55": 0.07966188815810679,
+    "0.55-0.60": 0.10551046945575798,
+    "0.60-0.65": 0.10060793830590108,
+    "0.65-0.70": 0.10063851638191787,
+    "0.70-0.75": 0.11053452490501178,
+    "0.75+": 0.13384343744560276
+  },
+  "cytotoxic_share_change": 0.05418154928749597,
+  "cytotoxic_share_change_ci95": [
+    0.025952369715477035,
+    0.08379965859353902
+  ],
+  "per_assay_spearman": {
+    "n_assays": 55,
+    "median": -0.035931994306830264,
+    "mean": -0.030844349254757725,
+    "n_negative": 39,
+    "fraction_negative": 0.7090909090909091,
+    "wilcoxon_p": 0.00021993892294785674
+  },
+  "proxy_auc_by_band": [
+    {
+      "band": "0.50-0.55",
+      "n_assays": 4,
+      "mean_auc": 0.5045845850064016,
+      "ci_lo": 0.4698903515736653,
+      "ci_hi": 0.5527795803590742,
+      "n_usable_resamples": 395,
+      "cytotoxic_share_active": 0.06498364731654803,
+      "cytotoxic_share_inactive": 0.04727426901339945
+    },
+    {
+      "band": "0.55-0.60",
+      "n_assays": 11,
+      "mean_auc": 0.5241746359727889,
+      "ci_lo": 0.46206937009077503,
+      "ci_hi": 0.5834147117058833,
+      "n_usable_resamples": 400,
+      "cytotoxic_share_active": 0.10909055415212943,
+      "cytotoxic_share_inactive": 0.066747028446746
+    },
+    {
+      "band": "0.60-0.65",
+      "n_assays": 29,
+      "mean_auc": 0.5139944552667264,
+      "ci_lo": 0.4797885465771292,
+      "ci_hi": 0.5449509688383266,
+      "n_usable_resamples": 400,
+      "cytotoxic_share_active": 0.10230110503600202,
+      "cytotoxic_share_inactive": 0.09751590968240445
+    },
+    {
+      "band": "0.65-0.70",
+      "n_assays": 50,
+      "mean_auc": 0.5029347767052283,
+      "ci_lo": 0.48292114462664276,
+      "ci_hi": 0.5213719854325907,
+      "n_usable_resamples": 400,
+      "cytotoxic_share_active": 0.09612669827881763,
+      "cytotoxic_share_inactive": 0.09509852527749624
+    },
+    {
+      "band": "0.70-0.75",
+      "n_assays": 55,
+      "mean_auc": 0.5310005661256149,
+      "ci_lo": 0.5122171206246413,
+      "ci_hi": 0.5526067520869925,
+      "n_usable_resamples": 400,
+      "cytotoxic_share_active": 0.132551065606529,
+      "cytotoxic_share_inactive": 0.09252392621140212
+    },
+    {
+      "band": "0.75+",
+      "n_assays": 43,
+      "mean_auc": 0.5273380466052068,
+      "ci_lo": 0.4991741187744233,
+      "ci_hi": 0.5608788401932384,
+      "n_usable_resamples": 400,
+      "cytotoxic_share_active": 0.15964163506913,
+      "cytotoxic_share_inactive": 0.12250387716053569
+    }
+  ],
+  "proxy_auc_paired_far_vs_near_wilcoxon_p": 0.5940011255443096,
+  "verdict_proxy_drops_with_distance": true,
+  "verdict_cytotoxic_tail_grows": true,
+  "verdict_proxy_discriminates_better_far": false,
+  "limitation": "no plate identifier in the release, so a compound killing cells cannot be separated from a plate or batch effect"
+}

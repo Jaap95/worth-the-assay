@@ -1,0 +1,958 @@
+{
+  "step": "step01_standardise_audit",
+  "generated_utc": "2026-12-15T10:50:03+00:00",
+  "status": "COMPLETE - assay list locked",
+  "inputs": {
+    "assay_table": "Public_assay_data_filtered_88_inchi.csv",
+    "cell_painting_table": "Cell_Painting_Median_Features_Median_doses.csv"
+  },
+  "standardisation": {
+    "method": "RDKit LargestFragmentChooser on the InChI-derived mol",
+    "fingerprint": "Morgan radius 2, 1024 bits, computed after fragment selection",
+    "join_key": "14-character InChIKey connectivity block",
+    "unique_inchi_seen": 30404,
+    "standardised_ok": 30404,
+    "multi_fragment_inputs": 114,
+    "rescued_via_smiles": 0,
+    "failures_by_reason": {}
+  },
+  "join": {
+    "assay_rows_released": 9876,
+    "assay_rows_failed_standardisation": 0,
+    "assay_unique_blocks": 9701,
+    "assay_rows_merged_into_shared_block": 175,
+    "cp_rows": 30404,
+    "cp_unique_raw_inchi": 30404,
+    "cp_unique_blocks": 15409,
+    "cp_rows_failed_standardisation": 0,
+    "joined_blocks": 9301,
+    "assay_only_blocks": 0,
+    "cp_only_blocks": 5708
+  },
+  "cell_painting_multiplicity": {
+    "blocks_before_resolution": 9701,
+    "retained_compounds_with_multiple_profiles": 400,
+    "max_profiles_on_one_compound": 16,
+    "cp_rows_feeding_retained_set": 11728,
+    "genuine_replicates_blocks": 0,
+    "genuine_replicates_profiles": 0,
+    "replicate_rule": "identical parent structure incl. stereochemistry -> aggregate by median",
+    "stereoisomer_blocks_dropped": 400,
+    "stereoisomer_structures_dropped": 2427,
+    "drop_rule": "parent structures differ in stereochemistry -> the assay label does not say which isomer it describes -> dropped",
+    "assay_label_conflicts_within_block": 20,
+    "compounds_carried_forward": 9301
+  },
+  "per_assay_released_table": [
+    {
+      "assay_id": "588458",
+      "n_compounds_tested": 448,
+      "n_actives": 112,
+      "n_inactives": 336,
+      "active_fraction": 0.25,
+      "majority_to_minority_ratio": 3.0,
+      "n_minority_class": 112,
+      "majority_class": "inactive"
+    },
+    {
+      "assay_id": "588334",
+      "n_compounds_tested": 528,
+      "n_actives": 132,
+      "n_inactives": 396,
+      "active_fraction": 0.25,
+      "majority_to_minority_ratio": 3.0,
+      "n_minority_class": 132,
+      "majority_class": "inactive"
+    },
+    {
+      "assay_id": "2642",
+      "n_compounds_tested": 764,
+      "n_actives": 191,
+      "n_inactives": 573,
+      "active_fraction": 0.25,
+      "majority_to_minority_ratio": 3.0,
+      "n_minority_class": 191,
+      "majority_class": "inactive"
+    },
+    {
+      "assay_id": "2156",
+      "n_compounds_tested": 568,
+      "n_actives": 142,
+      "n_inactives": 426,
+      "active_fraction": 0.25,
+      "majority_to_minority_ratio": 3.0,
+      "n_minority_class": 142,
+      "majority_class": "inactive"
+    },
+    {
+      "assay_id": "2330",
+      "n_compounds_tested": 328,
+      "n_actives": 82,
+      "n_inactives": 246,
+      "active_fraction": 0.25,
+      "majority_to_minority_ratio": 3.0,
+      "n_minority_class": 82,
+      "majority_class": "inactive"
+    },
+    {
+      "assay_id": "2216",
+      "n_compounds_tested": 592,
+      "n_actives": 148,
+      "n_inactives": 444,
+      "active_fraction": 0.25,
+      "majority_to_minority_ratio": 3.0,
+      "n_minority_class": 148,
+      "majority_class": "inactive"
+    },
+    {
+      "assay_id": "743015",
+      "n_compounds_tested": 353,
+      "n_actives": 138,
+      "n_inactives": 215,
+      "active_fraction": 0.3909,
+      "majority_to_minority_ratio": 1.558,
+      "n_minority_class": 138,
+      "majority_class": "inactive"
+    },
+    {
+      "assay_id": "504444",
+      "n_compounds_tested": 1076,
+      "n_actives": 269,
+      "n_inactives": 807,
+      "active_fraction": 0.25,
+      "majority_to_minority_ratio": 3.0,
+      "n_minority_class": 269,
+      "majority_class": "inactive"
+    },
+    {
+      "assay_id": "894",
+      "n_compounds_tested": 1156,
+      "n_actives": 289,
+      "n_inactives": 867,
+      "active_fraction": 0.25,
+      "majority_to_minority_ratio": 3.0,
+      "n_minority_class": 289,
+      "majority_class": "inactive"
+    },
+    {
+      "assay_id": "720635",
+      "n_compounds_tested": 255,
+      "n_actives": 80,
+      "n_inactives": 175,
+      "active_fraction": 0.3137,
+      "majority_to_minority_ratio": 2.188,
+      "n_minority_class": 80,
+      "majority_class": "inactive"
+    },
+    {
+      "assay_id": "1688",
+      "n_compounds_tested": 608,
+      "n_actives": 152,
+      "n_inactives": 456,
+      "active_fraction": 0.25,
+      "majority_to_minority_ratio": 3.0,
+      "n_minority_class": 152,
+      "majority_class": "inactive"
+    },
+    {
+      "assay_id": "2599",
+      "n_compounds_tested": 900,
+      "n_actives": 225,
+      "n_inactives": 675,
+      "active_fraction": 0.25,
+      "majority_to_minority_ratio": 3.0,
+      "n_minority_class": 225,
+      "majority_class": "inactive"
+    },
+    {
+      "assay_id": "602340",
+      "n_compounds_tested": 300,
+      "n_actives": 75,
+      "n_inactives": 225,
+      "active_fraction": 0.25,
+      "majority_to_minority_ratio": 3.0,
+      "n_minority_class": 75,
+      "majority_class": "inactive"
+    },
+    {
+      "assay_id": "2796",
+      "n_compounds_tested": 1348,
+      "n_actives": 337,
+      "n_inactives": 1011,
+      "active_fraction": 0.25,
+      "majority_to_minority_ratio": 3.0,
+      "n_minority_class": 337,
+      "majority_class": "inactive"
+    },
+    {
+      "assay_id": "504652",
+      "n_compounds_tested": 1176,
+      "n_actives": 294,
+      "n_inactives": 882,
+      "active_fraction": 0.25,
+      "majority_to_minority_ratio": 3.0,
+      "n_minority_class": 294,
+      "majority_class": "inactive"
+    },
+    {
+      "assay_id": "651658",
+      "n_compounds_tested": 384,
+      "n_actives": 96,
+      "n_inactives": 288,
+      "active_fraction": 0.25,
+      "majority_to_minority_ratio": 3.0,
+      "n_minority_class": 96,
+      "majority_class": "inactive"
+    },
+    {
+      "assay_id": "720582",
+      "n_compounds_tested": 464,
+      "n_actives": 116,
+      "n_inactives": 348,
+      "active_fraction": 0.25,
+      "majority_to_minority_ratio": 3.0,
+      "n_minority_class": 116,
+      "majority_class": "inactive"
+    },
+    {
+      "assay_id": "624256",
+      "n_compounds_tested": 500,
+      "n_actives": 125,
+      "n_inactives": 375,
+      "active_fraction": 0.25,
+      "majority_to_minority_ratio": 3.0,
+      "n_minority_class": 125,
+      "majority_class": "inactive"
+    },
+    {
+      "assay_id": "1531",
+      "n_compounds_tested": 456,
+      "n_actives": 114,
+      "n_inactives": 342,
+      "active_fraction": 0.25,
+      "majority_to_minority_ratio": 3.0,
+      "n_minority_class": 114,
+      "majority_class": "inactive"
+    },
+    {
+      "assay_id": "588852",
+      "n_compounds_tested": 492,
+      "n_actives": 123,
+      "n_inactives": 369,
+      "active_fraction": 0.25,
+      "majority_to_minority_ratio": 3.0,
+      "n_minority_class": 123,
+      "majority_class": "inactive"
+    },
+    {
+      "assay_id": "485270",
+      "n_compounds_tested": 728,
+      "n_actives": 182,
+      "n_inactives": 546,
+      "active_fraction": 0.25,
+      "majority_to_minority_ratio": 3.0,
+      "n_minority_class": 182,
+      "majority_class": "inactive"
+    },
+    {
+      "assay_id": "743012",
+      "n_compounds_tested": 362,
+      "n_actives": 138,
+      "n_inactives": 224,
+      "active_fraction": 0.3812,
+      "majority_to_minority_ratio": 1.623,
+      "n_minority_class": 138,
+      "majority_class": "inactive"
+    },
+    {
+      "assay_id": "777",
+      "n_compounds_tested": 3416,
+      "n_actives": 854,
+      "n_inactives": 2562,
+      "active_fraction": 0.25,
+      "majority_to_minority_ratio": 3.0,
+      "n_minority_class": 854,
+      "majority_class": "inactive"
+    },
+    {
+      "assay_id": "504582",
+      "n_compounds_tested": 412,
+      "n_actives": 103,
+      "n_inactives": 309,
+      "active_fraction": 0.25,
+      "majority_to_minority_ratio": 3.0,
+      "n_minority_class": 103,
+      "majority_class": "inactive"
+    },
+    {
+      "assay_id": "504660",
+      "n_compounds_tested": 496,
+      "n_actives": 124,
+      "n_inactives": 372,
+      "active_fraction": 0.25,
+      "majority_to_minority_ratio": 3.0,
+      "n_minority_class": 124,
+      "majority_class": "inactive"
+    },
+    {
+      "assay_id": "2553",
+      "n_compounds_tested": 420,
+      "n_actives": 105,
+      "n_inactives": 315,
+      "active_fraction": 0.25,
+      "majority_to_minority_ratio": 3.0,
+      "n_minority_class": 105,
+      "majority_class": "inactive"
+    },
+    {
+      "assay_id": "743014",
+      "n_compounds_tested": 339,
+      "n_actives": 120,
+      "n_inactives": 219,
+      "active_fraction": 0.354,
+      "majority_to_minority_ratio": 1.825,
+      "n_minority_class": 120,
+      "majority_class": "inactive"
+    },
+    {
+      "assay_id": "1822",
+      "n_compounds_tested": 540,
+      "n_actives": 135,
+      "n_inactives": 405,
+      "active_fraction": 0.25,
+      "majority_to_minority_ratio": 3.0,
+      "n_minority_class": 135,
+      "majority_class": "inactive"
+    },
+    {
+      "assay_id": "938",
+      "n_compounds_tested": 560,
+      "n_actives": 140,
+      "n_inactives": 420,
+      "active_fraction": 0.25,
+      "majority_to_minority_ratio": 3.0,
+      "n_minority_class": 140,
+      "majority_class": "inactive"
+    },
+    {
+      "assay_id": "1529",
+      "n_compounds_tested": 584,
+      "n_actives": 146,
+      "n_inactives": 438,
+      "active_fraction": 0.25,
+      "majority_to_minority_ratio": 3.0,
+      "n_minority_class": 146,
+      "majority_class": "inactive"
+    },
+    {
+      "assay_id": "651610",
+      "n_compounds_tested": 596,
+      "n_actives": 149,
+      "n_inactives": 447,
+      "active_fraction": 0.25,
+      "majority_to_minority_ratio": 3.0,
+      "n_minority_class": 149,
+      "majority_class": "inactive"
+    },
+    {
+      "assay_id": "624466",
+      "n_compounds_tested": 680,
+      "n_actives": 170,
+      "n_inactives": 510,
+      "active_fraction": 0.25,
+      "majority_to_minority_ratio": 3.0,
+      "n_minority_class": 170,
+      "majority_class": "inactive"
+    },
+    {
+      "assay_id": "932",
+      "n_compounds_tested": 1676,
+      "n_actives": 419,
+      "n_inactives": 1257,
+      "active_fraction": 0.25,
+      "majority_to_minority_ratio": 3.0,
+      "n_minority_class": 419,
+      "majority_class": "inactive"
+    },
+    {
+      "assay_id": "720648",
+      "n_compounds_tested": 472,
+      "n_actives": 118,
+      "n_inactives": 354,
+      "active_fraction": 0.25,
+      "majority_to_minority_ratio": 3.0,
+      "n_minority_class": 118,
+      "majority_class": "inactive"
+    },
+    {
+      "assay_id": "2540",
+      "n_compounds_tested": 500,
+      "n_actives": 125,
+      "n_inactives": 375,
+      "active_fraction": 0.25,
+      "majority_to_minority_ratio": 3.0,
+      "n_minority_class": 125,
+      "majority_class": "inactive"
+    },
+    {
+      "assay_id": "2098",
+      "n_compounds_tested": 468,
+      "n_actives": 117,
+      "n_inactives": 351,
+      "active_fraction": 0.25,
+      "majority_to_minority_ratio": 3.0,
+      "n_minority_class": 117,
+      "majority_class": "inactive"
+    },
+    {
+      "assay_id": "Novartis1",
+      "n_compounds_tested": 121,
+      "n_actives": 38,
+      "n_inactives": 83,
+      "active_fraction": 0.314,
+      "majority_to_minority_ratio": 2.184,
+      "n_minority_class": 38,
+      "majority_class": "inactive"
+    },
+    {
+      "assay_id": "Novartis2",
+      "n_compounds_tested": 129,
+      "n_actives": 47,
+      "n_inactives": 82,
+      "active_fraction": 0.3643,
+      "majority_to_minority_ratio": 1.745,
+      "n_minority_class": 47,
+      "majority_class": "inactive"
+    },
+    {
+      "assay_id": "2685",
+      "n_compounds_tested": 152,
+      "n_actives": 38,
+      "n_inactives": 114,
+      "active_fraction": 0.25,
+      "majority_to_minority_ratio": 3.0,
+      "n_minority_class": 38,
+      "majority_class": "inactive"
+    },
+    {
+      "assay_id": "485294",
+      "n_compounds_tested": 114,
+      "n_actives": 33,
+      "n_inactives": 81,
+      "active_fraction": 0.2895,
+      "majority_to_minority_ratio": 2.455,
+      "n_minority_class": 33,
+      "majority_class": "inactive"
+    },
+    {
+      "assay_id": "2517",
+      "n_compounds_tested": 272,
+      "n_actives": 68,
+      "n_inactives": 204,
+      "active_fraction": 0.25,
+      "majority_to_minority_ratio": 3.0,
+      "n_minority_class": 68,
+      "majority_class": "inactive"
+    },
+    {
+      "assay_id": "504333",
+      "n_compounds_tested": 928,
+      "n_actives": 598,
+      "n_inactives": 330,
+      "active_fraction": 0.6444,
+      "majority_to_minority_ratio": 1.812,
+      "n_minority_class": 330,
+      "majority_class": "active"
+    },
+    {
+      "assay_id": "881",
+      "n_compounds_tested": 268,
+      "n_actives": 67,
+      "n_inactives": 201,
+      "active_fraction": 0.25,
+      "majority_to_minority_ratio": 3.0,
+      "n_minority_class": 67,
+      "majority_class": "inactive"
+    },
+    {
+      "assay_id": "504339",
+      "n_compounds_tested": 805,
+      "n_actives": 583,
+      "n_inactives": 222,
+      "active_fraction": 0.7242,
+      "majority_to_minority_ratio": 2.626,
+      "n_minority_class": 222,
+      "majority_class": "active"
+    },
+    {
+      "assay_id": "504466",
+      "n_compounds_tested": 292,
+      "n_actives": 219,
+      "n_inactives": 73,
+      "active_fraction": 0.75,
+      "majority_to_minority_ratio": 3.0,
+      "n_minority_class": 73,
+      "majority_class": "active"
+    },
+    {
+      "assay_id": "504332",
+      "n_compounds_tested": 1632,
+      "n_actives": 1224,
+      "n_inactives": 408,
+      "active_fraction": 0.75,
+      "majority_to_minority_ratio": 3.0,
+      "n_minority_class": 408,
+      "majority_class": "active"
+    },
+    {
+      "assay_id": "504327",
+      "n_compounds_tested": 155,
+      "n_actives": 56,
+      "n_inactives": 99,
+      "active_fraction": 0.3613,
+      "majority_to_minority_ratio": 1.768,
+      "n_minority_class": 56,
+      "majority_class": "inactive"
+    },
+    {
+      "assay_id": "488953",
+      "n_compounds_tested": 125,
+      "n_actives": 73,
+      "n_inactives": 52,
+      "active_fraction": 0.584,
+      "majority_to_minority_ratio": 1.404,
+      "n_minority_class": 52,
+      "majority_class": "active"
+    },
+    {
+      "assay_id": "1851_2",
+      "n_compounds_tested": 824,
+      "n_actives": 235,
+      "n_inactives": 589,
+      "active_fraction": 0.2852,
+      "majority_to_minority_ratio": 2.506,
+      "n_minority_class": 235,
+      "majority_class": "inactive"
+    },
+    {
+      "assay_id": "1851_4",
+      "n_compounds_tested": 762,
+      "n_actives": 424,
+      "n_inactives": 338,
+      "active_fraction": 0.5564,
+      "majority_to_minority_ratio": 1.254,
+      "n_minority_class": 338,
+      "majority_class": "active"
+    },
+    {
+      "assay_id": "1851_1",
+      "n_compounds_tested": 830,
+      "n_actives": 335,
+      "n_inactives": 495,
+      "active_fraction": 0.4036,
+      "majority_to_minority_ratio": 1.478,
+      "n_minority_class": 335,
+      "majority_class": "inactive"
+    },
+    {
+      "assay_id": "1851_3",
+      "n_compounds_tested": 772,
+      "n_actives": 275,
+      "n_inactives": 497,
+      "active_fraction": 0.3562,
+      "majority_to_minority_ratio": 1.807,
+      "n_minority_class": 275,
+      "majority_class": "inactive"
+    },
+    {
+      "assay_id": "1851_5",
+      "n_compounds_tested": 790,
+      "n_actives": 255,
+      "n_inactives": 535,
+      "active_fraction": 0.3228,
+      "majority_to_minority_ratio": 2.098,
+      "n_minority_class": 255,
+      "majority_class": "inactive"
+    },
+    {
+      "assay_id": "449750",
+      "n_compounds_tested": 158,
+      "n_actives": 99,
+      "n_inactives": 59,
+      "active_fraction": 0.6266,
+      "majority_to_minority_ratio": 1.678,
+      "n_minority_class": 59,
+      "majority_class": "active"
+    },
+    {
+      "assay_id": "504847",
+      "n_compounds_tested": 320,
+      "n_actives": 226,
+      "n_inactives": 94,
+      "active_fraction": 0.7063,
+      "majority_to_minority_ratio": 2.404,
+      "n_minority_class": 94,
+      "majority_class": "active"
+    },
+    {
+      "assay_id": "504834",
+      "n_compounds_tested": 2755,
+      "n_actives": 839,
+      "n_inactives": 1916,
+      "active_fraction": 0.3045,
+      "majority_to_minority_ratio": 2.284,
+      "n_minority_class": 839,
+      "majority_class": "inactive"
+    },
+    {
+      "assay_id": "540317",
+      "n_compounds_tested": 312,
+      "n_actives": 78,
+      "n_inactives": 234,
+      "active_fraction": 0.25,
+      "majority_to_minority_ratio": 3.0,
+      "n_minority_class": 78,
+      "majority_class": "inactive"
+    },
+    {
+      "assay_id": "588453",
+      "n_compounds_tested": 706,
+      "n_actives": 185,
+      "n_inactives": 521,
+      "active_fraction": 0.262,
+      "majority_to_minority_ratio": 2.816,
+      "n_minority_class": 185,
+      "majority_class": "inactive"
+    },
+    {
+      "assay_id": "588590",
+      "n_compounds_tested": 680,
+      "n_actives": 170,
+      "n_inactives": 510,
+      "active_fraction": 0.25,
+      "majority_to_minority_ratio": 3.0,
+      "n_minority_class": 170,
+      "majority_class": "inactive"
+    },
+    {
+      "assay_id": "588795",
+      "n_compounds_tested": 113,
+      "n_actives": 58,
+      "n_inactives": 55,
+      "active_fraction": 0.5133,
+      "majority_to_minority_ratio": 1.055,
+      "n_minority_class": 55,
+      "majority_class": "active"
+    },
+    {
+      "assay_id": "504845",
+      "n_compounds_tested": 126,
+      "n_actives": 44,
+      "n_inactives": 82,
+      "active_fraction": 0.3492,
+      "majority_to_minority_ratio": 1.864,
+      "n_minority_class": 44,
+      "majority_class": "inactive"
+    },
+    {
+      "assay_id": "588856",
+      "n_compounds_tested": 424,
+      "n_actives": 106,
+      "n_inactives": 318,
+      "active_fraction": 0.25,
+      "majority_to_minority_ratio": 3.0,
+      "n_minority_class": 106,
+      "majority_class": "inactive"
+    },
+    {
+      "assay_id": "504832",
+      "n_compounds_tested": 2633,
+      "n_actives": 833,
+      "n_inactives": 1800,
+      "active_fraction": 0.3164,
+      "majority_to_minority_ratio": 2.161,
+      "n_minority_class": 833,
+      "majority_class": "inactive"
+    },
+    {
+      "assay_id": "588855",
+      "n_compounds_tested": 380,
+      "n_actives": 168,
+      "n_inactives": 212,
+      "active_fraction": 0.4421,
+      "majority_to_minority_ratio": 1.262,
+      "n_minority_class": 168,
+      "majority_class": "inactive"
+    },
+    {
+      "assay_id": "121",
+      "n_compounds_tested": 100,
+      "n_actives": 25,
+      "n_inactives": 75,
+      "active_fraction": 0.25,
+      "majority_to_minority_ratio": 3.0,
+      "n_minority_class": 25,
+      "majority_class": "inactive"
+    },
+    {
+      "assay_id": "624032",
+      "n_compounds_tested": 107,
+      "n_actives": 52,
+      "n_inactives": 55,
+      "active_fraction": 0.486,
+      "majority_to_minority_ratio": 1.058,
+      "n_minority_class": 52,
+      "majority_class": "inactive"
+    },
+    {
+      "assay_id": "119",
+      "n_compounds_tested": 104,
+      "n_actives": 26,
+      "n_inactives": 78,
+      "active_fraction": 0.25,
+      "majority_to_minority_ratio": 3.0,
+      "n_minority_class": 26,
+      "majority_class": "inactive"
+    },
+    {
+      "assay_id": "624296",
+      "n_compounds_tested": 710,
+      "n_actives": 513,
+      "n_inactives": 197,
+      "active_fraction": 0.7225,
+      "majority_to_minority_ratio": 2.604,
+      "n_minority_class": 197,
+      "majority_class": "active"
+    },
+    {
+      "assay_id": "651965",
+      "n_compounds_tested": 452,
+      "n_actives": 339,
+      "n_inactives": 113,
+      "active_fraction": 0.75,
+      "majority_to_minority_ratio": 3.0,
+      "n_minority_class": 113,
+      "majority_class": "active"
+    },
+    {
+      "assay_id": "624170",
+      "n_compounds_tested": 152,
+      "n_actives": 38,
+      "n_inactives": 114,
+      "active_fraction": 0.25,
+      "majority_to_minority_ratio": 3.0,
+      "n_minority_class": 38,
+      "majority_class": "inactive"
+    },
+    {
+      "assay_id": "651820",
+      "n_compounds_tested": 328,
+      "n_actives": 246,
+      "n_inactives": 82,
+      "active_fraction": 0.75,
+      "majority_to_minority_ratio": 3.0,
+      "n_minority_class": 82,
+      "majority_class": "active"
+    },
+    {
+      "assay_id": "624297",
+      "n_compounds_tested": 771,
+      "n_actives": 288,
+      "n_inactives": 483,
+      "active_fraction": 0.3735,
+      "majority_to_minority_ratio": 1.677,
+      "n_minority_class": 288,
+      "majority_class": "inactive"
+    },
+    {
+      "assay_id": "651635",
+      "n_compounds_tested": 354,
+      "n_actives": 149,
+      "n_inactives": 205,
+      "active_fraction": 0.4209,
+      "majority_to_minority_ratio": 1.376,
+      "n_minority_class": 149,
+      "majority_class": "inactive"
+    },
+    {
+      "assay_id": "624417",
+      "n_compounds_tested": 846,
+      "n_actives": 227,
+      "n_inactives": 619,
+      "active_fraction": 0.2683,
+      "majority_to_minority_ratio": 2.727,
+      "n_minority_class": 227,
+      "majority_class": "inactive"
+    },
+    {
+      "assay_id": "624202",
+      "n_compounds_tested": 379,
+      "n_actives": 253,
+      "n_inactives": 126,
+      "active_fraction": 0.6675,
+      "majority_to_minority_ratio": 2.008,
+      "n_minority_class": 126,
+      "majority_class": "active"
+    },
+    {
+      "assay_id": "624287",
+      "n_compounds_tested": 104,
+      "n_actives": 26,
+      "n_inactives": 78,
+      "active_fraction": 0.25,
+      "majority_to_minority_ratio": 3.0,
+      "n_minority_class": 26,
+      "majority_class": "inactive"
+    },
+    {
+      "assay_id": "624288",
+      "n_compounds_tested": 155,
+      "n_actives": 61,
+      "n_inactives": 94,
+      "active_fraction": 0.3935,
+      "majority_to_minority_ratio": 1.541,
+      "n_minority_class": 61,
+      "majority_class": "inactive"
+    },
+    {
+      "assay_id": "651644",
+      "n_compounds_tested": 152,
+      "n_actives": 38,
+      "n_inactives": 114,
+      "active_fraction": 0.25,
+      "majority_to_minority_ratio": 3.0,
+      "n_minority_class": 38,
+      "majority_class": "inactive"
+    },
+    {
+      "assay_id": "652104",
+      "n_compounds_tested": 394,
+      "n_actives": 239,
+      "n_inactives": 155,
+      "active_fraction": 0.6066,
+      "majority_to_minority_ratio": 1.542,
+      "n_minority_class": 155,
+      "majority_class": "active"
+    },
+    {
+      "assay_id": "720579",
+      "n_compounds_tested": 106,
+      "n_actives": 78,
+      "n_inactives": 28,
+      "active_fraction": 0.7358,
+      "majority_to_minority_ratio": 2.786,
+      "n_minority_class": 28,
+      "majority_class": "active"
+    },
+    {
+      "assay_id": "720533",
+      "n_compounds_tested": 180,
+      "n_actives": 131,
+      "n_inactives": 49,
+      "active_fraction": 0.7278,
+      "majority_to_minority_ratio": 2.673,
+      "n_minority_class": 49,
+      "majority_class": "active"
+    },
+    {
+      "assay_id": "720542",
+      "n_compounds_tested": 104,
+      "n_actives": 26,
+      "n_inactives": 78,
+      "active_fraction": 0.25,
+      "majority_to_minority_ratio": 3.0,
+      "n_minority_class": 26,
+      "majority_class": "inactive"
+    },
+    {
+      "assay_id": "720580",
+      "n_compounds_tested": 121,
+      "n_actives": 75,
+      "n_inactives": 46,
+      "active_fraction": 0.6198,
+      "majority_to_minority_ratio": 1.63,
+      "n_minority_class": 46,
+      "majority_class": "active"
+    },
+    {
+      "assay_id": "720504",
+      "n_compounds_tested": 128,
+      "n_actives": 96,
+      "n_inactives": 32,
+      "active_fraction": 0.75,
+      "majority_to_minority_ratio": 3.0,
+      "n_minority_class": 32,
+      "majority_class": "active"
+    },
+    {
+      "assay_id": "720532",
+      "n_compounds_tested": 301,
+      "n_actives": 210,
+      "n_inactives": 91,
+      "active_fraction": 0.6977,
+      "majority_to_minority_ratio": 2.308,
+      "n_minority_class": 91,
+      "majority_class": "active"
+    },
+    {
+      "assay_id": "1159524",
+      "n_compounds_tested": 880,
+      "n_actives": 220,
+      "n_inactives": 660,
+      "active_fraction": 0.25,
+      "majority_to_minority_ratio": 3.0,
+      "n_minority_class": 220,
+      "majority_class": "inactive"
+    },
+    {
+      "assay_id": "1117304",
+      "n_compounds_tested": 386,
+      "n_actives": 126,
+      "n_inactives": 260,
+      "active_fraction": 0.3264,
+      "majority_to_minority_ratio": 2.063,
+      "n_minority_class": 126,
+      "majority_class": "inactive"
+    },
+    {
+      "assay_id": "1117305",
+      "n_compounds_tested": 359,
+      "n_actives": 112,
+      "n_inactives": 247,
+      "active_fraction": 0.312,
+      "majority_to_minority_ratio": 2.205,
+      "n_minority_class": 112,
+      "majority_class": "inactive"
+    }
+  ],
+  "resampling": {
+    "assays_with_labels": 88,
+    "assays_minority_below_100": 32,
+    "assays_total_below_100": 0,
+    "smallest_assay_total_compounds": 100,
+    "assays_ratio_pinned_at_3": 50,
+    "assays_ratio_at_most_3.05": 88,
+    "plan_md_correction": "PLAN.md section 3 says Seal removed assays with under 100 minority-class compounds. The released table instead honours a floor of 100 compounds TOTAL; minority class goes as low as 25.",
+    "ratio_min": 1.055,
+    "ratio_median": 3.0,
+    "ratio_max": 3.0,
+    "verdict": "AFTER resampling. The majority:minority ratio is CAPPED, not merely small: 50 of 88 assays sit on 3.00 and the maximum across all 88 is 3.00. Public bioactivity hit rates do not behave that way. Assays below 3:1 are those whose natural balance was already under the cap, which is consistent: capping lowers a ratio and never raises one. Apparent hit rates are therefore ARTIFICIAL - report ROC-AUC, balanced accuracy and MCC, not PR-AUC."
+  },
+  "assay_floor": {
+    "plan_text": "at least 20 actives and 20 inactives in a test fold",
+    "applied": "per-test-fold reading",
+    "threshold_overall_equivalent": 100,
+    "assays_included": 55,
+    "assays_excluded": 33,
+    "overall_reading_would_have_kept": 86,
+    "status": "LOCKED"
+  },
+  "outputs": {
+    "locked_assay_list": "LOCKED_assay_list.json",
+    "locked_assay_list_csv": "LOCKED_assay_list.csv",
+    "per_assay_table": "per_assay_class_balance.csv",
+    "structures": "standardised_structures.csv",
+    "fingerprints": "fingerprints_morgan_r2_1024.npz",
+    "figure": "fig_step01_class_balance_per_assay.png"
+  }
+}

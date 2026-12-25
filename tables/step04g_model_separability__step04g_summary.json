@@ -1,0 +1,318 @@
+{
+  "step": "step04g_model_separability",
+  "generated_utc": "2026-12-17T10:36:28+00:00",
+  "bands_tested": [
+    "0.65-0.70",
+    "0.70-0.75",
+    "0.75+"
+  ],
+  "pairs_tested": [
+    "C-A",
+    "E-A",
+    "E-C"
+  ],
+  "floor_per_class": 20,
+  "n_bootstrap_whole_assay": 400,
+  "paired_difference_fixed_effects": {
+    "C-A": {
+      "0.50-0.55": {
+        "difference": -0.010088502326561315,
+        "ci95": [
+          -0.026653527345696072,
+          0.0018584517240261336
+        ],
+        "excludes_zero": false,
+        "in_far_bands": false
+      },
+      "0.55-0.60": {
+        "difference": 0.0013251607529059508,
+        "ci95": [
+          -0.009329141013532279,
+          0.012880513040322774
+        ],
+        "excludes_zero": false,
+        "in_far_bands": false
+      },
+      "0.60-0.65": {
+        "difference": 0.007072909314291261,
+        "ci95": [
+          -0.0005729324596458435,
+          0.015868699760998754
+        ],
+        "excludes_zero": false,
+        "in_far_bands": false
+      },
+      "0.65-0.70": {
+        "difference": -0.004643273111671157,
+        "ci95": [
+          -0.010307373865374453,
+          0.0017353286303798475
+        ],
+        "excludes_zero": false,
+        "in_far_bands": true
+      },
+      "0.70-0.75": {
+        "difference": 0.011590954155833954,
+        "ci95": [
+          0.006161401488905819,
+          0.01718705052004113
+        ],
+        "excludes_zero": true,
+        "in_far_bands": true
+      },
+      "0.75+": {
+        "difference": 0.014556136169211673,
+        "ci95": [
+          0.004597124060992351,
+          0.024778401018333514
+        ],
+        "excludes_zero": true,
+        "in_far_bands": true
+      }
+    },
+    "E-A": {
+      "0.50-0.55": {
+        "difference": -0.02905794708121977,
+        "ci95": [
+          -0.06740559811874004,
+          0.010570710762914095
+        ],
+        "excludes_zero": false,
+        "in_far_bands": false
+      },
+      "0.55-0.60": {
+        "difference": -0.03801876637134537,
+        "ci95": [
+          -0.06721105750019786,
+          -0.008756201553369413
+        ],
+        "excludes_zero": true,
+        "in_far_bands": false
+      },
+      "0.60-0.65": {
+        "difference": -0.010825179450584884,
+        "ci95": [
+          -0.03083592088094147,
+          0.00718906529805639
+        ],
+        "excludes_zero": false,
+        "in_far_bands": false
+      },
+      "0.65-0.70": {
+        "difference": -0.002023220585470495,
+        "ci95": [
+          -0.015453617764166821,
+          0.01267399750804605
+        ],
+        "excludes_zero": false,
+        "in_far_bands": true
+      },
+      "0.70-0.75": {
+        "difference": 0.0022416427297700407,
+        "ci95": [
+          -0.010552972667101949,
+          0.014818024712803243
+        ],
+        "excludes_zero": false,
+        "in_far_bands": true
+      },
+      "0.75+": {
+        "difference": 0.01484135402950429,
+        "ci95": [
+          -0.0022456538757272743,
+          0.03500934197788785
+        ],
+        "excludes_zero": false,
+        "in_far_bands": true
+      }
+    },
+    "E-C": {
+      "0.50-0.55": {
+        "difference": -0.018969444754667282,
+        "ci95": [
+          -0.05717087570555245,
+          0.016118866314969147
+        ],
+        "excludes_zero": false,
+        "in_far_bands": false
+      },
+      "0.55-0.60": {
+        "difference": -0.03934392712425165,
+        "ci95": [
+          -0.0694718681704069,
+          -0.010353786159880194
+        ],
+        "excludes_zero": true,
+        "in_far_bands": false
+      },
+      "0.60-0.65": {
+        "difference": -0.01789808876487635,
+        "ci95": [
+          -0.036728185953820346,
+          -0.003314437981317711
+        ],
+        "excludes_zero": true,
+        "in_far_bands": false
+      },
+      "0.65-0.70": {
+        "difference": 0.002620052526200666,
+        "ci95": [
+          -0.011247059498284624,
+          0.017783264755519137
+        ],
+        "excludes_zero": false,
+        "in_far_bands": true
+      },
+      "0.70-0.75": {
+        "difference": -0.009349311426063878,
+        "ci95": [
+          -0.020040159820760284,
+          0.0021385951932717164
+        ],
+        "excludes_zero": false,
+        "in_far_bands": true
+      },
+      "0.75+": {
+        "difference": 0.00028521786029353687,
+        "ci95": [
+          -0.015722174022243317,
+          0.01684507629600581
+        ],
+        "excludes_zero": false,
+        "in_far_bands": true
+      }
+    }
+  },
+  "per_assay_wilcoxon_holm": {
+    "0.65-0.70": {
+      "C-A": {
+        "n_assays": 50,
+        "median_difference": -0.007010638462072061,
+        "fraction_first_better": 0.36,
+        "wilcoxon_p": 0.01958777690517799,
+        "holm_p": 0.05876333071553397,
+        "distinguishable": false
+      },
+      "E-A": {
+        "n_assays": 50,
+        "median_difference": -0.004227379391510466,
+        "fraction_first_better": 0.42,
+        "wilcoxon_p": 0.18444897927691706,
+        "holm_p": 0.3688979585538341,
+        "distinguishable": false
+      },
+      "E-C": {
+        "n_assays": 50,
+        "median_difference": -0.0051955390533767465,
+        "fraction_first_better": 0.46,
+        "wilcoxon_p": 0.5148085516941183,
+        "holm_p": 0.5148085516941183,
+        "distinguishable": false
+      }
+    },
+    "0.70-0.75": {
+      "C-A": {
+        "n_assays": 55,
+        "median_difference": 0.011867603069319888,
+        "fraction_first_better": 0.7090909090909091,
+        "wilcoxon_p": 0.00025160747735324975,
+        "holm_p": 0.0007548224320597492,
+        "distinguishable": true
+      },
+      "E-A": {
+        "n_assays": 55,
+        "median_difference": 0.0,
+        "fraction_first_better": 0.4909090909090909,
+        "wilcoxon_p": 0.8262134112544446,
+        "holm_p": 0.8262134112544446,
+        "distinguishable": false
+      },
+      "E-C": {
+        "n_assays": 55,
+        "median_difference": -0.009728867623604476,
+        "fraction_first_better": 0.41818181818181815,
+        "wilcoxon_p": 0.043463307121685675,
+        "holm_p": 0.08692661424337135,
+        "distinguishable": false
+      }
+    },
+    "0.75+": {
+      "C-A": {
+        "n_assays": 43,
+        "median_difference": 0.00877192982456132,
+        "fraction_first_better": 0.5348837209302325,
+        "wilcoxon_p": 0.018350403022248198,
+        "holm_p": 0.05505120906674459,
+        "distinguishable": false
+      },
+      "E-A": {
+        "n_assays": 43,
+        "median_difference": 0.004761904761904745,
+        "fraction_first_better": 0.627906976744186,
+        "wilcoxon_p": 0.17073357272920475,
+        "holm_p": 0.3414671454584095,
+        "distinguishable": false
+      },
+      "E-C": {
+        "n_assays": 43,
+        "median_difference": -0.004385964912280604,
+        "fraction_first_better": 0.37209302325581395,
+        "wilcoxon_p": 0.7759461864238801,
+        "holm_p": 0.7759461864238801,
+        "distinguishable": false
+      }
+    },
+    "far half, pooled bands": {
+      "C-A": {
+        "n_assays": 55,
+        "median_difference": 0.004339414040906486,
+        "fraction_first_better": 0.6181818181818182,
+        "wilcoxon_p": 0.020751284345337986,
+        "holm_p": 0.062253853036013954,
+        "distinguishable": false
+      },
+      "E-A": {
+        "n_assays": 55,
+        "median_difference": -0.001028657627050178,
+        "fraction_first_better": 0.45454545454545453,
+        "wilcoxon_p": 0.9066225825523561,
+        "holm_p": 0.9066225825523561,
+        "distinguishable": false
+      },
+      "E-C": {
+        "n_assays": 55,
+        "median_difference": -0.00644276639205088,
+        "fraction_first_better": 0.43636363636363634,
+        "wilcoxon_p": 0.3066943509582656,
+        "holm_p": 0.6133887019165312,
+        "distinguishable": false
+      }
+    }
+  },
+  "any_pair_distinguishable_in_far_bands": true,
+  "per_pair": {
+    "C-A": {
+      "distinguishable_somewhere": true,
+      "fe_bands_excluding_zero": [
+        "0.70-0.75",
+        "0.75+"
+      ],
+      "wilcoxon_tests_significant_after_holm": [
+        "0.70-0.75"
+      ]
+    },
+    "E-A": {
+      "distinguishable_somewhere": false,
+      "fe_bands_excluding_zero": [],
+      "wilcoxon_tests_significant_after_holm": []
+    },
+    "E-C": {
+      "distinguishable_somewhere": false,
+      "fe_bands_excluding_zero": [],
+      "wilcoxon_tests_significant_after_holm": []
+    }
+  },
+  "plain_statement": "Late fusion (E) is NOT distinguishable from structure alone (A) in any of the three furthest bands by either test, nor from the cell-count control (C). The only pair that separates is C against A: +0.012 in 0.70-0.75 (Holm p = 0.0008) and +0.015 at 0.75+ (paired interval excludes zero; Wilcoxon after Holm 0.055). The report must not claim late fusion helps in unfamiliar chemistry.",
+  "note": "overlapping confidence bands are not a test; the three models share their test compounds, so the paired difference carries the evidence",
+  "how_to_write_it": "where the paired test is silent, say the models are not distinguishable there, not that they are equal"
+}

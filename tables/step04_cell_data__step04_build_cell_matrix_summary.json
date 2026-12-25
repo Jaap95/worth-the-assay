@@ -1,0 +1,54 @@
+{
+  "step": "step04_build_cell_matrix",
+  "generated_utc": "2026-12-16T15:16:11+00:00",
+  "cell_painting_table": "data/zenodo_7589312/Cell_Painting_Median_Features_Median_doses.csv",
+  "rows_in_table": 30404,
+  "join_checks_vs_step01": {
+    "unique_inchi_seen": 30404,
+    "standardised_ok": 30404,
+    "cp_unique_blocks": 15409,
+    "joined_blocks": 9301
+  },
+  "join_expected_step01": {
+    "unique_inchi_seen": 30404,
+    "standardised_ok": 30404,
+    "cp_unique_blocks": 15409,
+    "joined_blocks": 9301
+  },
+  "join_reproduced_exactly": true,
+  "compounds": 9301,
+  "features_released": 1783,
+  "features_after_alias_drop": 1781,
+  "alias_columns_dropped": [
+    "Cytoplasm_Number_Object_Number",
+    "Nuclei_Number_Object_Number"
+  ],
+  "alias_identical_to_proxy": {
+    "Cytoplasm_Number_Object_Number": true,
+    "Nuclei_Number_Object_Number": true
+  },
+  "count_proxy_column": "Cells_Number_Object_Number",
+  "count_proxy_index": 324,
+  "nan_cells": 0,
+  "compounds_with_any_nan": 0,
+  "compounds_entirely_nan": 0,
+  "features_with_any_nan": 0,
+  "features_constant_overall": 13,
+  "features_constant_overall_names": [
+    "Cells_AreaShape_EulerNumber",
+    "Cells_Children_Cytoplasm_Count",
+    "Nuclei_Children_Cells_Count",
+    "Nuclei_Children_Cytoplasm_Count",
+    "Nuclei_Correlation_Manders_AGP_Mito",
+    "Nuclei_Correlation_Manders_AGP_RNA",
+    "Nuclei_Correlation_Manders_DNA_RNA",
+    "Nuclei_Correlation_Manders_ER_AGP",
+    "Nuclei_Correlation_Manders_ER_Mito",
+    "Nuclei_Correlation_Manders_ER_RNA",
+    "Nuclei_Correlation_Manders_Mito_AGP",
+    "Nuclei_Correlation_Manders_Mito_RNA",
+    "Nuclei_Correlation_Manders_RNA_Mito"
+  ],
+  "infinite_cells": 0,
+  "output_matrix": "<project>/step04_cell_data/cell_features_9301.npz"
+}

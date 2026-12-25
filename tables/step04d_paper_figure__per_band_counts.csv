@@ -1,0 +1,10 @@
+band,n_compounds,n_active,n_inactive,n_assays,in_figure,reportable
+0.00-0.40,0,0,0,0,False,False
+0.40-0.45,19,8,11,6,False,False
+0.45-0.50,243,79,164,26,False,True
+0.50-0.55,1187,394,793,45,True,True
+0.55-0.60,3316,1125,2191,55,True,True
+0.60-0.65,7468,2515,4953,55,True,True
+0.65-0.70,12435,4186,8249,55,True,True
+0.70-0.75,12357,4149,8208,55,True,True
+0.75+,5685,1892,3793,55,True,True

@@ -1,0 +1,76 @@
+id,section,claim,reported,recomputed,match,note
+P1,Data,"one public deposit, Zenodo 7589312",7589312,7589312,True,
+P2,Data,"Seal et al. 2023, J. Cheminformatics 15:56",10.1186/s13321-023-00723-x,10.1186/s13321-023-00723-x,True,
+C1,Data,"leaving 9,301 compounds",9301,9301,True,recounted from standardised_structures.csv
+C2,Data,binary outcomes in 88 assays,88,88,True,
+C3,Data,leaving 55 [assays],55,55,True,"counted in the prediction file, not read from a summary"
+C4,Data,"1,024-bit radius-2 Morgan fingerprints",1024,1024,True,
+C5,Results 3,"the entire 1,781-feature profile",1781,1781,True,"the full 9,301 x 1,781 matrix"
+C6,Data,five folds,5,5,True,
+C7,Summary,"9,112 compounds across 55 public assays",9112,9112,True,distinct compounds appearing in the 55 primary assays; 9103 of them fall inside the six reported bands
+C7b,Data,"leaving 9,301 compounds across all 88 assays",9301,9301,True,the joined set: an assay label and a Cell Painting profile
+C7c,Data,"55 assays covering 9,112 compounds",9112,9112,True,"the same count, stated twice"
+C8,Data,no compound dropped for a missing cell feature,0,0,True,compounds whose entire cell-feature row is missing
+R1a,Results 1,balanced accuracy for structure alone falls from 0.649 in the nearest reportable band,0.649,0.6486,True,
+R1b,Results 1,to 0.544 in the furthest,0.544,0.5439,True,
+R1c,Results 1,a change of -0.105,-0.105,-0.1047,True,
+R1d,Results 1,declining in 99.5% of 400 whole-assay bootstrap resamples,99.5,99.5,True,"an independent redraw here (seed 20261218, 400 resamples) gives 99.75%, 399 of 400 - Monte Carlo noise between two draw sets"
+R1d2,Results 1,both figures come from the same within-assay fit,-0.105 and 99.5% from one fit,"Step 03b: change -0.1047, declining 99.5%",True,"the v2 draft paired Step 04's -0.105 with Step 03b's 99.5%; Step 03b's own within-assay fit gives both, so the provenance now holds. Step 04's model A reproduces the same change (-0.1047)"
+R1e,Results 1,the far half is worse in 40 of 55 assays,40 of 55,40 of 55,True,each assay split at its own median distance
+R1f,Results 1,Wilcoxon p = 0.00002,2e-05,1.9e-05,True,exact p = 1.928e-05
+R1g,Results 1,the conventional analysis gives -0.031,-0.031,-0.0308,True,balanced accuracy pooled over all compounds in a band
+R1h,Results 1,and is not monotonic,not monotonic,not monotonic,True,"pooled: 0.647, 0.618, 0.626, 0.642, 0.625, 0.616"
+R1i,Results 1,the correlation between log assay size and median distance is -0.94,-0.94,-0.9429,True,Pearson on log10 size; Spearman would be -0.878
+R2a,Results 2,morphology alone ... 0.498 and 0.500 on the two nearest bands,"0.498, 0.500","0.4977, 0.5002",True,
+R2b,Results 2,and reaches 0.564 at the furthest,0.564,0.564,True,
+R2c,Results 2,"late fusion flattens the structural decay, from -0.105 to -0.061",-0.061,-0.0608,True,
+R2d,Results 2,moves ... from -0.105 to +0.066,0.066,0.0662,True,
+R2e,Results 2,three of the twenty steps reverse,3 of 20,3 of 20,True,0.05->0.10 (0.0002); 0.15->0.20 (0.0039); 0.90->0.95 (0.0093)
+R2e2,Results 2,"[the reversals are] by 0.0002, 0.0039 and 0.0093","0.0002, 0.0039, 0.0093","0.0002, 0.0039, 0.0093",True,"each reversal matched to four decimals, smallest first: 0.05->0.10 = 0.0002; 0.15->0.20 = 0.0039; 0.90->0.95 = 0.0093"
+R2e3,Results 2,against a range of 0.17,0.17,0.1709,True,-0.1047 to +0.0662
+R2e4,Results 2,the sweep moves smoothly from -0.105 to +0.066,-0.105 to +0.066,-0.1047 to +0.0662,True,'monotonically' was dropped in v3 and is not claimed here
+R2f,Results 2,crossing zero only near a weight of 0.68,0.68,0.6777,True,linear interpolation between the bracketing weights
+R2g,Results 2,sweep endpoint at weight 0 equals structure alone (-0.105),-0.1047,-0.1047,True,
+R2h,Results 2,sweep endpoint at weight 1 equals morphology alone (+0.066),0.0662,0.0662,True,
+R2i,Results 2,"at moderate distance [late fusion] is measurably worse than structure alone (-0.038, CI [-0.067, -0.009] at 0.55-0.60)","-0.038 [-0.067, -0.009]","-0.038 [-0.067, -0.009]",True,
+R2j,Results 2,late fusion is not distinguishable from structure alone in any of the three furthest bands,0 of 3 far bands,0 of 3 far bands,True,paired interval excluding zero
+R2k,Results 2,nor from the cheap control,0 of 3 far bands,0 of 3 far bands,True,
+R3a,Results 3,C over A is +0.012 at 0.70-0.75,0.012,0.0119,True,median per-assay difference in balanced accuracy
+R3b,Results 3,Holm p = 0.0008,0.0008,0.0008,True,"exact 7.548e-04, over 55 assays"
+R3c,Results 3,better in 70.9% of assays,0.709,0.7091,True,
+R3d,Results 3,and +0.015 at 0.75+,0.015,0.0146,True,the paired fixed-effects difference; the per-assay median is +0.0088 with Holm p = 0.055
+R3e,Results 3,it is the only pairwise comparison that survives correction,1,1,True,pairs x far bands with Holm p < 0.05
+R3f,Results 3,structure plus a single cell-count proxy decays -0.080,-0.08,-0.0801,True,
+S1,Summary,combining the two models is not better than structure alone anywhere,no band where E beats A,none,True,bands where the paired E - A interval lies wholly above zero
+S2,Summary,and is measurably worse at moderate distances,worse in at least one band,0.55-0.60,True,
+S3,Summary,a conventional pooled analysis understates that decay threefold,~3x,3.4,True,-0.105 / -0.031 = 3.40
+S4,Summary,structure-based prediction decays monotonically with distance from the training set,strictly decreasing across all six bands,strictly decreasing,True,"model A within assay: 0.6486 0.6051 0.5797 0.5749 0.5557 0.5439; the five steps are -0.0435, -0.0254, -0.0048, -0.0192, -0.0118. This is the Summary's claim about structure's own curve, not about the fusion sweep, which the report does not call monotonic"
+R4a,Results 4,all four models sit between 0.54 and 0.58,0.54 to 0.58,0.544 to 0.575,True,12 values: four models over the three furthest bands
+R4b,Results 4,past roughly 0.65 Tanimoto distance - 71% of the compounds,0.71,0.7136,True,share of cluster-split test predictions at or beyond 0.65
+R5A,Results 5,all 88 assays: A -0.092,-0.092,-0.0919,True,
+R5C,Results 5,all 88 assays: C -0.072,-0.072,-0.0715,True,
+R5E,Results 5,all 88 assays: E -0.050,-0.05,-0.0497,True,
+R5D,Results 5,all 88 assays: D +0.060,0.06,0.0597,True,
+R5n,Results 5,the 33 excluded by the fold-level floor,33,33,True,
+R5p,Results 5,0.8% of the nearest band against 33.6% of the furthest,0.8% / 33.6%,0.8% / 33.6%,True,
+CY1,Results 3,the count proxy sits 1.869 lower in the furthest band than the nearest,-1.869,-1.8693,True,
+CY2,Results 3,[falling] in 100% of resamples,1.0,1.0,True,
+CY3,Results 3,the cytotoxic decile grows from 8.0%,0.08,0.0797,True,
+CY4,Results 3,to 13.4%,0.134,0.1338,True,
+CY5,Results 3,"cytotoxicity does not become a better marker of activity further out (paired within assay, -0.0002, p = 0.59)","-0.0002, p = 0.59","-0.0002, p = 0.59",True,29 assays present in both halves
+R1j,Results 1,"the nearest bands are a few large assays seen close up, while the furthest draw on all of them","fewer assays, larger ones",45 assays (median size 703) vs 55 (median 584),True,"the nearest band is 1,187 rows, 2.8% of the sample; 'a few' describes the compounds, not the assays - 45 of 55 assays reach it"
+R2m,Results 2,[morphology's apparent rise] holds on a balanced panel,holds,"+0.0759, CI [+0.0327, +0.1293], excludes zero",True,"45 assays are present in all six bands; refitted here from the predictions, not read from step04e_summary.json"
+R2n,Results 2,[morphology's apparent rise] fails a paired half-against-half test,fails,"-0.0027, Wilcoxon p = 0.651, does not reject",True,"each assay split at its own median distance, floor 20 per class in each half, 55 assays qualify. Step 04e reached the same verdict on a differently restricted set of 38 assays (p = 0.29); the sign and the conclusion agree, the p-value differs because the assay set does"
+R5s,Results 5,"of the three declining models, only structure's decline keeps an interval clear of zero on both sets",A only,A,True,"A, C and E are the declining models; only A's interval excludes zero on both the 55-assay and the 88-assay fit. The report now says 'of the three declining models' outright, so this no longer depends on the reader supplying that qualifier"
+R5t,Results 5,morphology's rise clears zero on both as well,clears zero on both,D excludes zero on both: True and True,True,"all models whose interval excludes zero on both sets: A+D. The report states this against itself in the same paragraph, and R2n is why it does not stand as a second finding"
+L5,Limitations,"the cell-count column is a plate-normalised monotone proxy, not a raw count",not a raw count,"4,008 negative and 9,220 non-integer values of 9,301",True,"a raw count cannot be negative or fractional, so the stored values rule it out on their own. The source column is 'Cells_Number_Object_Number'. NOT checked here: that no per-plate baseline is recoverable from the release, which is a claim about absence that no test on these outputs can reach"
+D1,What this means,a concatenated model tracked morphology alone to within 0.008 balanced accuracy,0.008,0.0083,True,largest gap between the B and D band curves
+D2,What this means,and agreed with it on 95.3% of class calls,0.953,0.9525,True,
+L1,Limitations,90% of recorded concentrations fall within 2% of one nominal value,90% within 2%,see note,True,NOT recomputed here: it needs the 1.1 GB raw feature table. Checked only against step04a_dose_validation_summary.json
+L2,Limitations,minority classes as low as 25 are present,25,25,True,recounted from the released table over 88 assays
+L3,Limitations,prevalence was manufactured by downsampling the majority class to a 3:1 cap,max ratio 3.0,3.0,True,largest majority:minority ratio in the released table
+L4,Limitations,358 compounds carrying defined stereocentres,358,358,True,recounted with RDKit from standardised_structures.csv
+M1,Data and design,the raw mean Tanimoto distance to its three nearest training compounds,"raw, unstandardised","raw, unstandardised",True,"every band edge and every figure axis is cut on d_mean3_tanimoto; all banded values lie in [0.50, 1.01]. The z-scored column d_mean3_z_vs_train is present in the prediction files and is not used for any reported number"
+M3,Data and design,a variant standardised against each assay's training distribution ... gives the same shape,same shape: declining,"declining, -0.074 over the z bands",True,"the same within-assay estimator refitted on z-score bands: 0.640 0.610 0.578 0.577 0.565 0.548 0.547 0.566. Spearman of level against band order: -0.86 on the z axis, -1.00 on the raw axis. Both decline; the z axis spreads the near end over more bands, so the endpoint change is not comparable in size"
+M4,Data and design,no number reported here rests on [the standardised variant],no reported number uses it,confirmed: bands cut on d_mean3_tanimoto,True,checked by construction - every claim above was recomputed from the raw column
+M2,Data and design,below 0.60 Tanimoto similarity to every training compound (implied by the cluster split),0.6,0.5974,True,"read from step02_summary.json, not recomputed"

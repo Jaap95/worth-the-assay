@@ -1,0 +1,156 @@
+==============================================================================
+Step 04e - strict pairing applied to the four model curves
+==============================================================================
+  started : 2026-12-17T10:09:35+00:00
+
+------------------------------------------------------------------------------
+FIRST, THE PREMISE
+------------------------------------------------------------------------------
+  Step 04c's '4 assays' was the number clearing the 20-per-class floor per
+  (assay, band) CELL, which that AUC calculation needs. The fixed-effects
+  curves carry no such floor. What the nearest band actually rests on:
+
+  band          assays   compounds   actives  inactives   assays at 20/20
+  0.50-0.55         45       1,187       394        793                 4
+  0.55-0.60         55       3,316     1,125      2,191                11
+  0.60-0.65         55       7,468     2,515      4,953                29
+  0.65-0.70         55      12,435     4,186      8,249                50
+  0.70-0.75         55      12,357     4,149      8,208                55
+  0.75+             55       5,685     1,892      3,793                43
+
+  So the imbalance is real - 45 assays in the nearest band against 55 in
+  every other - but it is nothing like 4 against 43. The check below is
+  still worth running; it is just testing a smaller problem than it looked.
+
+------------------------------------------------------------------------------
+1  NEAR HALF AGAINST FAR HALF, PAIRED WITHIN ASSAY
+------------------------------------------------------------------------------
+  near = ['0.50-0.55', '0.55-0.60', '0.60-0.65']
+  far  = ['0.65-0.70', '0.70-0.75', '0.75+']
+
+  half vs half   floor 1 per class per side   assays qualifying: 55 of 55
+    model      near      far    change    rises   Wilcoxon p   line                            
+    A         0.592    0.555    -0.034    32.7%      0.00374   structure alone                 
+    C         0.598    0.562    -0.030    29.1%      0.00193   structure + cell count alone    
+    E         0.588    0.557    -0.022    27.3%      0.00118   late fusion of the two forests  
+    D         0.563    0.548    -0.007    43.6%        0.113   morphology alone, no structure  
+
+  half vs half   floor 5 per class per side   assays qualifying: 53 of 55
+    model      near      far    change    rises   Wilcoxon p   line                            
+    A         0.594    0.555    -0.034    32.1%       0.0025   structure alone                 
+    C         0.601    0.560    -0.031    26.4%     0.000546   structure + cell count alone    
+    E         0.590    0.557    -0.022    26.4%     0.000643   late fusion of the two forests  
+    D         0.562    0.548    -0.006    45.3%        0.169   morphology alone, no structure  
+
+  half vs half   floor 10 per class per side   assays qualifying: 49 of 55
+    model      near      far    change    rises   Wilcoxon p   line                            
+    A         0.599    0.556    -0.034    28.6%     0.000778   structure alone                 
+    C         0.602    0.562    -0.031    28.6%      0.00129   structure + cell count alone    
+    E         0.593    0.559    -0.022    26.5%     0.000403   late fusion of the two forests  
+    D         0.562    0.549    -0.004    46.9%        0.251   morphology alone, no structure  
+
+  half vs half   floor 20 per class per side   assays qualifying: 38 of 55
+    model      near      far    change    rises   Wilcoxon p   line                            
+    A         0.614    0.559    -0.034    31.6%      0.00117   structure alone                 
+    C         0.617    0.563    -0.035    28.9%     0.000534   structure + cell count alone    
+    E         0.605    0.561    -0.023    23.7%     0.000114   late fusion of the two forests  
+    D         0.566    0.553    -0.003    47.4%        0.293   morphology alone, no structure  
+
+------------------------------------------------------------------------------
+2  NEAREST BAND AGAINST FURTHEST BAND, PAIRED WITHIN ASSAY
+------------------------------------------------------------------------------
+  This is the quantity the paper figure reports: 0.75+ minus 0.50-0.55. It
+  is also where the imbalance bites hardest, because the nearest band is the
+  thinnest.
+
+  band vs band   floor 1 per class per side   assays qualifying: 37 of 55
+    model      near      far    change    rises   Wilcoxon p   line                            
+    A         0.624    0.539    -0.084    32.4%       0.0349   structure alone                 
+    C         0.600    0.550    -0.068    35.1%        0.172   structure + cell count alone    
+    E         0.619    0.543    -0.055    35.1%       0.0363   late fusion of the two forests  
+    D         0.535    0.553    +0.006    56.8%        0.362   morphology alone, no structure  
+
+  band vs band   floor 5 per class per side   assays qualifying: 10 of 55
+    model      near      far    change    rises   Wilcoxon p   line                            
+    A         0.605    0.540    -0.093    20.0%        0.084   structure alone                 
+    C         0.593    0.548    -0.070    20.0%        0.105   structure + cell count alone    
+    E         0.596    0.516    -0.083    20.0%       0.0195   late fusion of the two forests  
+    D         0.547    0.532    -0.026    50.0%        0.846   morphology alone, no structure  
+
+  band vs band   floor 10 per class per side   assays qualifying: 4 of 55
+    too few assays to test
+
+  band vs band   floor 20 per class per side   assays qualifying: 2 of 55
+    too few assays to test
+
+------------------------------------------------------------------------------
+3  THE PAPER FIGURE'S OWN ESTIMATOR, ON A BALANCED PANEL
+------------------------------------------------------------------------------
+  The fixed-effects curve refitted on only those assays that have compounds
+  in every one of the six bands, so that no coefficient rests on a different
+  set of assays from any other.
+
+  assays with compounds in all 6 bands : 45 of 55
+  compounds                                : 38,321 of 42,448
+
+  model    full panel    balanced       95% CI (balanced)    rises
+  A            -0.105      -0.093        [-0.180, -0.015]     0.8%
+  C            -0.080      -0.069        [-0.156, +0.001]     3.0%
+  E            -0.061      -0.049        [-0.111, +0.001]     3.0%
+  D            +0.066      +0.076        [+0.033, +0.129]   100.0%
+
+==============================================================================
+VERDICT  does model D's rise survive strict pairing?
+==============================================================================
+  does NOT survive   half against half, paired
+                     median -0.003 over 38 assays, rising in 47.4%, p = 0.293
+  does NOT survive   nearest band against furthest, paired
+                     not testable at this floor
+  SURVIVES           balanced-panel fixed effects
+                     +0.076, 95% CI [+0.033, +0.129] against +0.066 on the full panel
+
+  Test 2 returned no information rather than a negative: only 6 assays clear
+  even a 10-per-class floor in 0.50-0.55. It is not evidence against the
+  rise; it is the absence of a test.
+
+  READ TOGETHER:
+
+  Model D's +0.066 is NOT robust. It holds under the test that measures the
+  same quantity the figure reports - the balanced-panel fixed effects,
+  +0.076 with a 95% interval clear of zero - and it fails under the paired
+  half-against-half test, where D is FLAT rather than rising: median -0.003,
+  rising in 47.4% of 38 assays, p = 0.293, and the sign stays negative at
+  every floor from 1 to 20. The two tests measure different contrasts - the
+  fixed-effects change is the furthest band minus the nearest, while the
+  half split collapses six bands into two bins and lets each assay's 'near'
+  sit at a different distance - so they are not obliged to agree, and here
+  they do not. The honest report is that the size and the sign of D's change
+  are not well determined.
+
+  WHAT DOES SURVIVE, in every test and at every floor: model D does not
+  DECLINE with distance, while A, C and E all do. Structure alone falls in
+  all four half-against-half tests (p from 0.0008 to 0.0037) and on the
+  balanced panel; the cheap control and late fusion fall with it. Morphology
+  alone is the one line that stays level. 'Flat where the others decay' is
+  supported; 'rises' is not.
+
+  THE PAPER'S CONCLUSION IS UNAFFECTED. It rests on structure's decay, which
+  survives every test here, and on the fusion-weight sweep, which is
+  arithmetic on the two forests and does not depend on this contrast. A flat
+  morphology curve blended into a decaying structure curve flattens it
+  exactly as a rising one would. If anything the weaker reading of D
+  strengthens the point: the dial works even when the thing being dialled in
+  knows less than it appeared to.
+
+  CAVEAT. Restricting to assays present in both halves is itself a
+  selection, and Step 03b found that whether an assay qualifies correlates
+  with distance. These are robustness checks on the fixed-effects curves,
+  not replacements for them.
+
+  Written:
+    <project>/step04e_strict_pairing/per_assay_half_vs_half.csv
+    <project>/step04e_strict_pairing/per_assay_extreme_bands.csv
+    <project>/step04e_strict_pairing/step04e_summary.json
+    <project>/step04e_strict_pairing/step04e_strict_pairing.log
+
+  finished : 2026-12-17T10:10:03+00:00

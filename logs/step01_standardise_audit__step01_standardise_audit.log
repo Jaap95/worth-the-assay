@@ -1,0 +1,151 @@
+==============================================================================
+Step 01 - Standardise and audit   (2026-12-15T10:49:21+00:00)
+==============================================================================
+
+Assay table : Public_assay_data_filtered_88_inchi.csv
+  rows (compounds)      : 9,876
+  assay columns         : 88
+  non-assay columns     : ['InChICode_standardised', 'smiles_r']
+  duplicate raw InChI   : 0
+
+Cell Painting table : Cell_Painting_Median_Features_Median_doses.csv  (reading identifier column only)
+  rows                  : 30,404
+  unique raw InChI      : 30,404
+  duplicate rows per cpd: 0
+
+Standardising 30,404 unique InChI strings (LargestFragmentChooser -> InChIKey -> 14-char block)
+  ... 2,000 / 30,404
+  ... 4,000 / 30,404
+  ... 6,000 / 30,404
+  ... 8,000 / 30,404
+  ... 10,000 / 30,404
+  ... 12,000 / 30,404
+  ... 14,000 / 30,404
+  ... 16,000 / 30,404
+  ... 18,000 / 30,404
+  ... 20,000 / 30,404
+  ... 22,000 / 30,404
+  ... 24,000 / 30,404
+  ... 26,000 / 30,404
+  ... 28,000 / 30,404
+  ... 30,000 / 30,404
+
+  standardised OK       : 30,404 / 30,404
+  multi-fragment (salts): 114  (parent fragment kept)
+  rescued via smiles_r  : 0
+  failures              : none
+
+------------------------------------------------------------------------------
+JOIN ON 14-CHARACTER InChIKey CONNECTIVITY BLOCK
+------------------------------------------------------------------------------
+  assay table: unique blocks          : 9,701
+  CP table   : unique blocks          : 15,409
+  JOINED (present in both)            : 9,701
+  assay-table only (no morphology)    : 0
+  CP-table only (no assay labels)     : 5,708
+
+  Drop accounting, assay table:
+    released rows                     : 9,876
+    dropped, unparseable/standardise  : 0
+    distinct blocks after standardise : 9,701
+    rows merged into a shared block   : 175 (across 119 blocks)
+    dropped, no Cell Painting profile : 0
+    RETAINED for modelling            : 9,701
+
+  Blocks covering >1 released InChI (whole dataset): 2,815
+    XYLRKRISJMFHFX: 32 structures
+    YDHXSWOLXDIZHC: 31 structures
+    AXBJPSYRCLUHNL: 16 structures
+
+  Cell Painting profiles per retained compound:
+    compounds with exactly 1 profile   : 9,301
+    compounds with >1 profile          : 400
+    max profiles on one compound       : 16
+    total CP rows feeding retained set : 11,728
+
+------------------------------------------------------------------------------
+RESOLVING MULTI-PROFILE BLOCKS (salt forms vs stereoisomers)
+------------------------------------------------------------------------------
+  retained blocks entering resolution   : 9,701
+  single structure, single profile      : 9,301
+  single structure, >1 profile          : 0 -> GENUINE REPLICATES, aggregate by median
+    profiles involved                   : 0
+    max replicates on one compound      : 0
+  >1 distinct parent structure          : 400 -> STEREOISOMERS, DROPPED
+    distinct structures involved        : 2,427
+    max isomers on one block            : 16
+
+  COMPOUNDS CARRIED FORWARD             : 9,301
+
+  Assay rows collapsed onto a shared block that DISAGREE on at
+  least one label: 20 block(s), 28 assay cell(s).
+  (Disagreement here would mean one label contradicting another for
+   what the join treats as one compound.)
+
+  Grouping key for Step 02: every row sharing a connectivity block
+  must fall on the same side of every split. The retained set is one
+  row per block, so the block IS the grouping unit and this holds by
+  construction. Step 02 must still group scaffold clusters above it.
+
+Computing 1024-bit radius-2 Morgan fingerprints for 9,301 retained compounds
+  fingerprints computed  : 9,301
+  fingerprint failures   : 0
+  mean bits set          : 43.9 / 1024
+
+------------------------------------------------------------------------------
+WAS THE RELEASED TABLE RESAMPLED?
+------------------------------------------------------------------------------
+  Basis: the RELEASED table as published - all 9,876 rows, before
+  the join and before any drop. Assessing this on our filtered
+  subset would manufacture ratios the release never had.
+
+  assays with usable labels           : 88
+  ratio min / median / max            : 1.05 / 3.00 / 3.00
+  majority:minority ratio <= 3.05     : 88 / 88
+  ratio pinned to 3.00 (2.95-3.05)    : 50
+  smallest assay, total compounds     : 100
+  assays with < 100 compounds total   : 0
+  assays with < 100 MINORITY-class    : 32
+  active fraction min / median / max  : 0.250 / 0.250 / 0.750
+
+  VERDICT: AFTER resampling. The majority:minority ratio is CAPPED, not merely small: 50 of 88 assays sit on 3.00 and the maximum across all 88 is 3.00. Public bioactivity hit rates do not behave that way. Assays below 3:1 are those whose natural balance was already under the cap, which is consistent: capping lowers a ratio and never raises one. Apparent hit rates are therefore ARTIFICIAL - report ROC-AUC, balanced accuracy and MCC, not PR-AUC.
+
+  NOTE ON PLAN.md SECTION 3. The plan states Seal 'removed assays
+  with under 100 minority-class compounds'. That is not what the
+  released table shows: the minority class falls as low as 25, and 32 assays
+  sit under 100 minority. What IS exactly honoured is a floor of 100
+  compounds in TOTAL - the smallest assay has exactly 100, and none
+  has fewer. The floor was applied to assay size, not to the
+  minority class. This matters for Step 02: it means small assays
+  can carry very few actives despite passing Seal's own filter.
+
+------------------------------------------------------------------------------
+ASSAY LIST - FLOOR APPLIED AND LOCKED
+------------------------------------------------------------------------------
+  Floor applied: >= 20 actives AND >= 20 inactives IN EACH TEST FOLD,
+  which with 5-fold splits means >= 100 of each overall.
+
+    INCLUDED : 55 assays
+    EXCLUDED : 33 assays
+    (overall reading of >= 20 would have kept 86 of 88 - effectively vacuous)
+
+  NOTE: the same floor on the RELEASED table would keep 56 assays,
+  which is the 56 PLAN.md anticipates. It keeps 55 here because the
+  floor is applied AFTER the stereoisomer drop, as it must be - the floor
+  exists to guarantee enough compounds per test fold, and the
+  dropped compounds will not be in any fold. The difference is 1 assay(s)
+  pushed below the threshold by losing stereoisomers.
+
+  Why the overall reading is vacuous: Seal's released table honours a
+  floor of 100 compounds TOTAL per assay and caps the majority class
+  at ~3:1, so the minority class cannot fall below ~25 - already
+  above 20. (PLAN.md attributes this to a 100-
+  MINORITY-class floor; the released data shows the floor was on
+  assay size, not on the minority class. Same conclusion, different
+  reason.)
+
+  LOCKED -> <project>/step01_standardise_audit/LOCKED_assay_list.json
+
+------------------------------------------------------------------------------
+Outputs written to <project>/step01_standardise_audit
+Step 01 complete. Assay list LOCKED.

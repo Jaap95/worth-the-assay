@@ -1,0 +1,222 @@
+==============================================================================
+Step 04 - add the cell data: three models, same compounds, within assay
+==============================================================================
+  started : 2026-12-16T17:22:43+00:00
+  model A : structure only
+  model B : structure + full Cell Painting profile
+  model C : structure + cell count alone
+  forest  : 500 trees, max_features=sqrt, min_samples_leaf=1, class_weight=balanced
+  threshold 0.5 (fixed, never chosen on test), seed 20261215
+  splits  : ['cluster', 'random']; primary cluster
+  bands   : [0.0, 0.4, 0.45, 0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 1.01]
+  floor   : >= 20 actives AND 20 inactives for a band to be reported
+
+  fingerprints        : 9,301 x 1,024 bits
+  cell features       : 9,301 x 1,781 (2 exact duplicate columns already removed; see step04_build_cell_matrix.log)
+  cell-count proxy    : Cells_Number_Object_Number, column 324
+  assays              : 55 locked as primary, of 88 with splits (the other 33 are Step 01's sensitivity analysis and are excluded, as in Step 03)
+
+------------------------------------------------------------------------------
+THE COMMON EVALUATION SET  (PLAN.md Step 04)
+------------------------------------------------------------------------------
+  All three models must be evaluated on exactly the same test compounds. A
+  compound dropped for a missing cell feature is dropped from all three,
+  including model A, which does not need the cell data. Any other rule
+  compares models on different compounds.
+
+  compounds in the splits               : 9,112
+  with no Cell Painting profile at all  : 0
+  with one or more missing cell features: 0
+  DROPPED from all three models         : 0
+
+  Nothing is dropped: every modelled compound has a complete
+  profile over all 1,781 features. The three models therefore run on
+  identical test sets by construction, and the per-assay and
+  per-band drop counts PLAN.md asks for are all zero.
+
+------------------------------------------------------------------------------
+REUSING predictions from <project>/step04_cell_data/predictions.csv.gz - no refitting
+------------------------------------------------------------------------------
+  test predictions loaded : 85,420
+  test predictions      : 85,420
+  rows with no Step 03 distance : 0
+
+------------------------------------------------------------------------------
+INTEGRITY CHECK  model A against Step 03
+------------------------------------------------------------------------------
+  Model A is the Step 03 forest re-run: same features, same folds, same
+  seed, and - because nothing was dropped for missing cell data - the same
+  compounds. Its predictions must match Step 03's exactly. If they do not,
+  something in this step has changed the data under the model.
+
+  rows compared              : 85,420 of 85,420 Step 04 and 85,420 Step 03
+  max |probability difference| : 0.000e+00
+  class calls that differ      : 0
+  labels that differ           : 0
+  model A reproduces Step 03   : YES, bit for bit
+
+------------------------------------------------------------------------------
+COMPOUNDS AND ASSAYS PER BAND  (cluster split, the primary)
+------------------------------------------------------------------------------
+  band               n  actives  inactives  assays  dropped  reportable
+  0.00-0.40          0        0          0       0        0     too few
+  0.40-0.45         19        8         11       6        0     too few
+  0.45-0.50        243       79        164      26        0         yes
+  0.50-0.55      1,187      394        793      45        0         yes
+  0.55-0.60      3,316    1,125      2,191      55        0         yes
+  0.60-0.65      7,468    2,515      4,953      55        0         yes
+  0.65-0.70     12,435    4,186      8,249      55        0         yes
+  0.70-0.75     12,357    4,149      8,208      55        0         yes
+  0.75+          5,685    1,892      3,793      55        0         yes
+
+  Dropped per assay, every assay: 0. Dropped per band, every band: 0.
+  No band moves below its floor, so no band is 'too few to say' for
+  one model and not another.
+
+------------------------------------------------------------------------------
+WITHIN-ASSAY BALANCED ACCURACY BY BAND  (assay fixed effects)
+------------------------------------------------------------------------------
+  Bands 0.50-0.55 upward, as Step 03b. The two nearest bands are left out:
+  the cluster split puts almost nothing there and what is there comes from
+  two or three assays, so an assay-held-constant estimate has nothing to
+  hold constant.
+
+  ESTIMATOR CHECK  the prepared numpy estimator against the
+  straightforward pandas one of Step 03b, on all three models:
+    model A  max |difference| = 3.442e-15
+    model B  max |difference| = 2.109e-15
+    model C  max |difference| = 2.665e-15
+  identical: YES
+
+  band            A structure only      B full profile        C cell count
+  0.50-0.55                  0.649               0.503               0.638
+  0.55-0.60                  0.605               0.504               0.606
+  0.60-0.65                  0.580               0.551               0.587
+  0.65-0.70                  0.575               0.559               0.570
+  0.70-0.75                  0.556               0.558               0.567
+  0.75+                      0.544               0.563               0.558
+  change                    -0.105              +0.060              -0.080
+
+------------------------------------------------------------------------------
+PAIRED MODEL DIFFERENCES BY BAND  (same compounds, within assay)
+------------------------------------------------------------------------------
+  The three models share the splits and, since nothing was dropped, the test
+  compounds. The difference is therefore taken per compound and then given
+  the same within-assay band profile, which puts it on the difference-in-
+  balanced-accuracy scale.
+
+  Resampling whole assays, 400 times. Compounds inside an
+  assay share a model, a training set and a label source, so they are
+  not independent; assays are the unit.
+    100/400
+    200/400
+    300/400
+    400/400
+
+  band             B - A              95% CI     >0        C - A              95% CI     >0
+  0.50-0.55       -0.146    [-0.233, -0.068]   0.0%       -0.010    [-0.027, +0.002]   7.0%
+  0.55-0.60       -0.102    [-0.158, -0.055]   0.0%       +0.001    [-0.009, +0.013]  56.2%
+  0.60-0.65       -0.029    [-0.059, -0.002]   2.2%       +0.007    [-0.001, +0.016]  95.0%
+  0.65-0.70       -0.015    [-0.038, +0.008]   8.5%       -0.005    [-0.010, +0.002]   7.0%
+  0.70-0.75       +0.002    [-0.015, +0.021]  64.0%       +0.012    [+0.006, +0.017] 100.0%
+  0.75+           +0.019    [-0.005, +0.047]  94.8%       +0.015    [+0.005, +0.025]  99.5%
+
+------------------------------------------------------------------------------
+DOES THE CELL DATA RESCUE THE FAR END?
+------------------------------------------------------------------------------
+  The project's question is not whether the cell data helps on average. It
+  is whether it helps MORE as chemistry gets stranger. That is the far band
+  minus the near band of the difference curve, resampled over whole assays.
+
+  quantity                         near      far   far-near                95% CI      >0
+  B-A gain                       -0.146   +0.019     +0.164      [+0.074, +0.262]  100.0%
+  C-A gain                       -0.010   +0.015     +0.025      [+0.007, +0.045]   99.8%
+  B-C gain                       -0.135   +0.004     +0.140      [+0.052, +0.232]   99.8%
+
+  model A decay across the bands :  -0.105  95% CI [-0.187, -0.032]  declining in 99.8% of resamples
+  model B decay across the bands :  +0.060  95% CI [+0.017, +0.104]  declining in 0.5% of resamples
+  model C decay across the bands :  -0.080  95% CI [-0.155, -0.010]  declining in 99.0% of resamples
+
+------------------------------------------------------------------------------
+A CONFOUND IN THE B-versus-A COMPARISON  (read before the figure)
+------------------------------------------------------------------------------
+  Model B is not model A with information added and nothing else changed.
+  max_features='sqrt' makes the number of features a forest considers at
+  each split depend on how many features it was given, so widening the
+  matrix thins the fingerprint.
+
+  model A : 1,024 features, sqrt = 32 drawn per split, all 32 fingerprint bits
+  model B : 2,805 features, sqrt = 53 drawn per split, about 19 of them fingerprint bits
+  so model B sees roughly 60% as much fingerprint per split as model A
+
+  That has the same shape as the result. Where structure carries the
+  prediction - the near bands - diluting it costs a great deal, and model B
+  sits at chance. Where structure carries little - the far bands - there is
+  less to dilute, so the cell features can only add. A crossover is what
+  dilution alone would produce.
+
+  This does not touch model C, which adds ONE column: 1,025 features against
+  1,024, sqrt 32 against 32. C is therefore the clean test of the question,
+  and C also crosses over, by +0.025 balanced accuracy (95% CI [+0.007,
+  +0.045]). The crossover is not purely an artefact. But the SIZE of B's
+  crossover cannot be read as morphology until B is run against a structure-
+  only model handicapped the same way.
+
+  Not fixed here: PLAN.md fixes the forest and does not provide for
+  a handicapped control, and changing the model specification after
+  seeing the result is Jaro's decision, not this script's.
+
+------------------------------------------------------------------------------
+CROSS-CHECK  paired on (assay, band), no model, no regression
+------------------------------------------------------------------------------
+  (assay, band) cells meeting the >= 20/20 floor : 193
+  distinct assays 55, distinct bands 7
+
+  pair       median diff   pairs   better   Wilcoxon p
+  B-A            -0.0018     193    48.2%        0.335
+  C-A            +0.0029     193    52.8%       0.0137
+  B-C            -0.0032     193    47.7%       0.0598
+
+------------------------------------------------------------------------------
+POOLED, FOR CONTINUITY WITH STEP 03 ONLY  (no claim rests on this)
+------------------------------------------------------------------------------
+  band               n      BA A     MCC A      BA B     MCC B      BA C     MCC C
+  0.40-0.45         19             too few             too few             too few
+  0.45-0.50        243     0.702     0.415     0.518     0.049     0.671     0.358
+  0.50-0.55      1,187     0.647     0.309     0.588     0.234     0.632     0.281
+  0.55-0.60      3,316     0.618     0.251     0.586     0.226     0.617     0.253
+  0.60-0.65      7,468     0.626     0.268     0.624     0.291     0.633     0.284
+  0.65-0.70     12,435     0.642     0.298     0.637     0.306     0.638     0.293
+  0.70-0.75     12,357     0.625     0.264     0.640     0.302     0.635     0.287
+  0.75+          5,685     0.616     0.249     0.642     0.304     0.627     0.273
+
+------------------------------------------------------------------------------
+THE RANDOM SPLIT  (cross-check; contaminated by near-duplicates below 0.40)
+------------------------------------------------------------------------------
+  band                 A         B         C
+  0.50-0.55        0.656     0.527     0.656
+  0.55-0.60        0.622     0.519     0.619
+  0.60-0.65        0.594     0.529     0.598
+  0.65-0.70        0.589     0.562     0.588
+  0.70-0.75        0.560     0.567     0.569
+  0.75+            0.552     0.557     0.559
+
+  band             B - A     C - A
+  0.50-0.55       -0.129    +0.000
+  0.55-0.60       -0.103    -0.002
+  0.60-0.65       -0.066    +0.004
+  0.65-0.70       -0.027    -0.001
+  0.70-0.75       +0.007    +0.009
+  0.75+           +0.005    +0.007
+
+  Written:
+    <project>/step04_cell_data/fig_step04_three_models.png
+    <project>/step04_cell_data/predictions.csv.gz
+    <project>/step04_cell_data/within_assay_band_curves.csv
+    <project>/step04_cell_data/per_assay_band_metrics.csv
+    <project>/step04_cell_data/per_band_counts.csv
+    <project>/step04_cell_data/pooled_band_metrics.csv
+    <project>/step04_cell_data/step04_summary.json
+    <project>/step04_cell_data/step04_cell_data.log
+
+  finished : 2026-12-16T17:23:04+00:00
